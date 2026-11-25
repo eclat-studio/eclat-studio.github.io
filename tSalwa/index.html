@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>تكريم المتميزات · اللغة الإنجليزية</title>
+<style>
+html,body{margin:0;height:100%;background:#f7f8fc;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+#ld{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-family:Tahoma,sans-serif;color:#8c7550;font-size:18px;transition:opacity .5s}
+#ld.hide{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="ld">🤍 جاري فتح حفل التكريم…</div>
+<iframe id="app" title="تكريم المتميزات" allow="autoplay; fullscreen" allowfullscreen></iframe>
+<script>
+/* رابط تطبيق Google Apps Script (غيّريه هنا لو تغيّر الرابط) */
+var APP_URL = 'https://script.google.com/macros/s/AKfycbxOk1P_V9GJ6Djey--q0Zkd2rDXc9nwO2noqhCpn1GVyPdsDKdYFGjhaMfNt_g4OGxO/exec';
+
+/* رابط فصل مباشر: أضيفي ?c=1 أو ?c=2 أو ?c=3 في آخر رابط GitHub */
+var q = new URLSearchParams(location.search), extra = [];
+if (q.get('c')) extra.push('c=' + encodeURIComponent(q.get('c')));
+if (q.has('admin')) extra.push('admin');
+var f = document.getElementById('app');
+f.src = APP_URL + (extra.length ? '?' + extra.join('&') : '');
+f.onload = function () { document.getElementById('ld').classList.add('hide'); };
+</script>
+</body>
+</html>

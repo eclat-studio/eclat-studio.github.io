@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbeee4">
+<title>رغد ♡ مساعدة ماما</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf3ec;--ink:#3a2430;--soft:#7a5a64;--rose:#b4546b;--rose2:#e7a3a0;--gold:#c99a4b;--card:#fffaf6;--line:#efd9cf}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:19px;overflow:hidden}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.view{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;transition:opacity .6s,transform .6s}
+.view.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 30px)}
+
+/* header */
+.date{display:flex;justify-content:space-between;font-size:15px;color:var(--soft)}
+.greet{font-family:Amiri,serif;font-size:34px;font-weight:700;line-height:1.3;margin:4px 0 12px}
+
+/* hero */
+.hero{position:relative;border-radius:30px;overflow:hidden;box-shadow:0 18px 40px rgba(180,84,107,.22)}
+.hero svg{display:block;width:100%;height:auto}
+.petal{animation:fall linear infinite}
+@keyframes fall{from{transform:translate(0,-20px) rotate(0)}to{transform:translate(-40px,280px) rotate(320deg)}}
+.sunrays{transform-origin:300px 70px;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .over{position:absolute;inset:auto 0 0 0;padding:16px;display:flex;align-items:center;gap:14px;background:linear-gradient(0deg,rgba(255,250,246,.97) 55%,rgba(255,250,246,0))}
+.orb{--lv:0;flex:none;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#ffd6c9 18%,#e98a98 50%,#a1426a 85%);box-shadow:0 0 calc(18px + var(--lv)*40px) rgba(233,138,152,.75),inset 0 -8px 18px rgba(90,20,50,.35);transform:scale(calc(1 + var(--lv)*.25));transition:transform .08s,box-shadow .08s;position:relative}
+.orb:after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(233,138,152,.5);animation:ring 2.8s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+.orb.think{animation:breath 1.2s ease-in-out infinite}
+@keyframes breath{50%{filter:hue-rotate(25deg) brightness(1.1)}}
+.who b{display:block;font-family:Amiri,serif;font-size:26px}
+.who span{font-size:16px;color:var(--soft)}
+
+/* mic */
+.micbox{text-align:center;margin:22px 0 6px}
+.mic{width:118px;height:118px;border-radius:50%;border:0;background:linear-gradient(145deg,#c7607a,#8f3556);color:#fff;font-size:46px;box-shadow:0 14px 34px rgba(143,53,86,.4);cursor:pointer;position:relative;transition:transform .2s}
+.mic:active{transform:scale(.94)}
+.mic.rec{background:linear-gradient(145deg,#e0566f,#b0203f);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,86,111,.6)}70%{box-shadow:0 0 0 26px rgba(224,86,111,0)}100%{box-shadow:0 0 0 0 rgba(224,86,111,0)}}
+.miclbl{margin-top:12px;font-size:20px;font-weight:700}
+.micsub{font-size:15px;color:var(--soft)}
+.type{display:flex;gap:8px;margin-top:16px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:6px}
+.type input{flex:1;min-width:0;border:0;background:none;outline:0;padding:10px 12px;font-size:18px}
+.type button{border:0;border-radius:14px;background:var(--rose);color:#fff;padding:0 18px;font-weight:700;cursor:pointer}
+
+/* tiles */
+h3{font-family:Amiri,serif;font-size:26px;margin:26px 4px 10px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:16px 14px;text-align:right;cursor:pointer;transition:transform .2s}
+.tile:active{transform:scale(.96)}
+.tile i{font-style:normal;font-size:30px;display:block}
+.tile b{display:block;font-size:19px;margin-top:6px}
+.tile small{display:block;font-size:14.5px;color:var(--soft);margin-top:2px;line-height:1.4}
+.tile.wide{grid-column:span 2;display:flex;align-items:center;gap:14px}.tile.wide b{margin:0}
+
+/* daily cards */
+.day{border-radius:26px;padding:20px;margin-bottom:12px;position:relative;overflow:hidden}
+.day.dk{background:linear-gradient(150deg,#3d2a3a,#6b3a55);color:#fff6ee}
+.day.tp{background:linear-gradient(150deg,#fff3e4,#ffe1d6);border:1.5px solid var(--line)}
+.day .k{font-size:15px;opacity:.85;display:flex;justify-content:space-between;align-items:center}
+.day .ar{font-family:Amiri,serif;font-size:27px;line-height:1.75;margin:10px 0}
+.day .fd{font-size:17px;line-height:1.7;opacity:.95}
+.day .src{font-size:14px;opacity:.7;margin-top:6px}
+.say{border:0;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.18);color:inherit}
+.day.tp .say{background:#fff;border:1.5px solid var(--line)}
+.day .tt{font-size:20px;line-height:1.7;margin-top:8px}
+footer{text-align:center;color:var(--soft);font-size:16px;margin-top:24px}
+footer b{font-family:Amiri,serif;font-size:22px;color:var(--rose);display:block}
+
+/* chat */
+.bar{position:sticky;top:0;z-index:5;background:rgba(251,243,236,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) 14px 10px}
+.bar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .orb{width:48px;height:48px}
+.bar .who b{font-size:22px}.bar .who span{font-size:14.5px}
+.back,.vt{border:1.5px solid var(--line);background:var(--card);border-radius:14px;height:44px;padding:0 12px;font-size:16px;cursor:pointer}
+.back{margin-inline-start:auto}
+#msgs{max-width:560px;margin:0 auto;padding:16px 14px 200px}
+.me{background:#fff;border:1.5px solid var(--line);border-radius:22px 22px 6px 22px;padding:12px 16px;margin:10px 0 10px 40px;font-size:19px;line-height:1.6}
+.me small{display:block;font-size:13px;color:var(--soft);margin-bottom:2px}
+.her{background:linear-gradient(160deg,#fff,#fff6f1);border:1.5px solid #f3d6cf;border-radius:22px 22px 22px 6px;padding:16px 16px 12px;margin:10px 30px 16px 0;box-shadow:0 8px 24px rgba(180,84,107,.08);animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}}
+.her h4{font-family:Amiri,serif;font-size:23px;color:var(--rose);margin:10px 0 4px}
+.her p{font-size:19px;line-height:1.8;margin:4px 0}
+.her ul,.her ol{padding-inline-start:22px;margin:4px 0}
+.her li{font-size:19px;line-height:1.8}
+.her li::marker{color:var(--rose)}
+.her .acts{display:flex;gap:8px;margin-top:8px}
+.her .acts button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:15px;cursor:pointer}
+.her.err{background:#fff4f0;border-color:#f0c2b5}
+.typing{display:inline-flex;gap:6px;padding:16px 18px;background:#fff;border:1.5px solid var(--line);border-radius:22px;margin:6px 0}
+.typing i{width:9px;height:9px;border-radius:50%;background:var(--rose2);animation:b 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes b{50%{transform:translateY(-5px);opacity:.4}}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:linear-gradient(0deg,var(--bg) 70%,rgba(251,243,236,0));padding:20px 14px calc(env(safe-area-inset-bottom) + 12px)}
+.dock .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.dock .mic{width:76px;height:76px;font-size:30px;flex:none}
+.dock .type{flex:1;margin:0}
+.chips{display:flex;gap:8px;overflow-x:auto;max-width:560px;margin:0 auto 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:15.5px;cursor:pointer}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-20px);z-index:30;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:16px;opacity:0;transition:.4s;pointer-events:none;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<section class="view" id="home"><div class="wrap">
+  <div class="date"><span id="hijri"></span><span id="greg"></span></div>
+  <div class="greet" id="greet">صباح الخير يا ماما ☀️</div>
+
+  <div class="hero">
+    <svg viewBox="0 0 400 270" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9d6"/><stop offset=".55" stop-color="#f9c4b0"/><stop offset="1" stop-color="#ee9f9b"/></linearGradient>
+        <radialGradient id="sun"><stop offset="0" stop-color="#fffbe9"/><stop offset=".5" stop-color="#ffe2a8"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="rose" cx=".45" cy=".4"><stop offset="0" stop-color="#ffd1d8"/><stop offset=".6" stop-color="#d9667f"/><stop offset="1" stop-color="#9c3555"/></radialGradient>
+        <radialGradient id="rose2" cx=".45" cy=".4"><stop offset="0" stop-color="#fff1e6"/><stop offset=".6" stop-color="#f3b9a3"/><stop offset="1" stop-color="#c97a6a"/></radialGradient>
+        <g id="r"><circle r="15" fill="url(#rose)"/><path d="M-7 -2 a7 7 0 1 1 9 6 a4 4 0 1 1 -3 -7" fill="none" stroke="#8a2c4a" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><circle r="4" cx="1" cy="-1" fill="#8a2c4a" opacity=".35"/></g>
+        <g id="r2"><circle r="13" fill="url(#rose2)"/><path d="M-6 -2 a6 6 0 1 1 8 5 a3.5 3.5 0 1 1 -3 -6" fill="none" stroke="#a35a4c" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></g>
+        <g id="lf"><path d="M0 0 C8 -10 22 -10 30 0 C22 8 8 8 0 0Z" fill="#7d9c6e"/><path d="M2 0 H26" stroke="#5f7d52" stroke-width="1"/></g>
+      </defs>
+      <rect width="400" height="270" fill="url(#sky)"/>
+      <g class="sunrays" opacity=".35">
+        <path d="M300 70 L300 -60 M300 70 L410 10 M300 70 L410 130 M300 70 L190 10 M300 70 L230 -40 M300 70 L370 -40" stroke="#fff6dc" stroke-width="14" stroke-linecap="round"/>
+      </g>
+      <circle cx="300" cy="70" r="70" fill="url(#sun)"/>
+      <circle cx="300" cy="70" r="26" fill="#fff6dc"/>
+      <path d="M0 170 Q80 130 170 160 T400 140 V270 H0Z" fill="#e7a3a0" opacity=".7"/>
+      <path d="M0 200 Q110 160 220 195 T400 180 V270 H0Z" fill="#c97b84" opacity=".75"/>
+      <path d="M0 235 Q120 205 240 230 T400 222 V270 H0Z" fill="#9e5a6b"/>
+      <g transform="translate(40 232)"><use href="#lf" transform="rotate(-30)"/><use href="#lf" transform="translate(20 4) rotate(-160)"/></g>
+      <use href="#r" x="52" y="222"/><use href="#r2" x="82" y="232"/><use href="#r" x="110" y="218"/>
+      <g transform="translate(330 236)"><use href="#lf" transform="rotate(-20)"/><use href="#lf" transform="rotate(200)"/></g>
+      <use href="#r2" x="318" y="228"/><use href="#r" x="346" y="220"/><use href="#r2" x="372" y="232"/>
+      <g fill="#f3a7b3" opacity=".85">
+        <ellipse class="petal" cx="120" cy="20" rx="5" ry="3" style="animation-duration:11s"/>
+        <ellipse class="petal" cx="220" cy="0" rx="4" ry="2.5" style="animation-duration:14s;animation-delay:-4s"/>
+        <ellipse class="petal" cx="360" cy="10" rx="5" ry="3" style="animation-duration:12s;animation-delay:-8s"/>
+        <ellipse class="petal" cx="60" cy="5" rx="4" ry="2.5" style="animation-duration:16s;animation-delay:-2s"/>
+      </g>
+      <g fill="none" stroke="#7a4a5a" stroke-width="1.6" stroke-linecap="round" opacity=".55">
+        <path d="M70 60 q6 -6 12 0 q6 -6 12 0"/><path d="M110 40 q5 -5 10 0 q5 -5 10 0"/>
+      </g>
+    </svg>
+    <div class="over"><div class="orb" id="orb1"></div><div class="who"><b>رغد</b><span id="st1">مساعدتك الذكية… وش تبين اليوم يا الغالية؟</span></div></div>
+  </div>
+
+  <div class="micbox">
+    <button class="mic" id="mic1" aria-label="اضغطي وتكلمي">🎙️</button>
+    <div class="miclbl" id="ml1">اضغطي وتكلمي</div>
+    <div class="micsub">وإذا خلصتي سكتي شوي، وأنا أفهم لحالي ♡</div>
+  </div>
+  <form class="type" id="f1"><input id="q1" placeholder="أو اكتبي هنا…" autocomplete="off"><button>إرسال</button></form>
+
+  <h3>وش أسوي لك يا ماما؟</h3>
+  <div class="tiles" id="tiles"></div>
+
+  <h3>هديتك اليوم 🎁</h3>
+  <div class="day dk"><div class="k"><span>🤲 ذكر اليوم</span><button class="say" id="sayDk">🔊 اسمعيه</button></div><div class="ar" id="dkT"></div><div class="fd" id="dkF"></div><div class="src" id="dkS"></div></div>
+  <div class="day tp"><div class="k"><span id="tpK"></span><button class="say" id="sayTp">🔊 اسمعيها</button></div><div class="tt" id="tpT"></div></div>
+
+  <footer>صُنع لك بكل حب من بنتك<b>رغد ♡</b></footer>
+</div></section>
+
+<!-- CHAT -->
+<section class="view hide" id="chat">
+  <div class="bar"><div class="in"><div class="orb" id="orb2"></div><div class="who"><b>رغد</b><span id="st2">معك يا ماما</span></div><button class="vt" id="vt">🔊</button><button class="back" id="back">الرئيسية ←</button></div></div>
+  <div id="msgs"></div>
+  <div class="dock">
+    <div class="chips" id="chips"></div>
+    <div class="in"><button class="mic" id="mic2" aria-label="اضغطي وتكلمي">🎙️</button><form class="type" id="f2"><input id="q2" placeholder="اكتبي هنا…" autocomplete="off"><button>إرسال</button></form></div>
+  </div>
+</section>
+<div id="toast"></div>
+
+<script>
+/* =====================================================
+   ✦ الإعدادات ✦
+   ===================================================== */
+const CONFIG = {
+  api: "https://script.google.com/macros/s/AKfycbw_mluHVl1rIPVEKbrRInamRVO7eanE0416tUPSlT1Yf9Uto91eN4tKu23ZTyCSZH0B/exec"   // ← رابط الـWeb app حق RAGHAD API
+};
+/* ===================================================== */
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3500)}
+
+/* ---------- محتوى يومي موثوق ---------- */
+const DHIKR=[
+ ['سبحان الله وبحمده (١٠٠ مرة)','من قالها في يوم مئة مرة حُطّت خطاياه وإن كانت مثل زبد البحر.','رواه البخاري ومسلم'],
+ ['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير (١٠٠ مرة)','كانت له عدل عشر رقاب، وكُتبت له مئة حسنة، ومُحيت عنه مئة سيئة، وكانت له حرزاً من الشيطان يومه ذلك حتى يمسي.','رواه البخاري ومسلم'],
+ ['سبحان الله وبحمده، سبحان الله العظيم','كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن.','رواه البخاري ومسلم'],
+ ['اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت','سيد الاستغفار: من قالها من النهار موقناً بها فمات من يومه قبل أن يمسي فهو من أهل الجنة.','رواه البخاري'],
+ ['لا حول ولا قوة إلا بالله','كنز من كنوز الجنة.','رواه البخاري ومسلم'],
+ ['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم (٣ مرات صباحاً ومساءً)','من قالها ثلاثاً لم يضره شيء.','رواه أبو داود والترمذي، وصححه الألباني'],
+ ['اللهم صلِّ وسلم على نبينا محمد','من صلى على النبي ﷺ صلاة واحدة صلى الله عليه بها عشراً.','رواه مسلم'],
+ ['لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم','دعاء الكرب، كان النبي ﷺ يقوله عند الهم والضيق.','رواه البخاري ومسلم'],
+ ['لا إله إلا أنت سبحانك إني كنت من الظالمين','دعوة ذي النون، لم يدعُ بها مسلم في شيء قط إلا استجاب الله له.','رواه الترمذي، وصححه الألباني'],
+ ['اللهم إني أسألك العفو والعافية في الدنيا والآخرة','كان النبي ﷺ لا يدع هذا الدعاء حين يصبح وحين يمسي.','رواه أبو داود وابن ماجه، وصححه الألباني'],
+ ['ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار','كان أكثر دعاء النبي ﷺ.','رواه البخاري ومسلم'],
+ ['يا مقلب القلوب ثبت قلبي على دينك','كان النبي ﷺ يكثر من هذا الدعاء.','رواه الترمذي، وصححه الألباني'],
+ ['اللهم أعني على ذكرك وشكرك وحسن عبادتك','أوصى بها النبي ﷺ معاذاً أن يقولها دبر كل صلاة.','رواه أبو داود والنسائي، وصححه الألباني'],
+ ['بعد الصلاة: سبحان الله ٣٣، الحمد لله ٣٣، الله أكبر ٣٣، وتمام المئة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير','غُفرت خطاياه وإن كانت مثل زبد البحر.','رواه مسلم'],
+ ['سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر','أحب الكلام إلى الله.','رواه مسلم'],
+ ['أستغفر الله وأتوب إليه','كان النبي ﷺ يستغفر الله ويتوب إليه في اليوم أكثر من سبعين مرة.','رواه البخاري'],
+ ['قراءة سورة الإخلاص: قل هو الله أحد','تعدل ثلث القرآن.','رواه البخاري'],
+ ['قراءة آية الكرسي عند النوم','لا يزال عليك من الله حافظ، ولا يقربك شيطان حتى تصبح.','رواه البخاري'],
+ ['قراءة الإخلاص والفلق والناس ثلاث مرات صباحاً ومساءً','تكفيك من كل شيء.','رواه أبو داود والترمذي، وصححه الألباني'],
+ ['اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والجبن والبخل، وضلع الدين وغلبة الرجال','كان النبي ﷺ يكثر من هذه الاستعاذة.','رواه البخاري'],
+ ['رب اجعلني مقيم الصلاة ومن ذريتي، ربنا وتقبل دعاء','دعاء إبراهيم عليه السلام لنفسه ولذريته.','سورة إبراهيم، آية ٤٠'],
+ ['ربنا هب لنا من أزواجنا وذرياتنا قرة أعين واجعلنا للمتقين إماماً','دعاء عباد الرحمن لأهلهم وعيالهم.','سورة الفرقان، آية ٧٤'],
+ ['عادة اليوم: صلي رحمك ولو باتصال','من أحب أن يُبسط له في رزقه ويُنسأ له في أثره فليصل رحمه.','رواه البخاري ومسلم'],
+ ['عادة اليوم: تصدقي ولو بالقليل','ما نقصت صدقة من مال.','رواه مسلم'],
+ ['عادة اليوم: ابتسمي في وجه أهلك','تبسمك في وجه أخيك لك صدقة.','رواه الترمذي، وصححه الألباني'],
+ ['حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم','آية عظيمة في التوكل على الله.','سورة التوبة، آية ١٢٩'],
+ ['قراءة سورة الملك (تبارك)','سورة من القرآن ثلاثون آية شفعت لرجل حتى غُفر له.','رواه أبو داود والترمذي، وحسنه الترمذي'],
+ ['إذا سمعتِ الأذان: أشهد أن لا إله إلا الله وحده لا شريك له، وأن محمداً عبده ورسوله، رضيت بالله رباً وبمحمد رسولاً وبالإسلام ديناً','من قالها غُفر له ذنبه.','رواه مسلم'],
+ ['الإكثار من الصلاة على النبي ﷺ يوم الجمعة','إن من أفضل أيامكم يوم الجمعة، فأكثروا عليّ من الصلاة فيه.','رواه أبو داود، وصححه الألباني'],
+ ['الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا قوة (بعد الأكل)','من قالها بعد الطعام غُفر له ما تقدم من ذنبه.','رواه أبو داود والترمذي، وحسنه الألباني']
+];
+const TIPS=[
+ ['💚 صحتك','امشي ٢٠ إلى ٣٠ دقيقة اليوم بخطوات هادية، ولو على دفعات. المشي يقوي القلب ويحسن المزاج والنوم.'],
+ ['🌸 نفسيتك','اكتبي أو قولي ٣ نعم تحمدين الله عليها اليوم. الامتنان يريّح القلب ويخفف القلق.'],
+ ['💧 جسمك','اشربي ماء على مدار اليوم حتى لو ما عطشتي، لأن الإحساس بالعطش يقل مع العمر. خلي عندك قارورة قريبة.'],
+ ['☀️ صحتك','اجلسي في شمس الصباح ١٠-١٥ دقيقة. تفيد عظامك وفيتامين د، وتصحّي المزاج.'],
+ ['🧘 جسمك','حركي رقبتك وكتوفك وأصابعك بلطف ٥ دقايق الصبح، تخفف التيبس وتنشط الدورة الدموية.'],
+ ['🌸 نفسيتك','اتصلي اليوم بأحد تحبينه وما كلمتيه من زمان. الونس يطوّل العمر ويفرح القلب.'],
+ ['🥗 أكلك','خلي نص صحنك خضار، وربعه بروتين، وربعه نشويات. وقللي الملح والسكر قد ما تقدرين.'],
+ ['🦶 سلامتك','شيلي أي سجاد يزحلق أو أسلاك من الممرات، وخلي نور خفيف في الليل. الوقاية من الطيحات مهمة جداً.'],
+ ['😴 نومك','نامي وقومي في نفس الوقت كل يوم، وقللي القهوة والشاي بعد العصر عشان نومك يصير أعمق.'],
+ ['🩺 صحتك','قيسي ضغطك وسكرك بانتظام إذا عندك جهاز، واكتبي القراءات وورّيها دكتورك.'],
+ ['💊 أدويتك','خذي أدويتك في نفس الوقت كل يوم، واستخدمي علبة أيام الأسبوع عشان ما تنسين. لا توقفين دواء بدون الدكتور.'],
+ ['🧠 ذاكرتك','اقرئي صفحة من القرآن بتدبر، أو حلي لغز بسيط. تمرين المخ يحافظ على الذاكرة.'],
+ ['🌸 نفسيتك','إذا ضاق صدرك: خذي نفس عميق من الأنف ٤ ثواني، واحبسيه ٤، وطلعيه من الفم ٦. كرريها ٥ مرات.'],
+ ['🦴 عظامك','الحليب واللبن والجبن والسردين والخضار الورقية تقوي العظام. حاولي يكون منها شي كل يوم.'],
+ ['👀 عيونك','ريحي عيونك من الجوال كل ٢٠ دقيقة: طالعي شي بعيد ٢٠ ثانية. وافحصي نظرك مرة بالسنة.'],
+ ['🍽️ أكلك','كلي على مهلك وامضغي زين، وخلي العشا خفيف وقبل النوم بساعتين على الأقل.'],
+ ['💪 جسمك','قومي واجلسي من الكرسي ١٠ مرات وأنتِ ماسكة شي ثابت. يقوي الرجلين ويحميك من الطيحات.'],
+ ['🌸 نفسيتك','سوي اليوم شي تحبينه لنفسك: قهوة على مزاجك، أو جلسة في الحوش، أو ريحة بخور حلوة.'],
+ ['🫀 قلبك','قللي المقليات والدهون، واستخدمي زيت الزيتون. وكلي سمك مرة أو مرتين بالأسبوع.'],
+ ['🤝 علاقاتك','قولي لأحد من عيالك أو أهلك كلمة حلوة اليوم. الكلمة الطيبة صدقة وتقرّب القلوب.'],
+ ['🦷 فمك','نظفي أسنانك أو تركيبتك مرتين باليوم، لأن صحة الفم تأثر على صحة القلب والجسم.'],
+ ['🌿 هضمك','كلي ألياف من الخضار والفواكه والشوفان والبقوليات، واشربي ماء. تريحك من الإمساك.'],
+ ['🌸 نفسيتك','لا تشيلين هم شي ما بيدك. قولي: حسبي الله ونعم الوكيل، وسلمي أمرك لله وارتاحي.'],
+ ['🧴 بشرتك','رطبي بشرتك بعد الشاور، خصوصاً بالشتاء، واشربي ماء كفاية عشان ما تنشف.'],
+ ['🚶 جسمك','لا تجلسين أكثر من ساعة متواصلة. قومي تمشي في البيت دقيقتين، وارجعي.'],
+ ['🩺 صحتك','سوي فحص دوري شامل مرة بالسنة: دم، سكر تراكمي، كوليسترول، فيتامين د، وغدة.'],
+ ['🌸 نفسيتك','اطلعي ولو مشوار قصير: زيارة، سوق، أو ممشى. تغيير الجو يجدد الطاقة.'],
+ ['🍵 جسمك','بدلي العصاير المحلاة بماء أو ماء بالليمون والنعناع أو شاي أعشاب بدون سكر.'],
+ ['🧠 ذاكرتك','تعلمي شي جديد ولو بسيط: طبخة جديدة، أو سورة قصيرة تحفظينها. المخ يحب الجديد.'],
+ ['💚 صحتك','إذا حسيتي بألم صدر، أو ضيق نفس شديد، أو ميلان بالوجه، أو ضعف مفاجئ: اتصلي بالإسعاف ٩٩٧ فوراً.']
+];
+const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
+const D=DHIKR[doy%DHIKR.length],TP=TIPS[doy%TIPS.length];
+$('#dkT').textContent=D[0];$('#dkF').textContent='فضله: '+D[1];$('#dkS').textContent='📖 '+D[2];
+$('#tpK').textContent='نصيحة اليوم · '+TP[0];$('#tpT').textContent=TP[1];
+
+/* ---------- التاريخ والترحيب ---------- */
+try{$('#hijri').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){}
+try{$('#greg').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-gregory',{weekday:'long',day:'numeric',month:'long'}).format(new Date())}catch(e){}
+{const h=new Date().getHours(),fri=new Date().getDay()===5;$('#greet').textContent=(fri?'جمعة مباركة يا ماما 🌿':h<12?'صباح الخير يا ماما ☀️':h<18?'مساء الخير يا ماما 🌤️':'مساء النور يا ماما 🌙')}
+
+/* ---------- المواضيع ---------- */
+const TILES=[
+ ['cook','🍲','وش أطبخ اليوم؟','فطور، غدا، عشا','يا رغد ما أدري وش أطبخ اليوم، ساعديني'],
+ ['deen','🤲','دعاء وذكر','وفضله ومصدره','أبي دعاء أو ذكر لليوم مع فضله'],
+ ['health','💚','صحتي','جسمي ونشاطي','أعطيني نصايح لصحتي وجسمي اليوم'],
+ ['mood','🌸','نفسيتي','راحة وطمأنينة','أبي شي يريح نفسيتي ويفرحني'],
+ ['style','👗','لبسي وأناقتي','لكل مناسبة','ساعديني في لبسي، وش ألبس؟'],
+ ['family','👨‍👩‍👧','علاقاتي','زوجي، عيالي، أهلي، الناس','أبي نصيحة في علاقاتي مع أهلي'],
+ ['chat','💬','سولفي معي','أي شي في خاطرك','سولفي معي يا رغد']
+];
+$('#tiles').innerHTML=TILES.map((t,i)=>`<button class="tile${i===6?' wide':''}" data-i="${i}"><i>${t[1]}</i><div><b>${t[2]}</b><small>${t[3]}</small></div></button>`).join('');
+$('#chips').innerHTML=TILES.slice(0,6).map((t,i)=>`<button data-i="${i}">${t[1]} ${t[2]}</button>`).join('');
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const t=TILES[+b.dataset.i];mode=t[0];openChat();send({text:t[4]})});
+
+/* ---------- الصوت ---------- */
+let AC=null,AN=null,voiceOn=true,cur=null,mode='chat',hist=[],busy=false;
+let recOn=false,micLv=0,stream=null,proc=null,srcN=null,chunks=[],spoke=false,quiet=0,recT=0;
+
+function ctx(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A){AC=new A();AN=AC.createAnalyser();AN.fftSize=512;AN.connect(AC.destination)}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+let level=0;
+(function meter(){const d=new Uint8Array(256);(function f(){let v=0;if(AN&&cur){AN.getByteTimeDomainData(d);let s=0;for(const x of d)s+=((x-128)/128)**2;v=Math.min(1,Math.sqrt(s/d.length)*4)}if(recOn)v=Math.min(1,micLv*6);level+=(v-level)*.35;document.querySelectorAll('.orb').forEach(o=>o.style.setProperty('--lv',level.toFixed(3)));requestAnimationFrame(f)})()})();
+function status(t,think){$('#st1').textContent=t;$('#st2').textContent=t;document.querySelectorAll('.orb').forEach(o=>o.classList.toggle('think',!!think))}
+function stopSpeak(){if(cur){try{cur.stop()}catch(e){}cur=null}try{speechSynthesis.cancel()}catch(e){}}
+function b64ToBytes(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+async function playAudio(b64,mime){const a=ctx();if(!a)throw new Error('noctx');const u=b64ToBytes(b64);let buf;
+ if(/L16|pcm/i.test(mime)){const rate=+((/rate=(\d+)/i.exec(mime)||[])[1]||24000),n=u.length>>1,dv=new DataView(u.buffer);buf=a.createBuffer(1,n,rate);const ch=buf.getChannelData(0);for(let i=0;i<n;i++)ch[i]=dv.getInt16(i*2,true)/32768}
+ else buf=await a.decodeAudioData(u.buffer.slice(0));
+ stopSpeak();const s=a.createBufferSource();s.buffer=buf;s.connect(AN);cur=s;status('رغد تتكلم… (اضغطي عليها توقف)');
+ return new Promise(r=>{s.onended=()=>{if(cur===s)cur=null;status('معك يا ماما');r()};s.start()})}
+function browserSay(t){return new Promise(r=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.95;const vs=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));const f=vs.find(v=>/female|laila|hoda|zeina|amira|salma|mariam|lana/i.test(v.name))||vs[0];if(f)u.voice=f;u.onend=()=>{status('معك يا ماما');r()};u.onerror=()=>r();status('رغد تتكلم…');speechSynthesis.speak(u)}catch(e){r()}})}
+async function speak(text){if(!text)return;try{if(!CONFIG.api)throw 0;const j=await api({action:'tts',text});if(j.error)throw new Error(j.error);await playAudio(j.audio,j.mime)}catch(e){await browserSay(text)}}
+document.querySelectorAll('.orb').forEach(o=>o.onclick=()=>{if(cur||speechSynthesis.speaking){stopSpeak();status('معك يا ماما')}});
+$('#vt').onclick=()=>{voiceOn=!voiceOn;$('#vt').textContent=voiceOn?'🔊':'🔇';if(!voiceOn)stopSpeak();toast(voiceOn?'رغد بترد عليك بصوتها ♡':'رغد بترد كتابة بس')};
+$('#sayDk').onclick=()=>{ctx();speak('ذكر اليوم يا ماما: '+D[0]+'. وفضله: '+D[1])};
+$('#sayTp').onclick=()=>{ctx();speak('نصيحة اليوم يا ماما: '+TP[1])};
+
+/* ---------- التسجيل ---------- */
+async function startRec(btn){if(busy)return;const a=ctx();stopSpeak();
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('جوالك ما يدعم التسجيل هنا، اكتبي لي يا ماما ♡');return}
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){toast('لازم تسمحين للمايك عشان أسمعك ♡');return}
+ srcN=a.createMediaStreamSource(stream);proc=a.createScriptProcessor(4096,1,1);chunks=[];spoke=false;quiet=0;recT=Date.now();recOn=true;
+ proc.onaudioprocess=e=>{if(!recOn)return;const d=e.inputBuffer.getChannelData(0);chunks.push(new Float32Array(d));let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*d[i];micLv=Math.sqrt(s/(d.length/4));
+  if(micLv>.03)spoke=true;if(spoke&&micLv<.012)quiet+=d.length/a.sampleRate;else quiet=0;
+  if((spoke&&quiet>1.8)||Date.now()-recT>60000||(!spoke&&Date.now()-recT>9000))stopRec()};
+ srcN.connect(proc);proc.connect(a.destination);
+ document.querySelectorAll('.mic').forEach(m=>{m.classList.add('rec');m.textContent='⏹'});$('#ml1').textContent='أسمعك يا ماما…';status('أسمعك يا ماما… 👂')}
+function stopRec(){if(!recOn)return;recOn=false;micLv=0;
+ try{proc.disconnect();srcN.disconnect();stream.getTracks().forEach(t=>t.stop())}catch(e){}
+ document.querySelectorAll('.mic').forEach(m=>{m.classList.remove('rec');m.textContent='🎙️'});$('#ml1').textContent='اضغطي وتكلمي';
+ if(!spoke){status('ما سمعت شي، جربي مرة ثانية ♡');return}
+ const wav=toWav(chunks,AC.sampleRate,16000);openChat();send({audio:{mime:'audio/wav',data:wav}})}
+function toWav(ch,inRate,outRate){let len=0;ch.forEach(c=>len+=c.length);const all=new Float32Array(len);let o=0;ch.forEach(c=>{all.set(c,o);o+=c.length});
+ const ratio=inRate/outRate,n=Math.floor(len/ratio),pcm=new Int16Array(n);
+ for(let i=0;i<n;i++){const st=Math.floor(i*ratio),en=Math.min(len,Math.floor((i+1)*ratio));let s=0,c=0;for(let j=st;j<en;j++){s+=all[j];c++}const v=Math.max(-1,Math.min(1,c?s/c:0));pcm[i]=v<0?v*32768:v*32767}
+ const buf=new ArrayBuffer(44+n*2),dv=new DataView(buf),w=(p,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(p+i,s.charCodeAt(i))};
+ w(0,'RIFF');dv.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,outRate,true);dv.setUint32(28,outRate*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,n*2,true);
+ new Int16Array(buf,44).set(pcm);const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
+document.querySelectorAll('.mic').forEach(m=>m.onclick=()=>recOn?stopRec():startRec(m));
+
+/* ---------- المحادثة ---------- */
+function openChat(){$('#home').classList.add('hide');$('#chat').classList.remove('hide')}
+$('#back').onclick=()=>{stopSpeak();if(recOn)stopRec();$('#chat').classList.add('hide');$('#home').classList.remove('hide');status('مساعدتك الذكية… وش تبين اليوم يا الغالية؟')};
+function api(body){return fetch(CONFIG.api,{method:'POST',body:JSON.stringify(body)}).then(r=>r.json())}
+function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+function md(t){let h='',l=null;const c=()=>{if(l){h+=`</${l}>`;l=null}};
+ t.split('\n').forEach(x=>{x=x.trim();let m;if(!x){c();return}
+  if(m=x.match(/^#{1,6}\s+(.*)/)){c();h+=`<h4>${inline(m[1])}</h4>`}
+  else if(m=x.match(/^[-*•]\s+(.*)/)){if(l!=='ul'){c();h+='<ul>';l='ul'}h+=`<li>${inline(m[1])}</li>`}
+  else if(m=x.match(/^\d+[.)]\s+(.*)/)){if(l!=='ol'){c();h+='<ol>';l='ol'}h+=`<li>${inline(m[1])}</li>`}
+  else{c();h+=`<p>${inline(x)}</p>`}});c();return h}
+function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;$('#msgs').appendChild(d);setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'end'}),50);return d}
+async function send({text,audio}){if(busy)return;ctx();
+ if(text===undefined&&!audio)return;
+ const mine=add('me',audio?'<small>🎙️ رسالة صوتية</small><span>…</span>':esc(text));
+ const wait=add('typing','<i></i><i></i><i></i>');busy=true;status('لحظة يا ماما، أفكر لك…',true);
+ try{
+  if(!CONFIG.api)throw new Error('SETUP');
+  const j=await api({action:'chat',mode,text,audio,history:hist.slice(-8)});if(j.error)throw new Error(j.error);
+  if(audio)mine.querySelector('span').textContent=j.heard||'…';
+  hist.push({role:'user',text:j.heard||text||''},{role:'model',text:(j.reply||'').slice(0,2500)});
+  wait.remove();const m=add('her',md(j.reply)+'<div class="acts"><button class="again">🔊 اسمعي مرة ثانية</button></div>');
+  m.querySelector('.again').onclick=()=>{ctx();speak(j.speak||j.reply)};
+  busy=false;status('معك يا ماما');
+  if(voiceOn)speak(j.speak||j.reply);
+ }catch(e){wait.remove();busy=false;status('معك يا ماما');add('her err','<p>'+errMsg(String(e.message||e))+'</p>')}
+ mode='chat'}
+function errMsg(e){
+ if(e==='SETUP')return 'باقي خطوة يا رغد: حطي رابط الـWeb app في CONFIG.api داخل الكود.';
+ if(/NO_KEY/.test(e))return 'مفتاح Gemini مو موجود في Script Properties (GEMINI_KEY).';
+ if(/429/.test(e))return 'معليش يا ماما، فيه ضغط شوي. جربي بعد دقيقة ♡';
+ if(/Failed to fetch|Load failed|NetworkError|JSON/i.test(e))return 'معليش يا ماما، النت ضعيف أو فيه مشكلة اتصال. جربي مرة ثانية ♡';
+ return 'معليش يا ماما، صار خطأ بسيط. جربي مرة ثانية ♡'}
+$('#f1').onsubmit=e=>{e.preventDefault();const v=$('#q1').value.trim();if(!v)return;$('#q1').value='';mode='chat';openChat();send({text:v})};
+$('#f2').onsubmit=e=>{e.preventDefault();const v=$('#q2').value.trim();if(!v)return;$('#q2').value='';$('#q2').blur();send({text:v})};
+try{speechSynthesis.getVoices()}catch(e){}
+}
+</script>
+</body>
+</html>

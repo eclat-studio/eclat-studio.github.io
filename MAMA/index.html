@@ -102,6 +102,17 @@ footer b{font-family:Amiri,serif;font-size:22px;color:var(--rose);display:block}
 .chips{display:flex;gap:8px;overflow-x:auto;max-width:560px;margin:0 auto 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:15.5px;cursor:pointer}
+/* call mode */
+.call{background:radial-gradient(circle at 50% 30%,#fff3ea 0,#f8d9cf 45%,#e9b3b4 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(env(safe-area-inset-top) + 70px) 20px calc(env(safe-area-inset-bottom) + 30px)}
+.ctop{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:14px;right:14px;display:flex;justify-content:space-between}
+.ctop button{border:0;border-radius:999px;padding:12px 18px;font-size:17px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.75)}
+.ctop #endCall{background:#b0203f;color:#fff}
+.call .orb{width:min(56vw,230px);height:min(56vw,230px);flex:none}
+.cname{font-family:Amiri,serif;font-size:42px;font-weight:700;margin-top:26px}
+.cst{font-size:21px;color:var(--soft);margin-top:4px;min-height:32px}
+.cap{font-size:21px;line-height:1.8;max-width:520px;margin:18px auto 0;min-height:76px;color:var(--ink)}
+.call .mic{margin-top:22px;flex:none}
+.chint{font-size:15.5px;color:var(--soft);margin-top:12px}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-20px);z-index:30;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:16px;opacity:0;transition:.4s;pointer-events:none;max-width:92vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -152,8 +163,8 @@ footer b{font-family:Amiri,serif;font-size:22px;color:var(--rose);display:block}
 
   <div class="micbox">
     <button class="mic" id="mic1" aria-label="اضغطي وتكلمي">🎙️</button>
-    <div class="miclbl" id="ml1">اضغطي وتكلمي</div>
-    <div class="micsub">وإذا خلصتي سكتي شوي، وأنا أفهم لحالي ♡</div>
+    <div class="miclbl" id="ml1">اضغطي وكلميني</div>
+    <div class="micsub">نسولف بالصوت مثل المكالمة، على راحتك ♡</div>
   </div>
   <form class="type" id="f1"><input id="q1" placeholder="أو اكتبي هنا…" autocomplete="off"><button>إرسال</button></form>
 
@@ -175,6 +186,15 @@ footer b{font-family:Amiri,serif;font-size:22px;color:var(--rose);display:block}
     <div class="chips" id="chips"></div>
     <div class="in"><button class="mic" id="mic2" aria-label="اضغطي وتكلمي">🎙️</button><form class="type" id="f2"><input id="q2" placeholder="اكتبي هنا…" autocomplete="off"><button>إرسال</button></form></div>
   </div>
+</section>
+<section class="view hide call" id="call">
+  <div class="ctop"><button id="endCall">✕ إنهاء</button><button id="toChat">📝 اقرئي الكلام</button></div>
+  <div class="orb" id="orb3"></div>
+  <div class="cname">رغد</div>
+  <div class="cst" id="cst">…</div>
+  <div class="cap" id="cap"></div>
+  <button class="mic" id="cmic" aria-label="تكلمي">🎙️</button>
+  <div class="chint">تكلمي براحتك، وإذا سكتّي شوي أفهم إنك خلصتي ♡</div>
 </section>
 <div id="toast"></div>
 
@@ -278,7 +298,7 @@ const TILES=[
 ];
 $('#tiles').innerHTML=TILES.map((t,i)=>`<button class="tile${i===6?' wide':''}" data-i="${i}"><i>${t[1]}</i><div><b>${t[2]}</b><small>${t[3]}</small></div></button>`).join('');
 $('#chips').innerHTML=TILES.slice(0,6).map((t,i)=>`<button data-i="${i}">${t[1]} ${t[2]}</button>`).join('');
-document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const t=TILES[+b.dataset.i];mode=t[0];openChat();send({text:t[4]})});
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const t=TILES[+b.dataset.i];mode=t[0];if(b.closest('#chips')){send({text:t[4]})}else startCall(t[4])});
 
 /* ---------- الصوت ---------- */
 let AC=null,AN=null,voiceOn=true,cur=null,mode='chat',hist=[],busy=false;
@@ -287,47 +307,70 @@ let recOn=false,micLv=0,stream=null,proc=null,srcN=null,chunks=[],spoke=false,qu
 function ctx(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A){AC=new A();AN=AC.createAnalyser();AN.fftSize=512;AN.connect(AC.destination)}}if(AC&&AC.state==='suspended')AC.resume();return AC}
 let level=0;
 (function meter(){const d=new Uint8Array(256);(function f(){let v=0;if(AN&&cur){AN.getByteTimeDomainData(d);let s=0;for(const x of d)s+=((x-128)/128)**2;v=Math.min(1,Math.sqrt(s/d.length)*4)}if(recOn)v=Math.min(1,micLv*6);level+=(v-level)*.35;document.querySelectorAll('.orb').forEach(o=>o.style.setProperty('--lv',level.toFixed(3)));requestAnimationFrame(f)})()})();
-function status(t,think){$('#st1').textContent=t;$('#st2').textContent=t;document.querySelectorAll('.orb').forEach(o=>o.classList.toggle('think',!!think))}
-function stopSpeak(){if(cur){try{cur.stop()}catch(e){}cur=null}try{speechSynthesis.cancel()}catch(e){}}
+function status(t,think){$('#st1').textContent=t;$('#st2').textContent=t;$('#cst').textContent=t;document.querySelectorAll('.orb').forEach(o=>o.classList.toggle('think',!!think))}
+let endRes=null;function stopSpeak(){if(cur){try{cur.stop()}catch(e){}cur=null}try{speechSynthesis.cancel()}catch(e){}if(endRes){const r=endRes;endRes=null;r()}}
 function b64ToBytes(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
 async function playAudio(b64,mime){const a=ctx();if(!a)throw new Error('noctx');const u=b64ToBytes(b64);let buf;
  if(/L16|pcm/i.test(mime)){const rate=+((/rate=(\d+)/i.exec(mime)||[])[1]||24000),n=u.length>>1,dv=new DataView(u.buffer);buf=a.createBuffer(1,n,rate);const ch=buf.getChannelData(0);for(let i=0;i<n;i++)ch[i]=dv.getInt16(i*2,true)/32768}
  else buf=await a.decodeAudioData(u.buffer.slice(0));
  stopSpeak();const s=a.createBufferSource();s.buffer=buf;s.connect(AN);cur=s;status('رغد تتكلم… (اضغطي عليها توقف)');
- return new Promise(r=>{s.onended=()=>{if(cur===s)cur=null;status('معك يا ماما');r()};s.start()})}
-function browserSay(t){return new Promise(r=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.95;const vs=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));const f=vs.find(v=>/female|laila|hoda|zeina|amira|salma|mariam|lana/i.test(v.name))||vs[0];if(f)u.voice=f;u.onend=()=>{status('معك يا ماما');r()};u.onerror=()=>r();status('رغد تتكلم…');speechSynthesis.speak(u)}catch(e){r()}})}
-async function speak(text){if(!text)return;try{if(!CONFIG.api)throw 0;const j=await api({action:'tts',text});if(j.error)throw new Error(j.error);await playAudio(j.audio,j.mime)}catch(e){await browserSay(text)}}
+ return new Promise(r=>{endRes=r;s.onended=()=>{if(cur===s)cur=null;status('معك يا ماما');if(endRes===r){endRes=null;r()}};s.start()})}
+function browserSay(t){return new Promise(r=>{endRes=r;try{const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.95;const vs=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));const f=vs.find(v=>/female|laila|hoda|zeina|amira|salma|mariam|lana/i.test(v.name))||vs[0];if(f)u.voice=f;u.onend=()=>{status('معك يا ماما');if(endRes===r)endRes=null;r()};u.onerror=()=>{if(endRes===r)endRes=null;r()};status('رغد تتكلم…');speechSynthesis.speak(u)}catch(e){r()}})}
+const TTSC={};async function speak(text){if(!text)return;let j=TTSC[text];try{if(!j){if(!CONFIG.api)throw 0;j=await api({action:'tts',text});if(j.error)throw new Error(j.error);TTSC[text]=j}}catch(e){return browserSay(text)}try{await playAudio(j.audio,j.mime)}catch(e){await browserSay(text)}}
 document.querySelectorAll('.orb').forEach(o=>o.onclick=()=>{if(cur||speechSynthesis.speaking){stopSpeak();status('معك يا ماما')}});
 $('#vt').onclick=()=>{voiceOn=!voiceOn;$('#vt').textContent=voiceOn?'🔊':'🔇';if(!voiceOn)stopSpeak();toast(voiceOn?'رغد بترد عليك بصوتها ♡':'رغد بترد كتابة بس')};
 $('#sayDk').onclick=()=>{ctx();speak('ذكر اليوم يا ماما: '+D[0]+'. وفضله: '+D[1])};
 $('#sayTp').onclick=()=>{ctx();speak('نصيحة اليوم يا ماما: '+TP[1])};
 
 /* ---------- التسجيل ---------- */
-async function startRec(btn){if(busy)return;const a=ctx();stopSpeak();
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('جوالك ما يدعم التسجيل هنا، اكتبي لي يا ماما ♡');return}
- try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){toast('لازم تسمحين للمايك عشان أسمعك ♡');return}
- srcN=a.createMediaStreamSource(stream);proc=a.createScriptProcessor(4096,1,1);chunks=[];spoke=false;quiet=0;recT=Date.now();recOn=true;
+let recDone=null,maxWait=9000;
+async function getStream(){if(stream&&stream.active)return stream;stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});return stream}
+function releaseMic(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function record(wait){return new Promise(async res=>{if(recOn)return res(null);const a=ctx();stopSpeak();
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('جوالك ما يدعم التسجيل هنا، اكتبي لي يا ماما ♡');return res(null)}
+ try{await getStream()}catch(e){toast('لازم تسمحين للمايك عشان أسمعك ♡');return res(null)}
+ maxWait=wait||9000;srcN=a.createMediaStreamSource(stream);proc=a.createScriptProcessor(4096,1,1);chunks=[];spoke=false;quiet=0;recT=Date.now();recOn=true;recDone=res;
  proc.onaudioprocess=e=>{if(!recOn)return;const d=e.inputBuffer.getChannelData(0);chunks.push(new Float32Array(d));let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*d[i];micLv=Math.sqrt(s/(d.length/4));
   if(micLv>.03)spoke=true;if(spoke&&micLv<.012)quiet+=d.length/a.sampleRate;else quiet=0;
-  if((spoke&&quiet>1.8)||Date.now()-recT>60000||(!spoke&&Date.now()-recT>9000))stopRec()};
+  if((spoke&&quiet>1.8)||Date.now()-recT>60000||(!spoke&&Date.now()-recT>maxWait))endRec()};
  srcN.connect(proc);proc.connect(a.destination);
- document.querySelectorAll('.mic').forEach(m=>{m.classList.add('rec');m.textContent='⏹'});$('#ml1').textContent='أسمعك يا ماما…';status('أسمعك يا ماما… 👂')}
-function stopRec(){if(!recOn)return;recOn=false;micLv=0;
- try{proc.disconnect();srcN.disconnect();stream.getTracks().forEach(t=>t.stop())}catch(e){}
- document.querySelectorAll('.mic').forEach(m=>{m.classList.remove('rec');m.textContent='🎙️'});$('#ml1').textContent='اضغطي وتكلمي';
- if(!spoke){status('ما سمعت شي، جربي مرة ثانية ♡');return}
- const wav=toWav(chunks,AC.sampleRate,16000);openChat();send({audio:{mime:'audio/wav',data:wav}})}
+ document.querySelectorAll('.mic').forEach(m=>{m.classList.add('rec');m.textContent='⏹'});status('أسمعك يا ماما… 👂')})}
+function endRec(cancel){if(!recOn)return;recOn=false;micLv=0;
+ try{proc.disconnect();srcN.disconnect()}catch(e){}
+ document.querySelectorAll('.mic').forEach(m=>{m.classList.remove('rec');m.textContent='🎙️'});
+ const r=recDone;recDone=null;if(!r)return;
+ if(cancel||!spoke)return r(null);r(toWav(chunks,AC.sampleRate,16000))}
 function toWav(ch,inRate,outRate){let len=0;ch.forEach(c=>len+=c.length);const all=new Float32Array(len);let o=0;ch.forEach(c=>{all.set(c,o);o+=c.length});
  const ratio=inRate/outRate,n=Math.floor(len/ratio),pcm=new Int16Array(n);
  for(let i=0;i<n;i++){const st=Math.floor(i*ratio),en=Math.min(len,Math.floor((i+1)*ratio));let s=0,c=0;for(let j=st;j<en;j++){s+=all[j];c++}const v=Math.max(-1,Math.min(1,c?s/c:0));pcm[i]=v<0?v*32768:v*32767}
  const buf=new ArrayBuffer(44+n*2),dv=new DataView(buf),w=(p,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(p+i,s.charCodeAt(i))};
  w(0,'RIFF');dv.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,outRate,true);dv.setUint32(28,outRate*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,n*2,true);
  new Int16Array(buf,44).set(pcm);const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
-document.querySelectorAll('.mic').forEach(m=>m.onclick=()=>recOn?stopRec():startRec(m));
+
+/* ---------- وضع المكالمة: صوت على طول ---------- */
+let callOn=false,paused=false,misses=0,turnBusy=false;
+const views=['#home','#chat','#call'];
+function show(v){views.forEach(x=>$(x).classList.toggle('hide',x!==v))}
+async function startCall(firstText){ctx();callOn=true;paused=false;misses=0;show('#call');$('#cap').textContent='';
+ if(firstText){await callSend({text:firstText})}else if(!hist.length){await sayCap('هلا والله يا ماما، أنا رغد. قولي لي وش في خاطرك، أنا أسمعك ♡')}
+ if(callOn)callLoop()}
+function endCall(){callOn=false;paused=false;endRec(true);stopSpeak();releaseMic();show('#home');status('مساعدتك الذكية… وش تبين اليوم يا الغالية؟')}
+async function sayCap(t){$('#cap').textContent=t;if(callOn)await speak(t)}
+async function callSend(payload){turnBusy=true;status('لحظة يا ماما، أفكر لك…',true);$('#cap').textContent='';
+ const j=await send(payload,{silent:true});turnBusy=false;if(!callOn)return;
+ if(j&&j.reply){await sayCap(j.speak||j.reply)}else{await sayCap('معليش يا ماما، النت تعبان شوي. خلينا نجرب مرة ثانية ♡')}}
+async function callLoop(){while(callOn&&!paused){const wav=await record(12000);if(!callOn)return;
+  if(!wav){if(++misses>=2){paused=true;status('أنا هنا يا الغالية، اضغطي المايك إذا تبين تكلميني ♡');return}continue}
+  misses=0;await callSend({audio:{mime:'audio/wav',data:wav}})}}
+$('#endCall').onclick=endCall;
+$('#toChat').onclick=()=>{callOn=false;endRec(true);stopSpeak();releaseMic();show('#chat')};
+$('#cmic').onclick=()=>{ctx();if(recOn){endRec();return}if(cur||endRes){stopSpeak();return}if(turnBusy)return;paused=false;misses=0;callLoop()};
+$('#mic1').onclick=()=>startCall();
+$('#mic2').onclick=()=>startCall();
 
 /* ---------- المحادثة ---------- */
-function openChat(){$('#home').classList.add('hide');$('#chat').classList.remove('hide')}
-$('#back').onclick=()=>{stopSpeak();if(recOn)stopRec();$('#chat').classList.add('hide');$('#home').classList.remove('hide');status('مساعدتك الذكية… وش تبين اليوم يا الغالية؟')};
+function openChat(){show('#chat')}
+$('#back').onclick=()=>{stopSpeak();endRec(true);show('#home');status('مساعدتك الذكية… وش تبين اليوم يا الغالية؟')};
 function api(body){return fetch(CONFIG.api,{method:'POST',body:JSON.stringify(body)}).then(r=>r.json())}
 function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
 function md(t){let h='',l=null;const c=()=>{if(l){h+=`</${l}>`;l=null}};
@@ -337,7 +380,7 @@ function md(t){let h='',l=null;const c=()=>{if(l){h+=`</${l}>`;l=null}};
   else if(m=x.match(/^\d+[.)]\s+(.*)/)){if(l!=='ol'){c();h+='<ol>';l='ol'}h+=`<li>${inline(m[1])}</li>`}
   else{c();h+=`<p>${inline(x)}</p>`}});c();return h}
 function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;$('#msgs').appendChild(d);setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'end'}),50);return d}
-async function send({text,audio}){if(busy)return;ctx();
+async function send({text,audio},opt={}){if(busy)return null;ctx();let J=null;
  if(text===undefined&&!audio)return;
  const mine=add('me',audio?'<small>🎙️ رسالة صوتية</small><span>…</span>':esc(text));
  const wait=add('typing','<i></i><i></i><i></i>');busy=true;status('لحظة يا ماما، أفكر لك…',true);
@@ -349,9 +392,9 @@ async function send({text,audio}){if(busy)return;ctx();
   wait.remove();const m=add('her',md(j.reply)+'<div class="acts"><button class="again">🔊 اسمعي مرة ثانية</button></div>');
   m.querySelector('.again').onclick=()=>{ctx();speak(j.speak||j.reply)};
   busy=false;status('معك يا ماما');
-  if(voiceOn)speak(j.speak||j.reply);
+  J=j;if(voiceOn&&!opt.silent)speak(j.speak||j.reply);
  }catch(e){wait.remove();busy=false;status('معك يا ماما');add('her err','<p>'+errMsg(String(e.message||e))+'</p>')}
- mode='chat'}
+ mode='chat';return J}
 function errMsg(e){
  if(e==='SETUP')return 'باقي خطوة يا رغد: حطي رابط الـWeb app في CONFIG.api داخل الكود.';
  if(/NO_KEY/.test(e))return 'مفتاح Gemini مو موجود في Script Properties (GEMINI_KEY).';

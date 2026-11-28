@@ -42,4 +42,289 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mu
 .seg input{accent-color:var(--accent);width:18px;height:18px;margin:0}
 .seg label:has(input:checked){border-color:var(--accent);background:var(--tint);color:var(--accent-ink);font-weight:600}
 .sw{width:16px;height:16px;border-radius:5px;display:inline-block}
-.legend{font-size:14px;color
+.legend{font-size:14px;color:var(--muted);margin:16px 0 8px}
+.prompt{width:100%;min-height:340px;border-radius:14px;border:1px solid var(--line);background:var(--soft);padding:14px;font-size:14.5px;line-height:1.75;resize:vertical;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--soft);font-size:16px;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.main{background:var(--accent);border-color:transparent;color:var(--on);font-size:18px;font-weight:700;width:100%}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.how{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:var(--tint);font-size:15px}
+.how ol{margin:6px 0 0;padding-inline-start:20px}.how li{margin-bottom:4px}
+.fix{margin-top:14px;font-size:14px;color:var(--muted)}
+.fix button{margin-top:8px;width:100%}
+.status{min-height:1.6em;margin-top:8px;font-size:14px;font-weight:600;color:var(--accent-ink);text-align:center}
+.scrim{position:fixed;inset:0;background:rgba(10,16,14,.45);display:flex;justify-content:flex-start;z-index:10}
+.drawer{width:min(420px,100%);height:100%;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+.dhead{display:flex;align-items:center;justify-content:space-between}.dhead h2{margin:0;font-size:21px}
+.x{width:44px;height:44px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;border-radius:10px}
+.item{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px}
+.item .t{font-weight:600;line-height:1.45}.item .m{font-size:13px;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sm{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.sm.go{background:var(--tint);border-color:transparent;color:var(--accent-ink)}.sm.del{color:var(--warn)}
+.empty{color:var(--muted);padding:16px 2px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+.foot{text-align:center;font-size:13px;color:var(--muted);margin-top:26px}
+@media(max-width:860px){.out{position:static}}
+@media(max-width:600px){.fields,.row{grid-template-columns:minmax(0,1fr)}.prompt{min-height:260px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5c3-1 6-1 10 1v14c-4-2-7-2-10-1z"/><path d="M22 5c-3-1-6-1-10 1v14c4-2 7-2 10-1z"/></svg></div>
+    <div><h1>صفحة تُعلِّم</h1><p>برومبت جاهز يحوّل درسك إلى صفحة كتاب فاخرة</p></div>
+  </div>
+  <button class="pill" id="histBtn" type="button" aria-haspopup="dialog">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+    دروسي السابقة <span class="count" id="histCount">0</span>
+  </button>
+</header>
+
+<p class="hello">أهلًا أستاذة <mark id="hName">أحلام</mark></p>
+<p class="lead">عبّئي معلومات الدرس، وانسخي البرومبت الجاهز، ثم الصقيه في Gemini أو ChatGPT مع صورة صفحة الدرس.</p>
+
+<div class="grid">
+<section class="card form" aria-labelledby="s1">
+  <h2 id="s1"><span class="n">1</span>معلومات الدرس</h2>
+  <div class="fields">
+    <label class="f">المادة
+      <select id="subject">
+        <option>العلوم</option><option>الرياضيات</option><option>لغتي / اللغة العربية</option><option>اللغة الإنجليزية</option>
+        <option>الدراسات الإسلامية</option><option>الدراسات الاجتماعية</option><option>المهارات الرقمية</option>
+        <option>التفكير الناقد</option><option>المهارات الحياتية والأسرية</option><option>التربية الفنية</option><option value="">مادة أخرى…</option>
+      </select></label>
+    <label class="f" id="otherWrap" hidden>اسم المادة<input id="subjectOther" type="text" autocomplete="off"></label>
+    <label class="f">المرحلة والصف
+      <select id="grade">
+        <option>الأول الابتدائي</option><option>الثاني الابتدائي</option><option>الثالث الابتدائي</option><option>الرابع الابتدائي</option><option>الخامس الابتدائي</option><option>السادس الابتدائي</option>
+        <option selected>الأول المتوسط</option><option>الثاني المتوسط</option><option>الثالث المتوسط</option>
+        <option>الأول الثانوي</option><option>الثاني الثانوي</option><option>الثالث الثانوي</option>
+      </select></label>
+    <label class="f full">عنوان الدرس<input id="lesson" type="text" placeholder="مثال: أنواع الصخور" autocomplete="off"></label>
+    <label class="f">اسم المعلمة (يظهر توقيعًا)<input id="teacher" type="text" autocomplete="off"></label>
+    <label class="f">المدرسة (اختياري)<input id="school" type="text" autocomplete="off"></label>
+    <label class="f full">ملاحظات تركّز عليها الصفحة (اختياري)<textarea id="notes" placeholder="مثال: ركّزي على الفرق بين الصخور النارية والرسوبية"></textarea></label>
+  </div>
+
+  <p class="legend">صورة صفحة الدرس</p>
+  <div class="seg" role="radiogroup" aria-label="صورة صفحة الدرس">
+    <label><input type="radio" name="att" value="yes" checked>بأرفق صورة الدرس</label>
+    <label><input type="radio" name="att" value="no">بدون صورة (العنوان يكفي)</label>
+  </div>
+
+  <p class="legend">لغة الصفحة</p>
+  <div class="seg" role="radiogroup" aria-label="لغة الصفحة">
+    <label><input type="radio" name="lang" value="ar" checked>العربية</label>
+    <label><input type="radio" name="lang" value="en">English</label>
+  </div>
+
+  <p class="legend">ألوان الصفحة</p>
+  <div class="seg" role="radiogroup" aria-label="ألوان الصفحة" id="colors"></div>
+</section>
+
+<section class="card out" aria-labelledby="s2">
+  <h2 id="s2"><span class="n">2</span>البرومبت الجاهز</h2>
+  <textarea class="prompt" id="prompt" aria-label="البرومبت" spellcheck="false"></textarea>
+  <button class="btn main" id="copy" type="button" style="margin-top:12px">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    نسخ البرومبت
+  </button>
+  <div class="row">
+    <a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">افتحي Gemini</a>
+    <a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">افتحي ChatGPT</a>
+  </div>
+  <div class="status" id="status" role="status"></div>
+  <div class="how">
+    <b>الطريقة:</b>
+    <ol>
+      <li>اضغطي «نسخ البرومبت».</li>
+      <li>افتحي Gemini أو ChatGPT.</li>
+      <li id="howAttach">ارفقي صورة صفحة الدرس (زر + أو مشبك الورق).</li>
+      <li>الصقي البرومبت وأرسلي، وانتظري الصورة.</li>
+    </ol>
+  </div>
+  <div class="fix">
+    ظهرت كلمة عربية مكسورة أو حروف غير متصلة؟ انسخي هذا الطلب وأرسليه في نفس المحادثة:
+    <button class="btn" id="copyFix" type="button">نسخ طلب تصحيح الصورة</button>
+  </div>
+</section>
+</div>
+<p class="foot">الصور تُولَّد بالذكاء الاصطناعي؛ راجعي المحتوى قبل مشاركته مع الطالبات. فكرة البرومبت: وارفة، وتطوير: هيثم الشريف.</p>
+</div>
+
+<div class="scrim" id="hist" hidden>
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="histTitle">
+    <div class="dhead"><h2 id="histTitle">دروسي السابقة</h2>
+      <button class="x" id="histClose" type="button" aria-label="إغلاق"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="histList"></div>
+    <p class="foot" style="margin:0;text-align:start">كل برومبت تنسخينه يُحفظ هنا في هذا الجهاز.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const ls = {
+  get(k, d){ try { const v = localStorage.getItem('safha:' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ try { localStorage.setItem('safha:' + k, JSON.stringify(v)); } catch {} }
+};
+const COLORS = [
+  {k:'auto', n:'تلقائي', c:'conic-gradient(#6d9c86,#c98b5a,#5b7fa6,#6d9c86)', t:'اختر لوحة ألوان هادئة تناسب موضوع الدرس'},
+  {k:'green', n:'أخضر زيتي', c:'#4A7A6B', t:'أخضر زيتي هادئ مع لمسات عاجية ورملية'},
+  {k:'blue', n:'أزرق هادئ', c:'#4F7398', t:'أزرق هادئ مع درجات سماوية ناعمة'},
+  {k:'terra', n:'طيني دافئ', c:'#B0683F', t:'ألوان ترابية دافئة: طيني وكراميل ورملي'},
+  {k:'lav', n:'بنفسجي ناعم', c:'#7A6AA8', t:'بنفسجي ناعم مع وردي باهت'}
+];
+const ADAPT = {
+  'العلوم':'أضف تجربة بسيطة أو ملاحظة علمية، ورسمًا تخطيطيًا بمسميات دقيقة.',
+  'الرياضيات':'أضف مثالًا محلولًا خطوة بخطوة، مع كتابة الأرقام والرموز والمعادلات بدقة.',
+  'لغتي / اللغة العربية':'أضف أمثلة وتحليلًا لغويًا، مع تلوين الكلمات أو الحروف المستهدفة وضبطها بالشكل عند الحاجة.',
+  'اللغة الإنجليزية':'أضف أمثلة وكلمات مفتاحية بالإنجليزية مع صورة توضيحية لكل كلمة.',
+  'الدراسات الإسلامية':'اذكر اسم السورة ورقم الآية أو مصدر الحديث بدل كتابة النصوص الطويلة، واكتب أي نص شرعي قصير بدقة تامة.',
+  'الدراسات الاجتماعية':'استخدم خريطة توضيحية أو خطًا زمنيًا بمسميات واضحة.',
+  'المهارات الرقمية':'أضف مقطع كود قصير صحيح داخل نافذة محرر، مع شرح سطر بسطر.',
+  'التفكير الناقد':'أضف موقفًا للنقاش وأسئلة تفكير متدرجة.',
+  'المهارات الحياتية والأسرية':'اربط الدرس بموقف عملي من الحياة اليومية مع خطوات تطبيقية.',
+  'التربية الفنية':'أضف خطوات عمل فنية مصوّرة ومثالًا لعمل منجز.'
+};
+
+const saved = ls.get('form', {});
+const teacher0 = saved.teacher || 'أحلام';
+$('teacher').value = teacher0; $('school').value = saved.school || '';
+if (saved.grade) $('grade').value = saved.grade;
+if (saved.subject != null){ $('subject').value = saved.subject; }
+$('subjectOther').value = saved.subjectOther || '';
+$('hName').textContent = teacher0;
+
+const cbox = $('colors');
+COLORS.forEach(c => {
+  const l = document.createElement('label');
+  l.innerHTML = `<input type="radio" name="color" value="${c.k}" ${c.k === (saved.color || 'auto') ? 'checked' : ''}><span class="sw" aria-hidden="true" style="background:${c.c}"></span>`;
+  l.append(c.n); cbox.append(l);
+});
+const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
+
+function subjectName(){ return $('subject').value || $('subjectOther').value.trim() || 'المادة'; }
+function build(){
+  const subj = subjectName();
+  const grade = $('grade').value;
+  const lesson = $('lesson').value.trim();
+  const t = $('teacher').value.trim();
+  const sign = t ? (/^أ\.|^الأستاذة|^المعلمة/.test(t) ? t : 'أ. ' + t) : '';
+  const school = $('school').value.trim();
+  const notes = $('notes').value.trim();
+  const att = val('att') === 'yes';
+  const en = val('lang') === 'en';
+  const col = COLORS.find(c => c.k === val('color')) || COLORS[0];
+  const adapt = ADAPT[subj] || 'كيّف البناء التعليمي تلقائيًا مع طبيعة المادة.';
+  return `تصرّف كأنك خبير مناهج واستراتيجيات تعليم + مصمم تعليمي محترف + خبير تعلم بصري + مصمم كتب تعليمية وإخراج تحريري.
+
+«صفحة تُعلِّم | LEARNING BOOK»
+المدخلات:
+صفحة الدرس أو جزء منها: ${att ? 'مرفقة في الصورة — اقرأها بدقة واعتمد عليها' : 'غير مرفقة — اعتمد على عنوان الدرس والمنهج السعودي'}
+المادة: ${subj}
+الدرس: ${lesson || (att ? 'استخرجه من الصورة المرفقة' : '—')}
+المرحلة والصف: ${grade}
+${sign ? 'اسم المعلمة: ' + sign + '\n' : ''}${school ? 'المدرسة: ' + school + '\n' : ''}${notes ? 'تركيز خاص: ' + notes + '\n' : ''}
+المهمة:
+أنشئ مباشرة صورة تعليمية إبداعية واحدة تحاكي صفحة حقيقية داخل كتاب تعليمي فاخر مفتوح، تعيد بناء محتوى الدرس بأسلوب مبسط وذكي، دون الإخلال بالمفاهيم العلمية أو المحتوى المنهجي.
+
+الهندسة التعليمية:
+- عنوان جذاب يعكس المفهوم الرئيس.
+- مدخل قصير يثير الفضول.
+- شرح المفاهيم الأساسية بلغة تناسب ${grade}.
+- مثال تطبيقي أو ارتباط بالحياة اليومية.
+- رسمة تعليمية واحدة تشرح المفهوم بصريًا، وليست مجرد زينة.
+- خلاصة معرفية تساعد على التذكر.
+- سؤال ذكي للتحقق من الفهم.
+- ${adapt}
+
+الهوية البصرية:
+كتاب مفتوح واقعي، مقاس عمودي 2:3، تجليد ظاهر، صفحات متراكمة، انحناء طبيعي، ورق عاجي فاتح نظيف، خلفية داكنة مضببة تتناسب مع الدرس، ${en ? 'خط إنجليزي طباعي واضح واتجاه LTR' : 'خط عربي طباعي واضح'}، تظليل فسفوري محدود، ورسوم تعليمية دقيقة بالألوان المائية Watercolor، مع توزيع تحريري متجدد ومساحات بيضاء مريحة.
+الألوان: ${col.t}.
+
+ضوابط التنفيذ:
+حافظ على دقة المحتوى${att ? ' المرفق' : ''}، ولا تختلق معلومات. اجعل النص مختصرًا ومناسبًا للمرحلة${en ? '، ونص الصفحة بالإنجليزية' : '، واتجاه العربية RTL'}، مع سلامة الإملاء والقواعد والرموز والمعادلات والأكواد. ${en ? '' : 'اكتب كل كلمة عربية بحروف متصلة صحيحة وإملاء سليم، وقلّل عدد الكلمات وكبّر الخط حتى تبقى مقروءة. '}التزم بهوية وزارة التعليم عند توفرها، ولا تخترع شعارًا رسميًا.
+©️ هيثم الشريف 2026 | تُحفظ الحقوق عند النقل، ولا تظهر في المخرجات.
+
+دون أشخاص أو وجوه، ودون ازدحام أو بطاقات أو قوالب مكررة.${sign ? ' أضف توقيعًا صغيرًا أسفل الصفحة في المنتصف: ' + sign : ''}
+المخرج النهائي: صورة واحدة لصفحة تعليمية حقيقية داخل كتاب مفتوح، تجمع الفهم والجمال والتطبيق والتقويم، لا ملصقًا مسطحًا ولا شرحًا نصيًا خارج التصميم.
+
+ONE PAGE = ONE IMAGE
+NO COLLAGE — NO CONTACT SHEET`;
+}
+const FIX = 'أعد توليد الصورة نفسها بنفس التصميم والألوان والمحتوى، مع تصحيح أي كلمة عربية فيها خطأ إملائي أو حروف غير متصلة أو مقلوبة. إذا لزم الأمر قلّل النص وكبّر الخط ليبقى واضحًا ومقروءًا. صورة واحدة فقط بمقاس 2:3.';
+
+let edited = false;
+function refresh(){
+  $('otherWrap').hidden = $('subject').value !== '';
+  $('howAttach').hidden = val('att') !== 'yes';
+  $('hName').textContent = $('teacher').value.trim() || 'أحلام';
+  if (!edited) $('prompt').value = build();
+  ls.set('form', {teacher:$('teacher').value, school:$('school').value, grade:$('grade').value, subject:$('subject').value, subjectOther:$('subjectOther').value, color:val('color')});
+}
+document.querySelectorAll('input,select,textarea').forEach(el => { if (el.id !== 'prompt') el.addEventListener('input', () => { edited = false; refresh(); }); });
+document.querySelectorAll('input[type=radio]').forEach(el => el.addEventListener('change', () => { edited = false; refresh(); }));
+$('prompt').addEventListener('input', () => { edited = true; });
+
+let tt;
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 1900); }
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly',''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.append(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok;
+  }
+}
+
+let hist = ls.get('hist', []);
+function renderHist(){
+  $('histCount').textContent = String(hist.length);
+  const box = $('histList'); box.textContent = '';
+  if (!hist.length){ const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'لا توجد دروس بعد. أول برومبت تنسخينه يظهر هنا.'; box.append(p); return; }
+  hist.forEach((h, i) => {
+    const d = document.createElement('div'); d.className = 'item';
+    const t = document.createElement('div'); t.className = 't'; t.textContent = h.lesson || 'درس بدون عنوان';
+    const m = document.createElement('div'); m.className = 'm';
+    m.textContent = [h.subject, h.grade, new Date(h.at).toLocaleDateString('ar-SA-u-nu-arab-ca-gregory', {day:'numeric', month:'short'})].filter(Boolean).join(' · ');
+    const a = document.createElement('div'); a.className = 'acts';
+    const c = document.createElement('button'); c.type = 'button'; c.className = 'sm go'; c.textContent = 'نسخ البرومبت';
+    c.onclick = async () => { toast(await copyText(h.prompt) ? 'تم النسخ' : 'ما قدرت أنسخ'); };
+    const o = document.createElement('button'); o.type = 'button'; o.className = 'sm'; o.textContent = 'فتح وتعديل';
+    o.onclick = () => { $('prompt').value = h.prompt; edited = true; $('lesson').value = h.lesson || ''; closeHist(); $('prompt').focus(); };
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'sm del'; x.textContent = 'حذف';
+    x.onclick = () => { if (x.dataset.sure){ hist.splice(i, 1); ls.set('hist', hist); renderHist(); } else { x.dataset.sure = '1'; x.textContent = 'تأكيد الحذف'; setTimeout(() => { x.dataset.sure = ''; x.textContent = 'حذف'; }, 3500); } };
+    a.append(c, o, x); d.append(t, m, a); box.append(d);
+  });
+}
+function remember(prompt){
+  const rec = {lesson:$('lesson').value.trim(), subject:subjectName(), grade:$('grade').value, prompt, at:Date.now()};
+  hist = [rec, ...hist.filter(h => h.prompt !== prompt)].slice(0, 80);
+  ls.set('hist', hist); renderHist();
+}
+
+$('copy').onclick = async () => {
+  const p = $('prompt').value;
+  if (!$('lesson').value.trim() && val('att') === 'no'){ $('status').textContent = 'اكتبي عنوان الدرس، أو اختاري «بأرفق صورة الدرس».'; $('lesson').focus(); return; }
+  const ok = await copyText(p);
+  $('status').textContent = ok ? 'تم النسخ ✓ — افتحي Gemini أو ChatGPT والصقيه' : 'ما قدرت أنسخ؛ حدّدي النص في المربع وانسخيه يدويًا';
+  if (ok){ remember(p); toast('تم نسخ البرومبت'); }
+};
+$('copyFix').onclick = async () => { toast(await copyText(FIX) ? 'تم نسخ طلب التصحيح' : 'ما قدرت أنسخ'); };
+
+let lastFocus = null;
+function openHist(){ lastFocus = document.activeElement; $('hist').hidden = false; $('histClose').focus(); }
+function closeHist(){ $('hist').hidden = true; lastFocus && lastFocus.focus(); }
+$('histBtn').onclick = openHist; $('histClose').onclick = closeHist;
+$('hist').addEventListener('click', e => { if (e.target === $('hist')) closeHist(); });
+$('hist').addEventListener('keydown', e => { if (e.key === 'Escape') closeHist(); });
+
+refresh(); renderHist();
+}
+</script>
+</body>
+</html>

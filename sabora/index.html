@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>السبورة الإلكترونية التفاعلية | الرياضيات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--pri:#4f46e5;--pri2:#7c3aed;--bg:#f4f6fb;--card:#fff;--ink:#1e293b;--mut:#64748b;--ok:#16a34a;--bad:#dc2626;--line:#e2e8f0}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",Tahoma,"Geeza Pro","Noto Naskh Arabic",sans-serif;background:var(--bg);color:var(--ink)}
+body{margin:0;font-family:Tajawal,"Segoe UI",Tahoma,"Geeza Pro","Noto Naskh Arabic",sans-serif;background:var(--bg);color:var(--ink)}
 header{background:linear-gradient(90deg,var(--pri),var(--pri2));color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 header h1{margin:0;font-size:22px}
 header .who{text-align:left;font-size:14px;line-height:1.6}
@@ -78,6 +80,19 @@ td.wrong input{border-color:var(--bad);background:#fef2f2}
 .frac>*:last-child{border-top:2px solid currentColor}
 .frac input{width:56px;margin:2px 0;text-align:center}
 .chTitle{font-weight:700;color:var(--pri);margin:22px 0 2px;font-size:15px}
+.boardHead{display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:center;gap:12px;margin:12px 20px 0;background:#fff;border:7px solid #cbd5e1;border-radius:16px;padding:12px 18px;box-shadow:inset 0 0 0 1px #e2e8f0,0 2px 6px rgba(0,0,0,.06)}
+.bhDate{font-size:15px;line-height:1.7}.bhDate b{color:var(--pri)}
+.bhTitle{text-align:center}.bhTitle small{color:var(--mut);font-size:13px}
+#bhLesson{font-family:"Aref Ruqaa","Reem Kufi",serif;font-weight:700;font-size:clamp(26px,3.4vw,40px);color:#1d4ed8;line-height:1.3}
+.bhSub{text-align:left;font-family:"Aref Ruqaa",serif;font-size:22px;color:#b91c1c}
+.kwl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 20px 4px}
+.kw{border-radius:6px;padding:10px 12px 6px;box-shadow:0 3px 8px rgba(0,0,0,.08);position:relative}
+.kw::before{content:"";position:absolute;top:-8px;left:50%;width:60px;height:16px;margin-left:-30px;background:rgba(148,163,184,.35);border-radius:3px}
+.kw.k{background:#fef9c3;transform:rotate(-.6deg)}.kw.w{background:#dbeafe;transform:rotate(.5deg)}.kw.l{background:#dcfce7;transform:rotate(-.4deg)}
+.kw h4{margin:0 0 4px;font-family:"Aref Ruqaa",serif;font-size:21px;display:flex;justify-content:space-between;align-items:center}
+.kw textarea{width:100%;min-height:74px;border:0;background:transparent;font:16px/1.7 Tajawal,sans-serif;resize:vertical;padding:0;outline:none;color:#1e293b}
+.smart .q{font-weight:700}
+@media (max-width:760px){.boardHead{grid-template-columns:1fr;text-align:center}.bhSub{text-align:center}.kwl{grid-template-columns:1fr}}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:6px 0 16px}
 </style>
 </head>
@@ -87,7 +102,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:6px 0 16px}
     <h1>📐 السبورة الإلكترونية التفاعلية</h1>
     <small id="hSubject"></small>
   </div>
-  <div class="who"><div id="hTeacher"></div><div id="hSchool"></div></div>
+  
 </header>
 
 <!-- ========== الصفحة الرئيسية ========== -->
@@ -124,6 +139,16 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:6px 0 16px}
       <option value="free">سبورة حرّة</option>
     </select>
   </div>
+  <div class="boardHead">
+    <div class="bhDate"><div><b>اليوم:</b> <span id="bhDay"></span></div><div><b>التاريخ:</b> <span id="bhHijri"></span></div><div class="mut" id="bhGreg"></div></div>
+    <div class="bhTitle"><small>عنوان الدرس</small><div id="bhLesson"></div></div>
+    <div class="bhSub">الرياضيات</div>
+  </div>
+  <div class="kwl">
+    <div class="kw k"><h4>🧠 ماذا أعرف؟</h4><textarea id="kwlK" placeholder="ما تعرفه الطالبات قبل الدرس…"></textarea></div>
+    <div class="kw w"><h4>❓ ماذا أريد أن أتعلم؟</h4><textarea id="kwlW" placeholder="أسئلة الطالبات في بداية الحصة…"></textarea></div>
+    <div class="kw l"><h4>✅ ماذا تعلمت؟ <button class="btn sm" id="kwlFill">ملخص</button></h4><textarea id="kwlL" placeholder="يُكتب في نهاية الحصة…"></textarea></div>
+  </div>
   <nav id="tabs">
     <button data-tab="explain" class="on">الشرح</button>
     <button data-tab="practice">تدريبات تفاعلية</button>
@@ -131,15 +156,6 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:6px 0 16px}
 
   <div class="layout">
     <aside class="side">
-      <div class="card">
-        <h3>بيانات الطالبة</h3>
-        <label for="stName">اسم الطالبة</label>
-        <input type="text" id="stName" placeholder="اكتبي اسمك">
-        <label for="stClass">الفصل</label>
-        <input type="text" id="stClass" placeholder="مثال: ١/٢">
-        <div class="row"><button class="btn main" id="saveBtn">💾 حفظ العمل صورة PNG</button></div>
-      </div>
-
       <div class="card" id="lastCard">
         <h3>آخر نقطة</h3>
         <div class="big" id="lastPt">—</div>
@@ -153,6 +169,21 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:6px 0 16px}
         <textarea id="goalsEdit" class="hide" rows="6" placeholder="اكتبي كل هدف في سطر"></textarea>
         <div class="row hide" id="goalsSaveRow"><button class="btn ok" id="saveGoals">حفظ الأهداف</button></div>
         <p class="mut" id="tipTxt"></p>
+        <div class="row"><button class="btn sm" id="editNotes">✎ شرح السبورة</button></div>
+        <div id="notesWrap" class="hide">
+          <p class="mut" style="margin:6px 0">اكتبي كل سطر لوحده: <b>#</b> عنوان، <b>=</b> قانون بالأحمر، <b>*</b> مثال بالأخضر، وغيرها كلام عادي.</p>
+          <textarea id="notesEdit" rows="9" dir="rtl"></textarea>
+          <div class="row"><button class="btn ok" id="saveNotes">حفظ الشرح</button><button class="btn" id="resetNotes">الشرح الأصلي</button></div>
+        </div>
+      </div>
+
+      <!-- السؤال الذكي -->
+      <div class="card smart" data-tabpanel="explain">
+        <h3>🧩 سؤال ذكي <button class="btn sm" id="smartEdit">✎ تعديل</button></h3>
+        <div class="q" id="smartQ"></div>
+        <div class="res hide" id="smartA"></div>
+        <div class="row"><button class="btn main" id="smartBtn">💡 اكشفي الإجابة</button></div>
+        <div id="smartEditWrap" class="hide"><label>السؤال</label><textarea id="smartQIn" rows="3"></textarea><label>الإجابة</label><textarea id="smartAIn" rows="2"></textarea><div class="row"><button class="btn ok" id="smartSave">حفظ</button></div></div>
       </div>
 
       <!-- لوحة المستوى الإحداثي -->
@@ -276,8 +307,12 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:6px 0 16px}
 
     <section class="boardWrap" id="boardWrap">
       <div class="tools">
+        <span class="mut" id="toolHint" style="width:100%"></span>
         <button class="tool on" data-tool="point">● نقطة</button>
         <button class="tool" data-tool="seg">／ قطعة مستقيمة</button>
+        <button class="tool" data-tool="line">⟷ خط مستقيم</button>
+        <button class="tool" data-tool="rtri">◺ مثلث قائم</button>
+        <button class="tool" data-tool="poly">⬠ مضلع</button>
         <button class="tool" data-tool="pen">✎ القلم</button>
         <button class="tool" data-tool="text">أ كتابة نص</button>
         <input type="text" id="textBox" placeholder="النص هنا">
@@ -285,12 +320,16 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:6px 0 16px}
         <span class="sep"></span>
         <button class="tool" id="undoBtn">↶ تراجع</button>
         <button class="tool" id="clearBtn" style="color:var(--bad)">مسح الكل</button>
+        <button class="tool" id="demoBtn">↺ المثال الجاهز</button>
+        <button class="tool on" id="notesBtn">📝 الشرح على السبورة</button>
+        <button class="tool" id="saveBtn">📷 حفظ صورة السبورة</button>
         <span class="sep"></span>
         <span id="swatches"></span>
         <span class="sep"></span>
         <select id="range" style="width:auto">
           <option value="5">من ‎-٥ إلى ٥</option>
           <option value="10">من ‎-١٠ إلى ١٠</option>
+          <option value="20">من ‎-٢٠ إلى ٢٠</option>
         </select>
       </div>
       <canvas id="cv"></canvas>
@@ -300,8 +339,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:6px 0 16px}
 
 <div class="modal hide" id="modal">
   <div class="box">
-    <h3 style="margin-top:0">صورة العمل</h3>
-    <img id="outImg" alt="عمل الطالبة">
+    <h3 style="margin-top:0">صورة السبورة</h3>
+    <img id="outImg" alt="صورة السبورة">
     <p class="mut">إذا لم يبدأ التنزيل: اضغطي مطولًا على الصورة واختاري «حفظ الصورة».</p>
     <div class="row" style="justify-content:center">
       <a class="btn main" id="dlLink" download="عمل-الطالبة.png">تنزيل الصورة</a>
@@ -388,7 +427,7 @@ const LESSONS = [
   {ch:0, title:'التغير الطردي', kw:['طردي','متناسب','تغير طردي'], mode:'func', a:3, b:0,
    goals:['تتعرّف العلاقة الطردية ص = ك س.','تحدد ثابت التغير (ك).','تمثّل العلاقة الطردية بيانيًا وتلاحظ مرورها بنقطة الأصل.'],
    tip:'في التغير الطردي تكون النسبة ص ÷ س ثابتة، ويمر التمثيل بنقطة الأصل.', practice:['value','online']},
-  {ch:0, title:'الانعكاس', kw:['انعكاس','منعكس','تماثل'], mode:'transform', tr:'rx', trs:['rx','ry'],
+  {ch:0, title:'الانعكاس', kw:['انعكاس','منعكس','تماثل'], mode:'transform', tr:'ry', trs:['rx','ry'],
    goals:['تتعرّف الانعكاس حول محور السينات وحول محور الصادات.','تمثّل صورة شكل بالانعكاس.','تكتب إحداثيات الصورة.'],
    tip:'حول محور السينات: (س، ص) ← (س، −ص). حول محور الصادات: (س، ص) ← (−س، ص).', practice:['trans','transPlot']},
   {ch:0, title:'الانسحاب', kw:['انسحاب','ازاحه'], mode:'transform', tr:'tr', trs:['tr'],
@@ -477,7 +516,8 @@ function trDesc(t,p){
 }
 
 /* ===== الحالة ===== */
-const st={tool:'point',color:COLORS[1],range:5,objs:[],hist:[],quads:false,segStart:null,pen:null,letter:0};
+const st={tool:'point',color:COLORS[1],range:5,objs:[],hist:[],quads:false,segStart:null,pen:null,letter:0,notes:true,polyPts:[]};
+let TW=600,TH=600,BOX={x:0,y:0},NOTE={x:0,y:0,w:0,h:0},DPR=1;
 let lesson=FREE, lessonName='', mode='free', exObjs=[], awaitPlot=null;
 const cv=$('cv'), ctx=cv.getContext('2d'); let W=600;
 
@@ -489,10 +529,12 @@ function geom(){const R=st.range,pad=36,u=(W-2*pad)/(2*R),c=W/2;return{R,pad,u,c
 function fit(){
   if($('lesson').classList.contains('hide'))return;
   const wrapW=$('boardWrap').clientWidth-26, maxH=Math.max(320,window.innerHeight-150);
-  W=Math.floor(Math.min(wrapW,maxH,760));
-  const dpr=window.devicePixelRatio||1;
-  cv.width=W*dpr;cv.height=W*dpr;cv.style.width=W+'px';cv.style.height=W+'px';
-  ctx.setTransform(dpr,0,0,dpr,0,0);draw();
+  if(st.notes&&wrapW>=640){W=Math.floor(Math.min(wrapW-270,maxH,760));const nw=Math.min(wrapW-W-12,420);TW=W+12+nw;TH=W;NOTE={x:0,y:0,w:nw,h:W};BOX={x:nw+12,y:0};}
+  else if(st.notes){W=Math.floor(Math.min(wrapW,760));const nh=Math.max(220,layoutNotes(ctx,W).h);TW=W;TH=W+12+nh;BOX={x:0,y:0};NOTE={x:0,y:W+12,w:W,h:nh};}
+  else{W=Math.floor(Math.min(wrapW,maxH,760));TW=W;TH=W;BOX={x:0,y:0};NOTE={x:0,y:0,w:0,h:0};}
+  DPR=window.devicePixelRatio||1;
+  cv.width=TW*DPR;cv.height=TH*DPR;cv.style.width=TW+'px';cv.style.height=TH+'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);draw();
 }
 function arrow(c,x1,y1,x2,y2){const a=Math.atan2(y2-y1,x2-x1),h=9;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-h*Math.cos(a-0.4),y2-h*Math.sin(a-0.4));c.lineTo(x2-h*Math.cos(a+0.4),y2-h*Math.sin(a+0.4));c.closePath();c.fill();}
 function drawBoard(c){
@@ -505,7 +547,7 @@ function drawBoard(c){
   c.beginPath();c.moveTo(pad-16,sy(0));c.lineTo(W-pad+16,sy(0));c.stroke();
   c.beginPath();c.moveTo(sx(0),W-pad+16);c.lineTo(sx(0),pad-16);c.stroke();
   arrow(c,0,sy(0),W-pad+18,sy(0));arrow(c,W,sy(0),pad-18,sy(0));arrow(c,sx(0),W,sx(0),pad-18);arrow(c,sx(0),0,sx(0),W-pad+18);
-  const step=R>5?2:1;c.font='bold 12px Tahoma, sans-serif';c.direction='ltr';
+  const step=R>10?5:R>5?2:1;c.font='bold 12px Tahoma, sans-serif';c.direction='ltr';
   for(let i=-R;i<=R;i+=step){if(!i)continue;c.textAlign='center';c.textBaseline='top';c.fillText(fmtNum(i),sx(i),sy(0)+5);c.textAlign='right';c.textBaseline='middle';c.fillText(fmtNum(i),sx(0)-5,sy(i));}
   c.textAlign='right';c.textBaseline='top';c.fillText('٠',sx(0)-4,sy(0)+4);
   c.font='bold 18px Tahoma, sans-serif';c.fillStyle='#4f46e5';c.textAlign='center';c.textBaseline='bottom';c.fillText('س',W-pad+12,sy(0)-6);
@@ -518,6 +560,8 @@ function drawBoard(c){
   all.filter(o=>o.type==='point').forEach(o=>drawObj(c,o,g));
   c.restore();
   if(st.segStart){c.fillStyle='#f59e0b';c.beginPath();c.arc(sx(st.segStart.x),sy(st.segStart.y),8,0,7);c.fill();}
+  if(st.polyPts.length){c.strokeStyle=st.color;c.lineWidth=3;c.setLineDash([7,6]);c.beginPath();st.polyPts.forEach((q,i)=>i?c.lineTo(sx(q.x),sy(q.y)):c.moveTo(sx(q.x),sy(q.y)));c.stroke();c.setLineDash([]);
+    c.fillStyle='#f59e0b';c.beginPath();c.arc(sx(st.polyPts[0].x),sy(st.polyPts[0].y),9,0,7);c.fill();}
 }
 function drawObj(c,o,g){
   const {R,sx,sy}=g;c.strokeStyle=c.fillStyle=o.color;c.lineCap='round';c.lineJoin='round';c.setLineDash([]);
@@ -532,6 +576,7 @@ function drawObj(c,o,g){
   }else if(o.type==='poly'){
     c.lineWidth=3;c.beginPath();o.pts.forEach((p,i)=>i?c.lineTo(sx(p.x),sy(p.y)):c.moveTo(sx(p.x),sy(p.y)));if(o.pts.length>2)c.closePath();
     c.globalAlpha=.10;if(o.pts.length>2)c.fill();c.globalAlpha=1;c.stroke();
+    if(o.right){const [A,P,Q]=o.pts,k=0.4,ux=Math.sign(P.x-A.x)*k,vy=Math.sign(Q.y-A.y)*k;c.lineWidth=2;c.beginPath();c.moveTo(sx(A.x+ux),sy(A.y));c.lineTo(sx(A.x+ux),sy(A.y+vy));c.lineTo(sx(A.x),sy(A.y+vy));c.stroke();}
     if(o.name){const cx=o.pts.reduce((s,p)=>s+p.x,0)/o.pts.length,cy=o.pts.reduce((s,p)=>s+p.y,0)/o.pts.length;
       c.font='bold 16px Tahoma, sans-serif';c.direction='rtl';c.textAlign='center';c.textBaseline='middle';c.fillText(o.name,sx(cx),sy(cy));}
   }else if(o.type==='text'){
@@ -548,10 +593,10 @@ function drawObj(c,o,g){
     c.fillStyle=o.color;c.fillText(o.label,sx(lx),sy(ly)-10);
   }
 }
-function draw(){drawBoard(ctx);}
+function draw(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,TW,TH);ctx.save();ctx.translate(BOX.x,BOX.y);drawBoard(ctx);ctx.restore();if(st.notes&&NOTE.w)drawNotes(ctx,NOTE);}
 
 /* ===== التفاعل مع السبورة ===== */
-function world(e){const r=cv.getBoundingClientRect(),g=geom();return{x:(e.clientX-r.left-g.c)/g.u,y:(g.c-(e.clientY-r.top))/g.u};}
+function world(e){const r=cv.getBoundingClientRect(),g=geom();return{x:(e.clientX-r.left-BOX.x-g.c)/g.u,y:(g.c-(e.clientY-r.top-BOX.y))/g.u};}
 const snap=p=>({x:Math.round(p.x),y:Math.round(p.y)});
 const inRange=p=>Math.abs(p.x)<=st.range&&Math.abs(p.y)<=st.range;
 function setLast(x,y){$('lastPt').innerHTML=coordVis(x,y);$('lastQ').textContent=quadName(x,y);}
@@ -580,6 +625,17 @@ cv.addEventListener('pointerdown',e=>{
   else if(st.tool==='seg'){const s=snap(p);if(!inRange(s))return;
     if(!st.segStart){st.segStart=s;setLast(s.x,s.y);draw();}
     else{snapshot();addPoint(st.segStart);addPoint(s);if(st.segStart.x!==s.x||st.segStart.y!==s.y)st.objs.push({type:'seg',a:st.segStart,b:s,color:st.color});st.segStart=null;draw();}}
+  else if(st.tool==='line'||st.tool==='rtri'){const s=snap(p);if(!inRange(s))return;
+    if(!st.segStart){st.segStart=s;setLast(s.x,s.y);draw();return;}
+    const A=st.segStart;st.segStart=null;
+    if(st.tool==='line'){if(A.x===s.x&&A.y===s.y){draw();return;}snapshot();addPoint(A);addPoint(s);
+      st.objs.push(A.x===s.x?{type:'line',vertical:true,x0:A.x,color:st.color}:{type:'line',a:(s.y-A.y)/(s.x-A.x),b:A.y-(s.y-A.y)/(s.x-A.x)*A.x,color:st.color,label:''});}
+    else{if(A.x===s.x||A.y===s.y){$('toolHint').textContent='للمثلث القائم: اختاري رأس الزاوية القائمة، ثم نقطة ليست على نفس الخط الأفقي أو الرأسي.';draw();return;}
+      snapshot();const P={x:s.x,y:A.y},Q={x:A.x,y:s.y};addPoint(A);addPoint(P);addPoint(Q);st.objs.push({type:'poly',pts:[A,P,Q],color:st.color,right:true});}
+    draw();}
+  else if(st.tool==='poly'){const s=snap(p);if(!inRange(s))return;
+    if(st.polyPts.length>=3&&s.x===st.polyPts[0].x&&s.y===st.polyPts[0].y){snapshot();st.objs.push({type:'poly',pts:st.polyPts.slice(),color:st.color});st.polyPts=[];$('toolHint').textContent='تم رسم المضلع ✓';draw();return;}
+    if(!st.polyPts.length)snapshot();addPoint(s);st.polyPts.push(s);$('toolHint').textContent='انقري الرؤوس بالترتيب، ثم انقري على الرأس الأول لإغلاق المضلع.';draw();}
   else if(st.tool==='pen'){snapshot();st.pen={type:'path',pts:[p],color:st.color};st.objs.push(st.pen);cv.setPointerCapture(e.pointerId);}
   else if(st.tool==='text'){const t=$('textBox').value.trim();if(!t){$('textBox').focus();return;}snapshot();st.objs.push({type:'text',x:p.x,y:p.y,text:t,color:st.color});draw();}
   else if(st.tool==='eraser')erase(p);
@@ -588,11 +644,12 @@ cv.addEventListener('pointermove',e=>{if(st.pen){st.pen.pts.push(world(e));draw(
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>{st.pen=null;}));
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('[data-tool]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  st.tool=b.dataset.tool;st.segStart=null;$('textBox').style.display=st.tool==='text'?'inline-block':'none';draw();});
+  st.tool=b.dataset.tool;st.segStart=null;st.polyPts=[];$('textBox').style.display=st.tool==='text'?'inline-block':'none';
+  $('toolHint').textContent={line:'انقري نقطتين ليمر بهما خط مستقيم.',rtri:'انقري رأس الزاوية القائمة، ثم الرأس المقابل لها.',poly:'انقري رؤوس المضلع بالترتيب، ثم انقري على الرأس الأول لإغلاقه.',seg:'انقري نقطتين لرسم قطعة مستقيمة.'}[st.tool]||'';draw();});
 COLORS.forEach((col,i)=>{const s=document.createElement('span');s.className='sw'+(i===1?' on':'');s.style.background=col;
   s.onclick=()=>{document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));s.classList.add('on');st.color=col;};$('swatches').appendChild(s);});
 $('undoBtn').onclick=undo;
-function clearBoard(){st.objs=[];exObjs=[];st.letter=0;st.segStart=null;st.hist=[];$('lastPt').textContent='—';$('lastQ').textContent='انقري على السبورة لتمثيل نقطة';}
+function clearBoard(){st.objs=[];exObjs=[];st.letter=0;st.segStart=null;st.polyPts=[];st.hist=[];$('lastPt').textContent='—';$('lastQ').textContent='انقري على السبورة لتمثيل نقطة';}
 $('clearBtn').onclick=()=>{snapshot();const h=st.hist;clearBoard();st.hist=h;$('trRes').innerHTML='';draw();};
 $('range').onchange=e=>{st.range=+e.target.value;draw();};
 $('quadBtn').onclick=()=>{st.quads=!st.quads;$('quadBtn').textContent=st.quads?'إخفاء أسماء الأرباع':'إظهار أسماء الأرباع';draw();};
@@ -851,7 +908,7 @@ function pcUpdate(){const n=st.cells.filter(Boolean).length,g=gcd(n,100);
   $('pcRes').innerHTML='المظلل: <b>'+toAr(n)+'</b> من ١٠٠ مربع<br>النسبة المئوية: <b>'+toAr(n)+'٪</b><br>الكسر: '+fracHTML(n,100)+(g>1&&n?' = '+fracHTML(n/g,100/g):'')+'<br>الكسر العشري: <b>'+fmtVal(n/100)+'</b>';draw();}
 $('pcFill').onclick=()=>{let n=Math.round(parseNum($('pcIn').value));if(isNaN(n))return;n=Math.max(0,Math.min(100,n));st.cells=st.cells.map((_,i)=>i<n);pcUpdate();};
 $('pcClear').onclick=()=>{st.cells=new Array(100).fill(false);pcUpdate();};
-function toggleCell(e){const r=cv.getBoundingClientRect(),{x0,y0,cell}=pcGeom(),px=e.clientX-r.left,py=e.clientY-r.top;
+function toggleCell(e){const r=cv.getBoundingClientRect(),{x0,y0,cell}=pcGeom(),px=e.clientX-r.left-BOX.x,py=e.clientY-r.top-BOX.y;
   const col=9-Math.floor((px-x0)/cell),row=Math.floor((py-y0)/cell);if(col<0||col>9||row<0||row>9)return;const i=row*10+col;st.cells[i]=!st.cells[i];pcUpdate();}
 
 /* ---------- التحويل بين الوحدات ---------- */
@@ -945,6 +1002,211 @@ Object.assign(GEN,{
       options(ord.map(k=>fracHTML(ch[k][0],ch[k][1])),ord.indexOf(0));}}
 });
 
+/* =========================================================
+   الشرح المكتوب على السبورة لكل درس
+   # عنوان   = قانون (بالأحمر داخل إطار)   * مثال/خطوة (بالأخضر)   غير ذلك: كلام عادي
+   ========================================================= */
+const NOTES = {
+'٣-١ كتابة العبارات الجبرية والمعادلات':`# العبارة الجبرية
+تحتوي متغيرًا وعملية، ولا تحتوي إشارة =
+= عدد مضافًا إليه ٥ ← ن + ٥
+* ثلاثة أمثال عدد ← ٣ن
+* عدد مطروحًا منه ٤ ← ن − ٤
+# المعادلة
+جملة رياضية فيها إشارة =
+= عدد زائد ٧ يساوي ١٢ ← ن + ٧ = ١٢`,
+'استكشاف: حل المعادلات باستعمال النماذج':`# حل المعادلة بالنماذج
+البطاقة الخضراء = س ، الصفراء = +١ ، الحمراء = −١
+= س + ٣ = ٧
+* نحذف ٣ بطاقات صفراء من الطرفين
+* يبقى: س = ٤
+المعادلة مثل الميزان: ما نفعله بطرف نفعله بالآخر.`,
+'٣-٢ معادلات الجمع والطرح':`# معادلات الجمع والطرح
+= س + ٤ = ٩
+* نطرح ٤ من الطرفين ← س = ٥
+= س − ٣ = ٨
+* نضيف ٣ إلى الطرفين ← س = ١١
+التحقق: نعوّض قيمة س في المعادلة الأصلية.`,
+'٣-٣ معادلات الضرب':`# معادلات الضرب
+= ٣س = ١٢
+* نقسم الطرفين على ٣
+* س = ٤
+التحقق: ٣ × ٤ = ١٢ ✓`,
+'٣-٤ استراتيجية حل المسألة: الحل عكسيًا':`# الحل عكسيًا
+نبدأ من النهاية ونرجع خطوة خطوة.
+= عدد ضُرب في ٢ ثم أُضيف إليه ٣ فأصبح ١٥
+* نبدأ من ١٥ ونطرح ٣ ← ١٢
+* نقسم على ٢ ← ٦
+* العدد هو ٦
+الجمع عكسه الطرح، والضرب عكسه القسمة.`,
+'٣-٥ المعادلات ذات الخطوتين':`# المعادلة ذات الخطوتين
+= ٢س + ٣ = ١١
+* الخطوة ١: نطرح ٣ من الطرفين ← ٢س = ٨
+* الخطوة ٢: نقسم على ٢ ← س = ٤
+التحقق: ٢ × ٤ + ٣ = ١١ ✓`,
+'٣-٦ القياس: المحيط والمساحة':`# المحيط والمساحة
+= محيط المستطيل = ٢ل + ٢ض
+= مساحة المستطيل = ل × ض
+* مستطيل طوله ٦ وعرضه ٤
+* المحيط = ١٢ + ٨ = ٢٠ وحدة
+* المساحة = ٦ × ٤ = ٢٤ وحدة مربعة
+المربع: المحيط = ٤ل ، المساحة = ل²`,
+'استكشاف: تمثيل العلاقات بيانيًا':`# تمثيل العلاقات بيانيًا
+في كل علبة قلمان: ص = ٢س
+* س = ١ ← ص = ٢ ← (١، ٢)
+* س = ٢ ← ص = ٤ ← (٢، ٤)
+نمثّل الأزواج المرتبة ونلاحظ النمط.`,
+'٣-٧ التمثيل البياني للدوال':`# التمثيل البياني للدالة
+= ص = ٢س + ١
+* نختار قيمًا لـ س ونعوّض في القاعدة
+* س = ١ ← ص = ٢ × ١ + ١ = ٣
+* الزوج المرتب (١، ٣)
+نمثّل الأزواج ونصل بينها: النقاط على استقامة واحدة، فالدالة خطية.`,
+'٤-١ النسبة':`# النسبة
+مقارنة بين كميتين بالقسمة.
+= ١٢ تفاحة إلى ٨ برتقالات
+* أبسط صورة: نقسم على ٤ ← ٣ إلى ٢
+* تُكتب: ٣ إلى ٢ أو ٣ : ٢ أو كسرًا
+نسب متكافئة: ٣ إلى ٢ = ٦ إلى ٤ = ٩ إلى ٦`,
+'٤-٢ المعدّل':`# المعدّل ومعدل الوحدة
+المعدل: نسبة بين كميتين بوحدتين مختلفتين.
+= ٢٤٠ كم في ٣ ساعات
+* معدل الوحدة = ٢٤٠ ÷ ٣
+* = ٨٠ كم لكل ساعة
+لمقارنة الأسعار نجد سعر الوحدة لكل منتج.`,
+'٤-٣ القياس: التحويل بين الوحدات الإنجليزية':`# الوحدات الإنجليزية
+= ١ قدم = ١٢ بوصة
+= ١ ياردة = ٣ أقدام
+= ١ رطل = ١٦ أونصة
+= ١ جالون = ٤ كوارت
+* من الكبيرة إلى الصغيرة نضرب
+* من الصغيرة إلى الكبيرة نقسم`,
+'٤-٤ القياس: التحويل بين الوحدات المترية':`# الوحدات المترية
+= ١ كم = ١٠٠٠ م
+= ١ م = ١٠٠ سم ، ١ سم = ١٠ مم
+= ١ كجم = ١٠٠٠ جم ، ١ لتر = ١٠٠٠ مل
+* ٣٫٥ م = ٣٫٥ × ١٠٠ = ٣٥٠ سم
+* ٥٠٠ جم = ٥٠٠ ÷ ١٠٠٠ = ٠٫٥ كجم`,
+'٤-٥ الجبر: حل التناسبات':`# حل التناسب
+التناسب: نسبتان متكافئتان.
+= الضرب التبادلي
+* ٣ على ٤ = ٩ على س
+* ٣ × س = ٤ × ٩
+* ٣س = ٣٦ ← س = ١٢`,
+'٤-٦ استراتيجية حل المسألة: الرسم':`# استراتيجية الرسم
+نرسم شريطًا ونقسمه أجزاءً متساوية.
+= ثلثا الطالبات = ١٦ طالبة
+* الثلثان = جزءان ← الجزء = ١٦ ÷ ٢ = ٨
+* الكل = ٣ أجزاء = ٣ × ٨ = ٢٤ طالبة`,
+'٤-٧ مقياس الرسم':`# مقياس الرسم
+= ١ سم على الخريطة ← ٢٥ كم حقيقية
+* المسافة على الخريطة ٤ سم
+* الحقيقية = ٤ × ٢٥ = ١٠٠ كم
+الطول على الرسم = الطول الحقيقي ÷ ما يمثله السنتيمتر.`,
+'٤-٨ الكسور والنسب المئوية':`# الكسور والنسب المئوية
+النسبة المئوية: جزء من مئة.
+= ٣٥٪ = ٣٥ من ١٠٠ = ٧ من ٢٠
+* ٣ من ٤ = ٧٥ من ١٠٠ = ٧٥٪
+* نضرب البسط والمقام ليصبح المقام ١٠٠`,
+'المستوى الإحداثي':`# المستوى الإحداثي
+محوران متعامدان يتقاطعان في نقطة الأصل (٠، ٠).
+= الزوج المرتب (س، ص)
+* س: نتحرك أفقيًا يمينًا أو يسارًا
+* ص: نتحرك رأسيًا لأعلى أو لأسفل
+# الأرباع
+الأول: س و ص موجبتان
+الثاني: س سالبة و ص موجبة
+الثالث: س و ص سالبتان
+الرابع: س موجبة و ص سالبة`,
+'التغير الطردي':`# التغير الطردي
+= ص = ك س
+* ك ثابت التغير = ص ÷ س
+* ص = ٦ عندما س = ٢ ← ك = ٣
+التمثيل مستقيم يمر بنقطة الأصل.`,
+'الانعكاس':`# الانعكاس
+= حول محور الصادات: (س، ص) ← (−س، ص)
+= حول محور السينات: (س، ص) ← (س، −ص)
+* أ(٢، ٤) ← أ′ حول الصادات
+* ب(٤، ١) ← ب′ حول الصادات
+الأصل وصورته متطابقان، والمحور في المنتصف بينهما.`,
+'الانسحاب':`# الانسحاب
+= (س، ص) ← (س + أ، ص + ب)
+* أ موجبة: يمين ، أ سالبة: يسار
+* ب موجبة: لأعلى ، ب سالبة: لأسفل
+الشكل ينزلق دون أن يدور أو يتغير حجمه.`,
+'الدوران':`# الدوران حول نقطة الأصل
+= ٩٠° عكس عقارب الساعة: (س، ص) ← (−ص، س)
+= ١٨٠°: (س، ص) ← (−س، −ص)
+= ٩٠° مع عقارب الساعة: (س، ص) ← (ص، −س)
+الشكل يحافظ على أبعاده بعد الدوران.`,
+'التمدد':`# التمدد
+= (س، ص) ← (ك س، ك ص)
+* ك أكبر من ١: تكبير
+* ك بين ٠ و ١: تصغير
+* أ(١، ٢) بمعامل ٢ ← أ′(٢، ٤)`,
+'التحويلات الهندسية':`# التحويلات الهندسية
+= الانعكاس: قلب حول مستقيم
+= الانسحاب: انزلاق
+= الدوران: لفّ حول نقطة
+الأصل: الشكل قبل التحويل.
+الصورة: الشكل بعده، ونرمز لرؤوسها أ′ ب′ ج′`,
+'نظرية فيثاغورس':`# نظرية فيثاغورس
+في المثلث القائم الزاوية:
+= أ² + ب² = ج²
+* أ ، ب: الساقان ، ج: الوتر
+* ٣² + ٤² = ٩ + ١٦ = ٢٥
+* ج = √٢٥ = ٥
+الوتر أطول أضلاع المثلث، ويقابل الزاوية القائمة.`,
+'المسافة بين نقطتين':`# المسافة بين نقطتين
+= ف² = (فرق السينات)² + (فرق الصادات)²
+* أ(٠، ٠) ، ب(٣، ٤)
+* ف² = ٩ + ١٦ = ٢٥ ← ف = ٥
+المسافة هي وتر مثلث قائم.`,
+'الميل':`# الميل
+= م = التغير الرأسي ÷ التغير الأفقي
+* من (٠، ١) إلى (٢، ٥)
+* م = ٤ ÷ ٢ = ٢
+موجب: صاعد ، سالب: هابط ، صفر: أفقي`,
+'المضلعات على المستوى الإحداثي':`# المضلعات على المستوى الإحداثي
+نمثّل الرؤوس ونصل بينها بالترتيب.
+= طول الضلع الأفقي = فرق السينات
+= طول الضلع الرأسي = فرق الصادات
+* مستطيل ٦ × ٤ ← المساحة ٢٤ وحدة مربعة`
+};
+
+/* ---------- رسم الشرح على السبورة ---------- */
+function notesText(){return store.get('notes:'+lessonName)||NOTES[lesson.title]||(lesson.goals&&lesson.goals.length?'# '+lessonName+'\n'+lesson.goals.map(g=>'* '+g).join('\n'):'# '+(lessonName||'سبورة حرّة')+'\nاكتبي شرح الدرس من زر «✎ شرح السبورة».');}
+const FONT_HAND='"Aref Ruqaa","Reem Kufi","Geeza Pro",serif', FONT_BODY='Tajawal,"Segoe UI",Tahoma,sans-serif';
+function wrapLine(c,s,maxW){const words=s.split(' '),out=[];let cur='';words.forEach(w=>{const t=cur?cur+' '+w:w;if(c.measureText(t).width>maxW&&cur){out.push(cur);cur=w;}else cur=t;});if(cur)out.push(cur);return out;}
+function layoutNotes(c,w){
+  const items=[],inner=w-36;let y=58;
+  notesText().split('\n').map(s=>s.trim()).filter(Boolean).forEach(line=>{
+    let kind='t',s=line;if(line.startsWith('#')){kind='h';s=line.replace(/^#\s*/,'');}else if(line.startsWith('=')){kind='f';s=line.replace(/^=\s*/,'');}else if(line.startsWith('*')){kind='e';s=line.replace(/^\*\s*/,'');}
+    const font=kind==='h'?'bold 24px '+FONT_HAND:kind==='f'?'bold 18px '+FONT_BODY:'16px '+FONT_BODY;c.font=font;
+    const lh=kind==='h'?34:kind==='f'?28:25,lines=wrapLine(c,(kind==='e'?'◂ ':'')+s,inner-(kind==='f'?16:0));
+    if(kind==='h'&&items.length)y+=8;
+    items.push({kind,font,lines,y,lh});y+=lines.length*lh+(kind==='f'?14:kind==='h'?6:4);});
+  return{items,h:y+40};
+}
+function drawNotes(c,R){
+  if(R.w<120)return;c.save();c.translate(R.x,R.y);
+  rrect(c,2,2,R.w-4,R.h-4,14,'#fdfdfb','#94a3b8');
+  c.fillStyle='#e2e8f0';c.fillRect(2+14,R.h-22,R.w-32,8);
+  ['#2563eb','#dc2626','#16a34a'].forEach((col,i)=>{rrect(c,R.w-60-i*44,R.h-30,34,10,4,col,null);});
+  c.font='bold 15px '+FONT_BODY;c.fillStyle='#64748b';c.direction='rtl';c.textAlign='right';c.textBaseline='middle';c.fillText('شرح الدرس',R.w-18,26);
+  c.strokeStyle='#cbd5e1';c.lineWidth=1;c.beginPath();c.moveTo(16,42);c.lineTo(R.w-16,42);c.stroke();
+  const L=layoutNotes(c,R.w);
+  c.save();c.beginPath();c.rect(0,44,R.w,R.h-80);c.clip();
+  L.items.forEach(it=>{c.font=it.font;c.direction='rtl';c.textAlign='right';c.textBaseline='middle';
+    if(it.kind==='f'){const bh=it.lines.length*it.lh+8;c.setLineDash([6,5]);rrect(c,12,it.y-4,R.w-24,bh,10,'#fef2f2','#ef4444');c.setLineDash([]);}
+    c.fillStyle=it.kind==='h'?'#1d4ed8':it.kind==='f'?'#b91c1c':it.kind==='e'?'#15803d':'#1e293b';
+    it.lines.forEach((ln,i)=>c.fillText(ln,R.w-(it.kind==='f'?26:18),it.y+i*it.lh+it.lh/2));
+    if(it.kind==='h'){const w=Math.min(c.measureText(it.lines[0]).width,R.w-36);c.strokeStyle='#93c5fd';c.lineWidth=3;c.beginPath();
+      for(let x=0;x<=w;x+=6){const px=R.w-18-x,py=it.y+it.lh+1+Math.sin(x/6)*2;x?c.lineTo(px,py):c.moveTo(px,py);}c.stroke();}
+  });
+  c.restore();c.restore();
+}
+
 function newQ(){
   exObjs=[];awaitPlot=null;sceneOv=null;ex.done=false;$('qFb').textContent='';$('qOpts').innerHTML='';$('qInputWrap').classList.add('hide');$('qInput').value='';
   st.range=5;$('range').value='5';
@@ -969,6 +1231,107 @@ function setTab(t){
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 function setMode(m){mode=m;$('modeSel').value=m;const t=document.querySelector('#tabs .on').dataset.tab;setTab(t);}
 $('modeSel').onchange=e=>setMode(e.target.value);
+
+/* =========================================================
+   السؤال الذكي + ماذا أعرف (التعلّم القبلي) لكل درس
+   ========================================================= */
+const SMART = {
+'٣-١ كتابة العبارات الجبرية والمعادلات':['هل ٣ن + ٢ معادلة؟ ولماذا؟','لا، هي عبارة جبرية؛ لأنها لا تحتوي إشارة المساواة.'],
+'استكشاف: حل المعادلات باستعمال النماذج':['كيف تمثّلين س + ٢ = ٥ بالبطاقات؟ وكم بطاقة تحذفين؟','بطاقة س وبطاقتان صفراوان تقابل ٥ صفراء، نحذف بطاقتين من الطرفين فيبقى س = ٣.'],
+'٣-٢ معادلات الجمع والطرح':['قالت ريم: حل س − ٥ = ١٠ هو ٥. هل إجابتها صحيحة؟','لا، نضيف ٥ إلى الطرفين فيكون س = ١٥.'],
+'٣-٣ معادلات الضرب':['إذا كان ٤س = ٢٠، فما قيمة ٨س دون أن تجدي س؟','٨س ضعف ٤س، إذن ٨س = ٤٠.'],
+'٣-٤ استراتيجية حل المسألة: الحل عكسيًا':['فكّرتُ في عدد، قسمته على ٣ ثم طرحت ٢ فكان الناتج ٤. ما العدد؟','نعكس: ٤ + ٢ = ٦، ثم ٦ × ٣ = ١٨.'],
+'٣-٥ المعادلات ذات الخطوتين':['اكتبي معادلة ذات خطوتين حلّها س = ٣.','مثل: ٢س + ١ = ٧ (وتوجد إجابات أخرى كثيرة).'],
+'٣-٦ القياس: المحيط والمساحة':['مستطيلان محيط كلٍّ منهما ٢٠ سم، هل لهما المساحة نفسها؟','ليس بالضرورة: ٦ × ٤ مساحته ٢٤ سم²، و ٩ × ١ مساحته ٩ سم².'],
+'استكشاف: تمثيل العلاقات بيانيًا':['سعر الكتاب ٥ ريالات. كم سعر ٧ كتب؟ وكيف يبدو التمثيل؟','ص = ٥س، سعر ٧ كتب = ٣٥ ريالًا، والنقاط على مستقيم يمر بنقطة الأصل.'],
+'٣-٧ التمثيل البياني للدوال':['هل النقطة (٣، ٧) تقع على تمثيل الدالة ص = ٢س + ١؟','نعم؛ لأن ٢ × ٣ + ١ = ٧.'],
+'٤-١ النسبة':['نسبة الأقلام الزرقاء إلى الحمراء ٣ إلى ٢، ومجموعها ٢٥ قلمًا. كم قلمًا أزرق؟','مجموع الأجزاء ٥، والجزء = ٢٥ ÷ ٥ = ٥، فالزرقاء = ٣ × ٥ = ١٥ قلمًا.'],
+'٤-٢ المعدّل':['أيهما أوفر: ٣ علب بـ ١٢ ريالًا، أم ٥ علب بـ ١٨ ريالًا؟','سعر العلبة ٤ ريالات مقابل ٣٫٦ ريال، فالعرض الثاني أوفر.'],
+'٤-٣ القياس: التحويل بين الوحدات الإنجليزية':['أيهما أطول: ٤ أقدام أم ٥٠ بوصة؟','٤ أقدام = ٤٨ بوصة، إذن ٥٠ بوصة أطول.'],
+'٤-٤ القياس: التحويل بين الوحدات المترية':['رتّبي من الأصغر: ٢ م ، ١٥٠ سم ، ٠٫٠٠٣ كم','١٥٠ سم (١٫٥ م) ثم ٢ م ثم ٠٫٠٠٣ كم (٣ م).'],
+'٤-٥ الجبر: حل التناسبات':['٤ أقلام ثمنها ٦ ريالات، فكم ثمن ١٠ أقلام؟','٤ على ٦ = ١٠ على س ← ٤س = ٦٠ ← س = ١٥ ريالًا.'],
+'٤-٦ استراتيجية حل المسألة: الرسم':['ربع مبلغ يساوي ٣٠ ريالًا. ارسمي نموذجًا وأوجدي ثلاثة أرباعه.','الجزء الواحد = ٣٠، فثلاثة أرباع المبلغ = ٣ × ٣٠ = ٩٠ ريالًا.'],
+'٤-٧ مقياس الرسم':['المقياس ١ سم : ٥٠ كم، والمسافة الحقيقية ٢٢٥ كم. كم تكون على الخريطة؟','٢٢٥ ÷ ٥٠ = ٤٫٥ سم.'],
+'٤-٨ الكسور والنسب المئوية':['أيهما أكبر: ٣ من ٥ أم ٥٨٪؟','٣ من ٥ = ٦٠ من ١٠٠ = ٦٠٪، إذن ٣ من ٥ أكبر.'],
+'المستوى الإحداثي':['نقطة سينيّها سالب وصاديّها موجب. في أي ربع تقع؟ وأين تنتقل إذا غيّرنا إشارة السيني؟','تقع في الربع الثاني، وتنتقل إلى الربع الأول.'],
+'التغير الطردي':['هل ص = ٢س + ٣ تمثل تغيرًا طرديًا؟ لماذا؟','لا؛ لأن تمثيلها لا يمر بنقطة الأصل.'],
+'الانعكاس':['نقطة صورتها بالانعكاس حول محور الصادات هي نفسها. أين تقع؟','على محور الصادات؛ أي أن إحداثيها السيني صفر.'],
+'الانسحاب':['انسحاب نقل النقطة (١، ٢) إلى (٤، −١). صفيه بالكلمات.','٣ وحدات يمينًا و ٣ وحدات لأسفل.'],
+'الدوران':['دوران ٩٠° ثم ٩٠° أخرى في الاتجاه نفسه يساوي أي دوران؟','دوران ١٨٠° حول نقطة الأصل.'],
+'التمدد':['ماذا يحدث للشكل في تمدد معامله ١؟','يبقى الشكل كما هو دون تغيير.'],
+'التحويلات الهندسية':['أي التحويلات يغيّر حجم الشكل؟','التمدد فقط؛ أما الانعكاس والانسحاب والدوران فتحافظ على الحجم.'],
+'نظرية فيثاغورس':['هل المثلث الذي أطوال أضلاعه ٦ و ٨ و ١٠ قائم الزاوية؟','نعم؛ ٦² + ٨² = ٣٦ + ٦٤ = ١٠٠ = ١٠².'],
+'المسافة بين نقطتين':['ما المسافة بين (٢، ٣) و (٢، ٩)؟ فكّري دون القانون.','السينات متساوية، فالمسافة = ٩ − ٣ = ٦ وحدات.'],
+'الميل':['ما ميل المستقيم الأفقي؟ ولماذا؟','صفر؛ لأن التغير الرأسي يساوي صفرًا.'],
+'المضلعات على المستوى الإحداثي':['مربع رؤوسه (٠، ٠) و (٤، ٠) و (٤، ٤) و (٠، ٤). ما مساحته ومحيطه؟','المساحة ١٦ وحدة مربعة، والمحيط ١٦ وحدة.']
+};
+const PRIOR = {
+'٣-١ كتابة العبارات الجبرية والمعادلات':'العمليات الأربع وترتيب إجرائها.',
+'استكشاف: حل المعادلات باستعمال النماذج':'معنى المتغير، ومعنى إشارة المساواة.',
+'٣-٢ معادلات الجمع والطرح':'الجمع والطرح عمليتان عكسيتان.',
+'٣-٣ معادلات الضرب':'الضرب والقسمة عمليتان عكسيتان.',
+'٣-٤ استراتيجية حل المسألة: الحل عكسيًا':'العمليات العكسية: الجمع والطرح، الضرب والقسمة.',
+'٣-٥ المعادلات ذات الخطوتين':'حل معادلات الجمع والطرح والضرب بخطوة واحدة.',
+'٣-٦ القياس: المحيط والمساحة':'المحيط هو طول الحدود، والمساحة عدد الوحدات المربعة.',
+'استكشاف: تمثيل العلاقات بيانيًا':'المستوى الإحداثي وتمثيل الأزواج المرتبة.',
+'٣-٧ التمثيل البياني للدوال':'جدول الدالة، والمستوى الإحداثي.',
+'٤-١ النسبة':'الكسور وتبسيطها، والقاسم المشترك الأكبر.',
+'٤-٢ المعدّل':'القسمة والنسبة.',
+'٤-٣ القياس: التحويل بين الوحدات الإنجليزية':'الضرب والقسمة في الأعداد الكلية.',
+'٤-٤ القياس: التحويل بين الوحدات المترية':'الضرب والقسمة على ١٠ و ١٠٠ و ١٠٠٠.',
+'٤-٥ الجبر: حل التناسبات':'النسب المتكافئة.',
+'٤-٦ استراتيجية حل المسألة: الرسم':'الكسور ونموذج الأجزاء المتساوية.',
+'٤-٧ مقياس الرسم':'النسبة والضرب.',
+'٤-٨ الكسور والنسب المئوية':'الكسور المتكافئة والكسور العشرية.',
+'المستوى الإحداثي':'خط الأعداد والأعداد الصحيحة.',
+'التغير الطردي':'النسبة، وتمثيل الدوال الخطية.',
+'نظرية فيثاغورس':'المربعات والجذور التربيعية.',
+'المسافة بين نقطتين':'نظرية فيثاغورس، والمستوى الإحداثي.',
+'الميل':'المستوى الإحداثي، والقسمة.',
+'المضلعات على المستوى الإحداثي':'المضلعات، وتمثيل النقاط.'
+};
+const PRIOR_MODE={coord:'خط الأعداد والأعداد الصحيحة.',transform:'المستوى الإحداثي، وتمثيل النقاط.',func:'المستوى الإحداثي، والأزواج المرتبة.',measure:'المستوى الإحداثي، وتمثيل النقاط.',equation:'العمليات الأربع.',ratio:'الكسور والقسمة.',percent:'الكسور.',units:'الضرب والقسمة.',free:''};
+
+/* ---------- رأس السبورة: اليوم والتاريخ ---------- */
+function boardDate(){const d=new Date();let day='',h='',g='';
+  try{day=d.toLocaleDateString('ar-SA',{weekday:'long'});}catch(e){}
+  try{h=d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'});}catch(e){}
+  try{g=d.toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{year:'numeric',month:'2-digit',day:'2-digit'});}catch(e){g=toAr(d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear());}
+  return{day,h,g};}
+function renderHead(){const D=boardDate();$('bhDay').textContent=D.day;$('bhHijri').textContent=D.h;$('bhGreg').textContent=g2(D.g);$('bhLesson').textContent=lessonName;}
+const g2=s=>s?s+'م':'';
+
+/* ---------- ماذا أعرف؟ ماذا أريد أن أتعلم؟ ماذا تعلمت؟ ---------- */
+function kwlDefaults(){return{k:PRIOR[lesson.title]||PRIOR_MODE[lesson.mode]||'',w:'',l:''};}
+function renderKWL(){const v=Object.assign(kwlDefaults(),store.get('kwl:'+lessonName)||{});$('kwlK').value=v.k;$('kwlW').value=v.w;$('kwlL').value=v.l;}
+['kwlK','kwlW','kwlL'].forEach(id=>$(id).addEventListener('input',()=>store.set('kwl:'+lessonName,{k:$('kwlK').value,w:$('kwlW').value,l:$('kwlL').value})));
+$('kwlFill').onclick=()=>{$('kwlL').value='أستطيع الآن أن:\n'+(goalsFor()).map(g=>'✓ '+g.replace(/^ت/,'أ').replace(/\.$/,'')).join('\n');$('kwlL').dispatchEvent(new Event('input'));};
+
+/* ---------- السؤال الذكي ---------- */
+function renderSmart(){const s=store.get('smart:'+lessonName)||SMART[lesson.title];
+  $('smartQ').textContent=s?s[0]:'اكتبي سؤالًا يحفّز التفكير من زر «✎».';$('smartA').textContent=s?s[1]:'';$('smartA').classList.add('hide');$('smartBtn').textContent='💡 اكشفي الإجابة';$('smartBtn').classList.toggle('hide',!s);}
+$('smartBtn').onclick=()=>{const h=$('smartA').classList.toggle('hide');$('smartBtn').textContent=h?'💡 اكشفي الإجابة':'إخفاء الإجابة';};
+$('smartEdit').onclick=()=>{const s=store.get('smart:'+lessonName)||SMART[lesson.title]||['',''];$('smartQIn').value=s[0];$('smartAIn').value=s[1];$('smartEditWrap').classList.toggle('hide');};
+$('smartSave').onclick=()=>{store.set('smart:'+lessonName,[$('smartQIn').value.trim(),$('smartAIn').value.trim()]);$('smartEditWrap').classList.add('hide');renderSmart();};
+
+/* ===== المثال الجاهز على السبورة ===== */
+function loadDemo(){
+  if(!lesson.kw)return;const m=lesson.mode,keep=st.color;
+  if(m==='coord'){[[2,4],[-3,1],[-2,-3],[4,-2]].forEach(p=>addPoint({x:p[0],y:p[1]}));st.quads=true;$('quadBtn').textContent='إخفاء أسماء الأرباع';}
+  else if(m==='func'){$('ftShow').onclick();XS.forEach(x=>{const y=rnd2(fa()*x+fb());if(Math.abs(y)<=st.range)addPoint({x,y},'',{fn:true});});st.objs.push({type:'line',a:fa(),b:fb(),color:'#7c3aed',label:ruleText(fa(),fb())});}
+  else if(m==='transform'){const t=lesson.tr||'rx';let P=[[1,1],[4,1],[2,4]];
+    if(t==='dil'){P=[[1,1],[2,1],[1,2]];$('dilK').value=2;}if(t==='tr'){$('trA').value=-5;$('trB').value=-4;}
+    $('trType').value=t;$('trType').onchange();st.color='#dc2626';P.forEach(p=>addPoint({x:p[0],y:p[1]}));$('trApply').onclick();}
+  else if(m==='measure'){const k=lesson.m,P={pyth:[[0,0],[3,0],[0,4]],dist:[[0,0],[3,4]],slope:[[0,1],[2,5]],area:[[-3,-2],[3,-2],[3,2],[-3,2]]}[k];
+    if(P){P.forEach(p=>addPoint({x:p[0],y:p[1]}));MEASURE[k]();}}
+  else if(m==='percent'){$('pcIn').value=35;$('pcFill').onclick();}
+  st.color=keep;st.hist=[];draw();
+}
+$('demoBtn').onclick=()=>{clearBoard();$('trRes').innerHTML='';loadDemo();};
+$('notesBtn').onclick=()=>{st.notes=!st.notes;$('notesBtn').classList.toggle('on',st.notes);fit();};
+$('editNotes').onclick=()=>{$('notesEdit').value=notesText();$('notesWrap').classList.toggle('hide');};
+$('saveNotes').onclick=()=>{store.set('notes:'+lessonName,$('notesEdit').value);$('notesWrap').classList.add('hide');fit();};
+$('resetNotes').onclick=()=>{try{localStorage.removeItem('notes:'+lessonName);}catch(e){}$('notesEdit').value=notesText();fit();};
 
 /* ===== الأهداف (قابلة للتعديل وتُحفظ على الجهاز) ===== */
 function goalsFor(){return store.get('goals:'+lessonName)||lesson.goals||[];}
@@ -1001,10 +1364,10 @@ function openLesson(name){
   $('mRes').textContent=name&&!L?'':'مثّلي النقاط على السبورة ثم اختاري القياس.';
   document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('main',b.dataset.m===lesson.m));
   if(name&&!L){lesson.tip='لم أجد قالبًا جاهزًا بهذا الاسم؛ اختاري «قالب السبورة» المناسب واكتبي أهداف الدرس من زر «تعديل».';}
-  renderGoals();
+  renderGoals();renderHead();renderKWL();renderSmart();
   if(name){const mine=(store.get('myLessons')||[]).filter(x=>x!==name);mine.unshift(name);store.set('myLessons',mine.slice(0,12));}
   $('home').classList.add('hide');$('lesson').classList.remove('hide');
-  mode=lesson.mode;$('modeSel').value=mode;setTab('explain');
+  mode=lesson.mode;$('modeSel').value=mode;$('notesWrap').classList.add('hide');setTab('explain');loadDemo();
   if(name){try{history.replaceState(null,'','#'+encodeURIComponent(lessonName));}catch(e){}}
 }
 function showHome(){
@@ -1025,23 +1388,27 @@ function dateStr(){const d=new Date();let h='',m='';
   try{m=d.toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'numeric',year:'numeric'});}catch(e){m=toAr(d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear());}
   return h?h+' — '+m+'م':m;}
 $('saveBtn').onclick=()=>{
-  const name=$('stName').value.trim()||'—',cls=$('stClass').value.trim()||'—',S=2,top=110,bot=50,out=document.createElement('canvas');
-  out.width=W*S;out.height=(W+top+bot)*S;const c=out.getContext('2d');c.scale(S,S);
-  c.fillStyle='#fff';c.fillRect(0,0,W,W+top+bot);c.direction='rtl';c.textAlign='right';c.textBaseline='top';
-  c.fillStyle='#4f46e5';c.font='bold 21px Tahoma, sans-serif';c.fillText('السبورة الإلكترونية التفاعلية — '+CONFIG.subject,W-16,14);
-  c.fillStyle='#1e293b';c.font='15px Tahoma, sans-serif';c.fillText('الطالبة: '+name+'     الفصل: '+cls,W-16,48);c.fillText('الدرس: '+lessonName,W-16,74);
-  c.textAlign='left';c.fillStyle='#64748b';c.font='13px Tahoma, sans-serif';c.fillText(dateStr(),16,52);
-  c.save();c.translate(0,top);drawBoard(c);c.restore();
-  c.textAlign='center';c.fillStyle='#64748b';c.font='13px Tahoma, sans-serif';c.fillText('معلمة المادة: '+CONFIG.teacher+' — '+CONFIG.school,W/2,W+top+16);
-  const url=out.toDataURL('image/png');$('outImg').src=url;$('dlLink').href=url;$('dlLink').download='عمل-'+(name==='—'?'الطالبة':name)+'-'+lessonName+'.png';
+  const D=boardDate(),S=2,nw=st.notes?300:0,gap=nw?14:0,OW=W+nw+gap+32,top=118,bot=24,OH=W+top+bot;
+  const out=document.createElement('canvas');out.width=OW*S;out.height=OH*S;const c=out.getContext('2d');c.scale(S,S);
+  c.fillStyle='#fff';c.fillRect(0,0,OW,OH);
+  c.strokeStyle='#cbd5e1';c.lineWidth=8;c.strokeRect(4,4,OW-8,OH-8);
+  c.direction='rtl';c.textAlign='right';c.textBaseline='middle';c.fillStyle='#1e293b';c.font='bold 16px '+FONT_BODY;
+  c.fillText('اليوم: '+D.day,OW-24,34);c.font='15px '+FONT_BODY;c.fillText('التاريخ: '+D.h,OW-24,60);c.fillStyle='#64748b';c.fillText(g2(D.g),OW-24,84);
+  c.textAlign='center';c.fillStyle='#64748b';c.font='14px '+FONT_BODY;c.fillText('عنوان الدرس',OW/2,30);
+  c.fillStyle='#1d4ed8';c.font='bold 34px '+FONT_HAND;c.fillText(lessonName,OW/2,68);
+  c.textAlign='left';c.fillStyle='#b91c1c';c.font='22px '+FONT_HAND;c.fillText('الرياضيات',24,50);
+  c.strokeStyle='#e2e8f0';c.lineWidth=1.5;c.beginPath();c.moveTo(16,top-12);c.lineTo(OW-16,top-12);c.stroke();
+  c.save();c.translate(OW-16-W,top);drawBoard(c);c.restore();
+  if(nw)drawNotes(c,{x:16,y:top,w:nw,h:W});
+  const url=out.toDataURL('image/png');$('outImg').src=url;$('dlLink').href=url;$('dlLink').download='سبورة-'+lessonName+'.png';
   $('modal').classList.remove('hide');
 };
 $('closeModal').onclick=()=>$('modal').classList.add('hide');
 
 /* ===== بدء ===== */
-$('hSubject').textContent=CONFIG.subject;$('hTeacher').textContent='معلمة المادة: '+CONFIG.teacher;$('hSchool').textContent=CONFIG.school;
-$('foot').textContent='إعداد: '+CONFIG.teacher+' — '+CONFIG.school;
+$('hSubject').textContent=CONFIG.subject;
 window.addEventListener('resize',fit);
+try{document.fonts.ready.then(()=>fit());}catch(e){}
 let start='';try{start=decodeURIComponent(location.hash.slice(1));}catch(e){}
 if(start)openLesson(start);else showHome();
 </script>

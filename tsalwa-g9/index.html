@@ -832,7 +832,7 @@ function renderTeacherLogin(){
     btn.disabled = false; btn.textContent = "دخول لوحة المعلمة";
     if (!r) { er.textContent = "تعذّر الاتصال، حاولي مرة ثانية."; return; }
     if (!r.ok) { er.textContent = r.error === "code" ? "الرمز غير صحيح." : "حدث خطأ: " + r.error; return; }
-    T.code = pc.value.trim(); T.list = r.students || [];
+    T.code = pc.value.trim(); T.list = r.students || []; T.sheet = r.sheetUrl || "";
     renderTeacher();
   };
   $("go").onclick = go;
@@ -841,7 +841,7 @@ function renderTeacherLogin(){
 
 async function reloadTeacher(){
   const r = await api({ action:"teacher", code:T.code });
-  if (r && r.ok) T.list = r.students || [];
+  if (r && r.ok) { T.list = r.students || []; T.sheet = r.sheetUrl || T.sheet; }
   renderTeacher();
 }
 
@@ -892,7 +892,7 @@ function renderTeacher(){
 
   $app.innerHTML = `<div class="card">
     <div class="head"><div><div class="muted">أ. ${esc(CONFIG.TEACHER)} · ${esc(CONFIG.GRADE)}</div><h1 class="title">لوحة المعلمة</h1></div>
-      <div><button class="link" id="rf">تحديث</button> · <button class="link" id="lo">خروج</button></div></div>
+      <div>${T.sheet ? `<a class="link" href="${esc(T.sheet)}" target="_blank" rel="noopener">ملف الشيت</a> · ` : ""}<button class="link" id="rf">تحديث</button> · <button class="link" id="lo">خروج</button></div></div>
     <select id="fc"><option value="">كل الشُّعب</option>${opts}</select>
     <div class="stats">
       <div class="stat"><span>🎯 المستهدفات</span><b>${targets.length}</b></div>

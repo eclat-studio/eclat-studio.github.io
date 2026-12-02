@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة القواعد | الصف الثالث المتوسط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#F3EFE8; --card:#FBF8F3; --white:#FFFFFF; --line:#E6DFD3; --line2:#D9D2C5;
+  --ink:#3F4A45; --muted:#8A948F; --sage:#7A9E8E; --sage-d:#3F5F52; --sage-m:#5E7A6E; --sage-l:#EEF4F0; --sage-b:#C9DCD2;
+  --sand:#F3E6D6; --sand-d:#7A5530; --sand-l:#FBF3E8; --sand-b:#EBD9C2;
+  --rose:#C9958A; --rose-d:#7D4A40; --rose-l:#F8ECE8; --gold:#B8946A;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:16px;line-height:1.7}
+#app{max-width:560px;margin:0 auto;padding:18px 14px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}
+.ie{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.muted{color:var(--muted);font-size:13px}
+.title{font-size:20px;font-weight:700;color:var(--sage-d);margin:0}
+.h{font-size:14px;font-weight:700;color:var(--sage-m);margin:16px 0 6px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.pill{font-size:12px;border-radius:20px;padding:3px 10px;background:var(--sand);color:var(--sand-d);white-space:nowrap}
+.box{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.rule{background:var(--sage-l);border-radius:14px;padding:12px 14px;color:var(--sage-d)}
+.rule .ar{font-size:14px;color:var(--sage-m);margin-top:6px}
+.formula{background:var(--white);border:1px dashed var(--sage-b);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--sage-d)}
+.tip{background:var(--sand-l);border:1px solid var(--sand-b);border-radius:14px;padding:10px 12px;color:var(--sand-d);font-size:14px}
+ol.steps{margin:4px 0;padding-right:20px;font-size:15px}
+ol.steps li{margin:3px 0}
+.ex div{padding:4px 0;border-bottom:1px dashed var(--line)}
+.ex div:last-child{border-bottom:0}
+.k{color:var(--sage-d);font-weight:700;background:var(--sage-l);border-radius:5px;padding:0 4px}
+label{display:block;font-size:13px;color:var(--muted);margin-top:10px}
+input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line2);border-radius:12px;background:var(--white);color:var(--ink);margin-top:4px}
+input:focus,select:focus{outline:2px solid var(--sage-b);border-color:var(--sage)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:11px;font:inherit;font-weight:700;cursor:pointer;margin-top:10px;text-align:center}
+.btn.main{background:var(--sage);color:#fff}
+.btn.main:hover{background:#6B8F7F}
+.btn.soft{background:var(--sand);color:var(--sand-d)}
+.btn.ghost{background:transparent;color:var(--muted);font-weight:500}
+.link{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+.err{color:var(--rose-d);font-size:13px;min-height:20px;margin-top:4px}
+.bar{height:7px;background:#ECE6DB;border-radius:7px;overflow:hidden}
+.bar div{height:7px;background:#A8C3B6;border-radius:7px;transition:width .3s}
+.unit{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.rl{list-style:none;margin:8px 0 0;padding:0}
+.rl li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+.rl li:hover{background:var(--sage-l);border-color:var(--sage-b)}
+.num{width:26px;height:26px;border-radius:50%;background:var(--sand);color:var(--sand-d);display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.num.done{background:var(--sage);color:#fff}
+.rl .nm{flex:1;font-size:15px}
+.rl .nm small{display:block;color:var(--muted);font-size:12px}
+.q{font-size:18px;margin:14px 0 6px}
+.op{display:block;width:100%;text-align:left;direction:ltr;font:inherit;background:var(--white);border:1px solid var(--line2);border-radius:12px;padding:10px 14px;margin:7px 0;cursor:pointer;color:var(--ink)}
+.op:hover{border-color:var(--sage)}
+.op.sel{border-color:var(--sage);background:var(--sage-l)}
+.op.ok{background:var(--sage-l);border-color:var(--sage);color:var(--sage-d)}
+.op.no{background:var(--rose-l);border-color:var(--rose);color:var(--rose-d)}
+.fb{font-size:14px;border-radius:12px;padding:8px 12px;margin-top:6px}
+.fb.ok{background:var(--sage-l);color:var(--sage-d)}
+.fb.no{background:var(--rose-l);color:var(--rose-d)}
+.score{font-size:40px;font-weight:700;color:var(--sage-d);text-align:center;line-height:1.3}
+.center{text-align:center}
+.icon{width:58px;height:58px;border-radius:50%;background:var(--sage-l);color:var(--sage);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:28px}
+.rev .a{font-size:14px}
+.bad{color:var(--rose-d)} .good{color:var(--sage-m)}
+.cert{border:2px solid #D9CBB4;border-radius:18px;padding:28px 18px;text-align:center;background:#FFFDF9;position:relative}
+.cert:before{content:"";position:absolute;inset:8px;border:1px solid #EDE3D2;border-radius:12px;pointer-events:none}
+.cert .nm{font-size:26px;font-weight:700;color:var(--sage-d);margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.stat b{display:block;font-size:20px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right;vertical-align:top}
+th{color:var(--muted);font-weight:500}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.foot{text-align:center;margin-top:16px}
+@media print{
+  body{background:#fff}
+  body.printing #app>*:not(#certWrap){display:none!important}
+  body.printing #certWrap .btn{display:none!important}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script>
+/* ===================== الإعدادات: عدّليها هنا ===================== */
+const CONFIG = {
+  SCRIPT_URL: "",                       // رابط تطبيق قوقل سكربت بعد النشر (Web app URL)
+  TEACHER: "سلوى الذويبي",
+  GRADE: "الصف الثالث المتوسط",
+  CLASSES: ["3/1","3/2","3/3"],       // أسماء الشُّعب
+  PASS_RATE: 0.7                        // نسبة الإتقان المطلوبة للشهادة (70%)
+};
+
+/* ===================== المحتوى ===================== */
+/* q = [السؤال, [الخيارات], رقم الإجابة الصحيحة, شرح اختياري] */
+const UNITS = {
+ 3: { title: "Unit 3", rules: [
+  { id:"u3r1", en:"Be going to", ar:"المستقبل بـ be going to",
+    exEn:"Use be going to for plans we have already decided, and for predictions based on something we can see now.",
+    exAr:"نستخدمها للخطط التي قررناها مسبقًا، وللتوقّع بناءً على شيء نراه الآن.",
+    formula:"am / is / are + going to + base verb",
+    steps:["اختاري am أو is أو are حسب الفاعل: I ← am ، he / she / it ← is ، we / you / they ← are.","أضيفي going to.","ضعي الفعل في المصدر، بدون s أو ing أو ed.","للنفي: am / is / are + not ، وللسؤال: قدّمي am / is / are على الفاعل."],
+    tip:"خطأ شائع: She is going to visits ✗ والصحيح: She is going to visit ✓",
+    hint:"بعد going to يأتي الفعل في المصدر، وقبلها am / is / are حسب الفاعل.",
+    examples:[
+     ["I [am going to study] tonight.","She [is going to visit] Europe next summer.","Look at the clouds! It [is going to rain]."],
+     ["We [are going to paint] our room.","He [isn't going to play] football today.","[Are] you [going to buy] a new phone?"],
+     ["They [are going to travel] by train.","My sister [is going to cook] dinner.","Be careful! You['re going to fall]."]],
+    practice:[
+     ["She is going to ___ her grandmother.",["visit","visits","visiting"],0,"بعد going to يأتي الفعل في المصدر."],
+     ["We ___ going to watch a movie tonight.",["are","is","am"],0,"مع we نستخدم are."],
+     ["I ___ going to clean my room.",["am","is","are"],0,"مع I نستخدم am."],
+     ["Look at the sky. It ___ rain.",["is going to","are going to","going to"],0,"it تأخذ is، والجملة توقّع مبني على ما نراه."],
+     ["They are going to ___ a cake.",["make","makes","making"],0],
+     ["He ___ going to play today. He is sick.",["isn't","aren't","not"],0,"النفي مع he يكون isn't."],
+     ["___ you going to call Sara?",["Are","Is","Am"],0,"السؤال مع you يبدأ بـ Are."],
+     ["My father ___ going to buy a car.",["is","are","am"],0],
+     ["I'm going to ___ English every day.",["practice","practicing","practiced"],0],
+     ["The children ___ going to sing at the party.",["are","is","am"],0,"children جمع، فتأخذ are."],
+     ["Is she going to ___ the bus?",["take","takes","took"],0],
+     ["Watch out! The glass ___ fall.",["is going to","are going to","am going to"],0]],
+    quiz:[
+     ["We are going to ___ our cousins.",["visit","visited","visiting"],0],
+     ["Nora ___ going to study medicine.",["is","are","am"],0],
+     ["They ___ going to come. They are busy.",["aren't","isn't","not"],0],
+     ["___ he going to fix the door?",["Is","Are","Am"],0],
+     ["I am going to ___ a letter.",["write","writes","writing"],0],
+     ["It's very cloudy. It ___ rain.",["is going to","are going to","going"],0]]
+  },
+  { id:"u3r2", en:"Present progressive for future arrangements", ar:"المضارع المستمر للمواعيد المرتّبة",
+    exEn:"Use the present progressive with a future time (tomorrow, at 6, next week) for fixed arrangements that are already agreed.",
+    exAr:"نستخدم المضارع المستمر مع وقت في المستقبل للمواعيد المتّفق عليها مسبقًا، مثل موعد أو رحلة محجوزة.",
+    formula:"am / is / are + verb-ing + future time",
+    steps:["حدّدي الفاعل واختاري am أو is أو are.","أضيفي ing للفعل.","اذكري وقتًا في المستقبل: tomorrow ، tonight ، at 6 ، next week.","إذا لم يُذكر وقت في المستقبل، فالجملة تتحدث عن الآن."],
+    tip:"خطأ شائع: We is traveling ✗ والصحيح: We are traveling ✓",
+    hint:"am / is / are + فعل ينتهي بـ ing + وقت في المستقبل.",
+    examples:[
+     ["We [are traveling] to Abha tomorrow.","I['m meeting] my cousin at 6 o'clock.","She [is seeing] the dentist on Monday."],
+     ["They [are flying] to Jeddah next week.","My mother [is having] a party on Friday.","[Are] you [coming] to the meeting tonight?"],
+     ["He [is starting] his new job next month.","We [aren't going] out this evening.","I['m having] lunch with Reem tomorrow."]],
+    practice:[
+     ["We ___ traveling tomorrow.",["are","is","am"],0,"مع we نستخدم are."],
+     ["I'm ___ my friend at 5 o'clock.",["meeting","meet","meets"],0,"بعد am نضيف ing للفعل."],
+     ["She ___ flying to Riyadh next week.",["is","are","am"],0],
+     ["Which sentence shows a fixed arrangement?",["I'm visiting my aunt on Friday.","I visit my aunt.","I visited my aunt."],0,"مضارع مستمر + وقت في المستقبل = موعد مرتّب."],
+     ["They are ___ a party on Saturday.",["having","have","has"],0],
+     ["___ you coming to my house tonight?",["Are","Is","Am"],0],
+     ["My brother ___ starting school next week.",["is","are","be"],0],
+     ["We ___ going out this evening. We're tired.",["aren't","isn't","not"],0],
+     ["I ___ seeing the doctor tomorrow morning.",["am","is","are"],0],
+     ["Sara and Huda are ___ to Dammam on Sunday.",["driving","drive","drives"],0],
+     ["Which sentence talks about a future arrangement?",["She is cooking for the guests tomorrow.","She is cooking now.","She cooks every day."],0,"وجود tomorrow يدل على المستقبل."],
+     ["He ___ playing in the match next Friday.",["is","are","am"],0]],
+    quiz:[
+     ["I'm ___ lunch with my aunt tomorrow.",["having","have","has"],0],
+     ["They ___ leaving at 7 tomorrow morning.",["are","is","am"],0],
+     ["Choose the sentence that shows a fixed future arrangement.",["I'm meeting Salma at 4 tomorrow.","I meet Salma.","I met Salma yesterday."],0],
+     ["My parents ___ visiting us next weekend.",["are","is","am"],0],
+     ["___ she coming on the trip on Thursday?",["Is","Are","Am"],0],
+     ["We are ___ a new teacher next term.",["getting","get","gets"],0]]
+  },
+  { id:"u3r3", en:"Future time clauses", ar:"جمل الوقت في المستقبل",
+    exEn:"After as soon as, when, before, after and until, we use the present simple to talk about the future. Will goes in the other part of the sentence.",
+    exAr:"بعد as soon as و when و before و after و until نستخدم المضارع البسيط للحديث عن المستقبل، و will تكون في الجزء الآخر من الجملة.",
+    formula:"will + verb  …  as soon as / when / before / after / until + present simple",
+    steps:["ابحثي عن كلمة الوقت: as soon as ، when ، before ، after ، until.","الفعل الذي بعدها مضارع بسيط، وأضيفي s مع he / she / it.","will تكون في الجزء الآخر من الجملة فقط."],
+    tip:"خطأ شائع: when she will arrive ✗ والصحيح: when she arrives ✓",
+    hint:"بعد as soon as / when / before / after / until نستخدم المضارع البسيط، و will في الجزء الآخر.",
+    examples:[
+     ["We'll leave as soon as she [arrives].","I'll call you when I [get] home.","She'll wait until the rain [stops]."],
+     ["They'll eat after the guests [come].","As soon as the bell [rings], we'll go out.","He won't sleep until he [finishes] his homework."],
+     ["I'll text you when the movie [ends].","Before you [go] out, close the window.","We'll start as soon as everyone [sits] down."]],
+    practice:[
+     ["As soon as she ___, we'll leave.",["arrives","will arrive","arriving"],0,"بعد as soon as مضارع بسيط، و she تأخذ s."],
+     ["I'll call you when I ___ home.",["get","will get","gets"],0,"مع I لا نضيف s."],
+     ["We'll go out after the rain ___.",["stops","will stop","stop"],0],
+     ["She ___ you as soon as she finishes.",["will call","calls","calling"],0,"will في الجزء الآخر من الجملة."],
+     ["He'll wait here until his mother ___.",["comes","will come","come"],0],
+     ["Before you ___ to bed, brush your teeth.",["go","will go","goes"],0],
+     ["I ___ dinner when I get home.",["will cook","cook","cooks"],0],
+     ["When the movie ___, we'll go home.",["ends","end","will end"],0],
+     ["They will play after they ___ their homework.",["finish","will finish","finishes"],0],
+     ["As soon as I ___ the answer, I'll tell you.",["know","will know","knows"],0],
+     ["She'll be happy when she ___ the news.",["hears","will hear","hear"],0],
+     ["We ___ the lesson as soon as the teacher arrives.",["will start","start","starts"],0]],
+    quiz:[
+     ["She will text us when the bus ___.",["arrives","will arrive","arrive"],0],
+     ["I'll help you as soon as I ___ my lunch.",["finish","will finish","finishes"],0],
+     ["Don't leave until I ___ back.",["come","will come","comes"],0],
+     ["After we eat, we ___ a walk.",["will take","take","takes"],0],
+     ["When Reem ___ the test, she'll feel relaxed.",["finishes","will finish","finish"],0],
+     ["I'll wash my hands before I ___.",["eat","will eat","eats"],0]]
+  },
+  { id:"u3r4", en:"Infinitive of purpose", ar:"to للتعبير عن الغرض",
+    exEn:"Use to + base verb to say why someone does something. It answers the question Why?",
+    exAr:"نستخدم to + الفعل في المصدر لنوضّح هدف الفعل، وهي تجيب عن سؤال Why (لماذا).",
+    formula:"action + to + base verb (purpose)",
+    steps:["اسألي نفسك: لماذا قام بهذا الفعل؟","الجواب يبدأ بـ to.","بعد to يأتي الفعل في المصدر، بدون s أو ing.","لا نستخدم for قبل الفعل: for buy ✗ ، to buy ✓"],
+    tip:"خطأ شائع: I went to the shop for buy milk ✗ والصحيح: I went to the shop to buy milk ✓",
+    hint:"للتعبير عن الغرض: to + الفعل في المصدر.",
+    examples:[
+     ["He got up early [to catch] the plane.","I went to the library [to borrow] a book.","She saves money [to buy] a laptop."],
+     ["We went to the park [to play].","He called the clinic [to make] an appointment.","I opened the window [to get] some fresh air."],
+     ["She studies hard [to get] good grades.","They went to the mall [to buy] new shoes.","I use my phone [to take] photos."]],
+    practice:[
+     ["He got up early ___ catch the plane.",["to","for","because"],0],
+     ["I went to the store to ___ some bread.",["buy","buying","buys"],0],
+     ["She is saving money ___ buy a bike.",["to","for","so"],0],
+     ["We went to the beach ___.",["to swim","for swim","swimming to"],0],
+     ["I turned on the light to ___ my book.",["read","reading","reads"],0],
+     ["He went to the bank ___ get some money.",["to","for","at"],0],
+     ["Why did you go to the kitchen? ___ make tea.",["To","For","Because"],0,"الإجابة عن Why بالغرض تبدأ بـ To."],
+     ["They practice every day to ___ the match.",["win","winning","wins"],0],
+     ["She called her friend ___ say happy birthday.",["to","for","and"],0],
+     ["I use the dictionary to ___ new words.",["check","checking","checks"],0],
+     ["We went to the airport ___ meet my uncle.",["to","for","by"],0],
+     ["He studies English ___.",["to travel abroad","for travel abroad","traveling to abroad"],0]],
+    quiz:[
+     ["She went to the library ___ study.",["to","for","at"],0],
+     ["I opened the door to ___ the cat in.",["let","letting","lets"],0],
+     ["They went to the restaurant ___ have dinner.",["to","for","so"],0],
+     ["He bought flour to ___ a cake.",["make","makes","making"],0],
+     ["Why are you running? ___ catch the bus.",["To","For","Because"],0],
+     ["We wear coats ___ warm.",["to keep","for keep","keeping"],0]]
+  },
+  { id:"u3r5", en:"Prepositions of movement", ar:"حروف الجر الدالة على الحركة",
+    exEn:"Prepositions of movement show the direction in which someone or something moves.",
+    exAr:"تبيّن اتجاه حركة الشخص أو الشيء.",
+    formula:"verb of movement (walk, run, go, jump…) + preposition + place",
+    steps:["across: من جانب إلى الجانب الآخر على سطح مفتوح (شارع، جسر، نهر).","through: من طرف إلى طرف داخل مكان مغلق أو محاط (نفق، غابة، باب).","into: من الخارج إلى الداخل ، out of: من الداخل إلى الخارج.","over: فوق الشيء ، under: تحت الشيء ، along: على طول الشيء ، up / down: صعودًا / نزولًا."],
+    tip:"across للسطح المفتوح، و through للمكان المحاط من الجوانب.",
+    hint:"across: من جانب لجانب · through: من خلال مكان مغلق · into: إلى الداخل · out of: إلى الخارج · over: فوق · under: تحت · along: على طول.",
+    examples:[
+     ["Walk [across] the street carefully.","The train goes [through] a tunnel.","She walked [into] the room."],
+     ["The cat jumped [over] the wall.","We walked [along] the beach.","He took the keys [out of] his bag."],
+     ["The boat went [under] the bridge.","She climbed [up] the stairs.","The ball rolled [down] the hill."]],
+    practice:[
+     ["The train goes ___ a tunnel.",["through","across","over"],0,"النفق مكان مغلق، فنستخدم through."],
+     ["Walk ___ the street carefully.",["across","into","under"],0,"من جانب الشارع إلى الجانب الآخر: across."],
+     ["She walked ___ the classroom and sat down.",["into","out of","along"],0],
+     ["The horse jumped ___ the fence.",["over","through","into"],0],
+     ["We walked ___ the river for an hour.",["along","into","through"],0,"along: على طول النهر."],
+     ["She took the keys ___ her bag.",["out of","across","along"],0],
+     ["The ship sailed ___ the bridge.",["under","into","across"],0],
+     ["The road goes ___ the forest from one end to the other.",["through","into","out of"],0],
+     ["She climbed ___ the ladder to fix the light.",["up","down","along"],0],
+     ["The ball rolled ___ the hill.",["down","into","through"],0],
+     ["Swim ___ the river to the other side.",["across","into","along"],0],
+     ["He walked ___ the door and closed it behind him.",["through","over","under"],0]],
+    quiz:[
+     ["She ran ___ the road to catch the bus.",["across","into","under"],0],
+     ["We drove ___ a long tunnel.",["through","across","over"],0],
+     ["The cat jumped ___ the box and hid.",["into","across","along"],0],
+     ["He took his phone ___ his pocket.",["out of","into","over"],0],
+     ["The plane flew ___ the mountains.",["over","into","under"],0],
+     ["They walked ___ the beach at sunset.",["along","into","under"],0]]
+  }
+ ]},
+ 4: { title: "Unit 4", rules: [
+  { id:"u4r1", en:"Sequence words", ar:"كلمات الترتيب",
+    exEn:"Use sequence words to show the order of steps, for example in a recipe or in instructions.",
+    exAr:"نستخدمها لترتيب الخطوات، مثل خطوات الوصفات أو التعليمات.",
+    formula:"First, …  →  Next / Then, …  →  After that, …  →  Finally, …",
+    steps:["First تأتي في البداية.","Next و Then و After that للخطوات التي في الوسط.","Finally للخطوة الأخيرة.","نضع فاصلة بعد كلمة الترتيب غالبًا: First, …"],
+    tip:"Finally لا تأتي في البداية، و First لا تأتي في النهاية.",
+    hint:"First للبداية، Then / Next / After that للوسط، Finally للنهاية.",
+    examples:[
+     ["[First], wash your hands.","[Then], mix the flour and sugar.","[Finally], bake the cake for 30 minutes."],
+     ["[First], boil the water.","[Next], put the pasta in the pot.","[After that], add the sauce."],
+     ["[First], cut the bread.","[Then], add the cheese.","[Finally], put the sandwich in the oven."]],
+    practice:[
+     ["___, wash the vegetables. Then, cut them.",["First","Finally","After that"],0],
+     ["First, mix the eggs. ___, add the milk.",["Then","First","Before"],0],
+     ["Cook it for 10 minutes. ___, serve it hot.",["Finally","First","Start"],0],
+     ["Which word shows the last step?",["Finally","First","Then"],0],
+     ["___, put water in the kettle.",["First","Finally","After that"],0],
+     ["First, open the book. ___, read the title.",["Next","Finally","First"],0],
+     ["Which word starts the sequence?",["First","Then","Finally"],0],
+     ["Mix everything. ___ that, put it in the fridge.",["After","Before","First"],0],
+     ["First, peel the potatoes. Then, boil them. ___, mash them.",["Finally","First","Before"],0],
+     ["___, add salt. Then, stir the soup.",["First","Finally","After that"],0],
+     ["Choose the correct order.",["First – Then – Finally","Finally – Then – First","Then – First – Finally"],0],
+     ["Wash the cup. ___, dry it.",["Then","First","Before"],0]],
+    quiz:[
+     ["___, turn on the oven.",["First","Finally","After that"],0],
+     ["First, cut the onions. ___, fry them.",["Then","First","Before"],0],
+     ["Which word shows a middle step?",["Next","First","Finally"],0],
+     ["Bake it for 20 minutes. ___, enjoy your meal!",["Finally","First","Start"],0],
+     ["Mix the flour. After ___, add the eggs.",["that","first","then"],0],
+     ["Which word begins a set of instructions?",["First","Then","Finally"],0]]
+  },
+  { id:"u4r2", en:"Quantifiers", ar:"كلمات الكمية",
+    exEn:"Countable nouns can be counted (eggs, apples). Uncountable nouns cannot (milk, rice, sugar). Each type uses different quantifiers.",
+    exAr:"الأسماء المعدودة يمكن عدّها مثل eggs، وغير المعدودة لا تُعدّ مثل milk و sugar، ولكل نوع كلماته الخاصة.",
+    formula:"Countable: many / a few / How many?   •   Uncountable: much / a little / How much?   •   Both: some / any / a lot of",
+    steps:["حدّدي هل الاسم معدود (له جمع بـ s) أو غير معدود.","المعدود ← How many و many و a few.","غير المعدود ← How much و much و a little.","some في الإثبات، و any في النفي والسؤال، و a lot of للنوعين."],
+    tip:"خطأ شائع: How much eggs ✗ والصحيح: How many eggs ✓",
+    hint:"المعدود: many / a few · غير المعدود: much / a little · some للإثبات و any للنفي والسؤال.",
+    examples:[
+     ["How [many] eggs do we need?","There is [a little] milk in the fridge.","We have [a few] apples."],
+     ["How [much] sugar do you want?","There are [a lot of] carrots.","I don't have [much] time."],
+     ["She bought [some] bread.","Are there [any] tomatoes?","There aren't [many] chairs in the room."]],
+    practice:[
+     ["How ___ eggs do we need?",["many","much","a little"],0,"eggs معدودة، فنستخدم many."],
+     ["How ___ milk is in the bottle?",["much","many","a few"],0,"milk غير معدود، فنستخدم much."],
+     ["There are ___ carrots in the bag.",["a few","a little","much"],0],
+     ["Can I have ___ sugar in my tea?",["a little","a few","many"],0],
+     ["I don't have ___ money.",["much","many","a few"],0],
+     ["There are ___ students in the library.",["a lot of","much","a little"],0],
+     ["Is there ___ juice in the fridge?",["any","many","a few"],0],
+     ["We need ___ tomatoes for the salad.",["some","much","a little"],0],
+     ["How ___ bananas did you buy?",["many","much","little"],0],
+     ["Add ___ salt to the soup.",["a little","a few","many"],0],
+     ["There isn't ___ rice left.",["much","many","a few"],0],
+     ["She has ___ friends at school.",["a few","a little","much"],0]],
+    quiz:[
+     ["How ___ apples are on the table?",["many","much","a little"],0],
+     ["There's ___ water in the glass.",["a little","a few","many"],0],
+     ["How ___ flour do we need?",["much","many","a few"],0],
+     ["There are ___ onions in the basket.",["a few","a little","much"],0],
+     ["We don't have ___ cheese.",["much","many","a few"],0],
+     ["Are there ___ oranges?",["any","much","a little"],0]]
+  },
+  { id:"u4r3", en:"Indefinite pronouns", ar:"something / anything / nothing",
+    exEn:"Use something in positive sentences, anything in negatives and questions, and nothing with a positive verb (it means not anything). The same pattern works for someone / anyone / no one.",
+    exAr:"something في الجمل المثبتة، و anything في النفي والسؤال، و nothing تعني لا شيء ويأتي معها فعل مثبت. ونفس القاعدة مع someone و anyone و no one.",
+    formula:"(+) something   •   (–) not … anything   •   (?) anything   •   nothing = not anything",
+    steps:["إذا كانت الجملة مثبتة ← something.","إذا كان فيها not أو don't ← anything.","إذا كانت سؤالًا ← anything.","nothing لا نضع معها not: I have nothing ✓ ، I don't have nothing ✗"],
+    tip:"خطأ شائع: I don't have nothing ✗ والصحيح: I don't have anything ✓ أو I have nothing ✓",
+    hint:"something للإثبات، anything للنفي والسؤال، nothing بدون not.",
+    examples:[
+     ["I don't have [anything] for lunch.","The fridge is empty. There is [nothing] to eat.","I want [something] to drink."],
+     ["Is there [anything] in the box?","She bought [something] nice for her mother.","He said [nothing] about the test."],
+     ["[Someone] is at the door.","I didn't see [anyone] in the street.","There's [nothing] on TV tonight."]],
+    practice:[
+     ["I don't have ___ for lunch.",["anything","nothing","something"],0,"مع don't نستخدم anything."],
+     ["The box is empty. There is ___ in it.",["nothing","anything","something"],0],
+     ["I'm hungry. I want ___ to eat.",["something","anything","nothing"],0],
+     ["Is there ___ in the fridge?",["anything","nothing","no one"],0],
+     ["She didn't say ___.",["anything","nothing","someone"],0],
+     ["There is ___ at the door. Can you open it?",["someone","anyone","nothing"],0],
+     ["I looked everywhere, but I found ___.",["nothing","anything","something"],0],
+     ["Did you see ___ in the garden?",["anyone","no one","nothing"],0],
+     ["He has ___ to do today. He's bored.",["nothing","anything","something"],0],
+     ["We didn't buy ___ at the mall.",["anything","nothing","no one"],0],
+     ["___ is wrong with my phone. It doesn't work.",["Something","Anything","Nothing"],0],
+     ["I can't find my keys ___.",["anywhere","nowhere","somewhere"],0]],
+    quiz:[
+     ["There isn't ___ in my bag.",["anything","nothing","no one"],0],
+     ["The room is empty. There is ___ here.",["no one","anyone","someone"],0],
+     ["Would you like ___ to drink?",["something","nothing","no one"],0],
+     ["I'm not hungry. I don't want ___.",["anything","nothing","no one"],0],
+     ["She knows ___ about the party. It's a surprise.",["nothing","anything","something"],0],
+     ["Is there ___ I can help with?",["anything","nothing","no one"],0]]
+  },
+  { id:"u4r4", en:"Because (giving reasons)", ar:"because للتعبير عن السبب",
+    exEn:"Use because to give the reason for something. It joins the result and the reason. Use so to give the result, and because of before a noun.",
+    exAr:"because تربط جملتين وتأتي قبل السبب، أما so فتأتي قبل النتيجة، و because of تأتي قبل اسم.",
+    formula:"result + because + reason   •   reason + , so + result   •   because of + noun",
+    steps:["اسألي: لماذا؟","الجملة التي تجيب عن لماذا هي السبب، وقبلها because.","إذا جاءت النتيجة بعد الرابط نستخدم so.","إذا جاء بعد الرابط اسم فقط (the rain) نستخدم because of."],
+    tip:"تذكّري: because ← السبب ، so ← النتيجة.",
+    hint:"because قبل السبب، so قبل النتيجة، because of قبل الاسم.",
+    examples:[
+     ["Eat breakfast [because] it gives you energy.","I stayed home [because] I was sick.","She was happy [because] she passed the test."],
+     ["Drink water [because] it's good for you.","It was raining, [so] we stayed home.","The match was cancelled [because of] the rain."],
+     ["He's tired [because] he slept late.","I'm studying [because] I have a test tomorrow.","I was hungry, [so] I made a sandwich."]],
+    practice:[
+     ["Eat vegetables ___ they are healthy.",["because","so","but"],0],
+     ["I was tired, ___ I went to bed early.",["so","because","or"],0,"so تأتي قبل النتيجة."],
+     ["She is crying ___ she lost her cat.",["because","so","or"],0],
+     ["We stayed inside ___ it was too hot.",["because","so","but"],0],
+     ["It was late, ___ we took a taxi.",["so","because","because of"],0],
+     ["He didn't come to school ___ he was sick.",["because","so","or"],0],
+     ["Exercise ___ it makes your body strong.",["because","so","but"],0],
+     ["The match was cancelled ___ the rain.",["because of","because","so"],0,"because of تأتي قبل اسم."],
+     ["I'm hungry ___ I didn't eat breakfast.",["because","so","or"],0],
+     ["She studied hard, ___ she got full marks.",["so","because","but"],0],
+     ["Sleep early ___ you need energy for school.",["because","so","but"],0],
+     ["We were late ___ the traffic.",["because of","because","so"],0]],
+    quiz:[
+     ["Drink milk ___ it makes your bones strong.",["because","so","but"],0],
+     ["It was cold, ___ I wore a jacket.",["so","because","or"],0],
+     ["He's smiling ___ he won the prize.",["because","so","or"],0],
+     ["The flight was late ___ the storm.",["because of","because","so"],0],
+     ["I can't come ___ I have a lot of homework.",["because","so","or"],0],
+     ["She was thirsty, ___ she drank some water.",["so","because","because of"],0]]
+  },
+  { id:"u4r5", en:"Reflexive pronouns", ar:"الضمائر الانعكاسية",
+    exEn:"Use reflexive pronouns when the subject and the object are the same person, or to say that someone did something without help.",
+    exAr:"نستخدمها عندما يكون الفاعل والمفعول به نفس الشخص، أو لنقول إن الشخص فعل الشيء بنفسه دون مساعدة.",
+    formula:"I → myself · you → yourself · he → himself · she → herself · it → itself · we → ourselves · you (plural) → yourselves · they → themselves",
+    steps:["حدّدي الفاعل في الجملة.","اختاري الضمير المطابق له من القائمة.","المفرد ينتهي بـ self والجمع ينتهي بـ selves.","you: إذا كانت لشخص واحد ← yourself ، ولأكثر من شخص ← yourselves."],
+    tip:"خطأ شائع: hisself ✗ ← himself ✓ ، theirselves ✗ ← themselves ✓",
+    hint:"الضمير الانعكاسي يطابق الفاعل: we ← ourselves ، she ← herself …",
+    examples:[
+     ["We made the sandwiches [ourselves].","She taught [herself] to swim.","Be careful! Don't hurt [yourself]."],
+     ["He fixed the bike [himself].","They enjoyed [themselves] at the party.","Children, help [yourselves] to some juice."],
+     ["I cut [myself] while cooking.","The cat is cleaning [itself].","My mother made the dress [herself]."]],
+    practice:[
+     ["We cleaned the house ___.",["ourselves","ourself","themselves"],0],
+     ["She looked at ___ in the mirror.",["herself","himself","itself"],0],
+     ["I made this cake ___.",["myself","me","yourself"],0],
+     ["He fixed the computer ___.",["himself","hisself","herself"],0],
+     ["They enjoyed ___ at the beach.",["themselves","theirselves","ourselves"],0],
+     ["Children, do it ___.",["yourselves","yourself","themselves"],0,"children جمع، فنستخدم yourselves."],
+     ["The dog is scratching ___.",["itself","himself","themselves"],0],
+     ["Sara, please help ___ to some tea.",["yourself","yourselves","herself"],0,"نخاطب شخصًا واحدًا، فنستخدم yourself."],
+     ["My brothers painted the room ___.",["themselves","himself","ourselves"],0],
+     ["I taught ___ to play the guitar.",["myself","me","mine"],0],
+     ["Huda, be careful with the knife. Don't cut ___.",["yourself","herself","itself"],0],
+     ["Nora and I did the project ___.",["ourselves","themselves","yourselves"],0]],
+    quiz:[
+     ["We built the model ___.",["ourselves","ourself","themselves"],0],
+     ["She hurt ___ when she fell.",["herself","himself","itself"],0],
+     ["Students, check the answers ___.",["yourselves","yourself","themselves"],0],
+     ["He cooked dinner ___.",["himself","hisself","itself"],0],
+     ["They made the posters ___.",["themselves","theirselves","himself"],0],
+     ["I washed the car ___.",["myself","me","ourselves"],0]]
+  }
+ ]}
+};
+
+/* ===================== أدوات ===================== */
+const $app = document.getElementById("app");
+const S = { name:"", cls:"", unit:null, ri:0, set:[], qi:0, picked:null, solved:false, quiz:[], qAns:[] };
+let P = {};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mark = s => esc(s).replace(/\[(.+?)\]/g, '<span class="k">$1</span>');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const frac = (a, b) => `<span class="ie">${a} / ${b}</span>`;
+const norm = s => String(s || "").trim().replace(/\s+/g, " ");
+const goTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+function key(){ return "gj_" + S.name + "|" + S.cls; }
+function load(){ try { P = JSON.parse(localStorage.getItem(key()) || "{}"); } catch(e) { P = {}; } }
+function save(){ try { localStorage.setItem(key(), JSON.stringify(P)); } catch(e) {} }
+function U(u){ P[u] = P[u] || { count:0, best:0, total:0, done:[], doneAt:0, review:[] }; return P[u]; }
+function attempt(u){ return U(u).count; }          /* 0 = المحاولة الأولى */
+function setNo(u){ return attempt(u) % 3; }         /* أي مجموعة أمثلة وتمارين */
+function doneRules(u){ const p = U(u); if (p.doneAt !== p.count) { p.done = []; p.doneAt = p.count; } return p.done; }
+
+/* اختيار خيارات مخلوطة مع حفظ رقم الإجابة الصحيحة */
+function prepQ(q, rule){
+  const opts = shuffle(q[1].map((t, i) => ({ t, ok: i === q[2] })));
+  return { text:q[0], opts, why: q[3] || rule.hint, rule };
+}
+
+async function apiGet(params){
+  if (!CONFIG.SCRIPT_URL) return null;
+  try {
+    const url = CONFIG.SCRIPT_URL + "?" + new URLSearchParams(params).toString();
+    const r = await fetch(url);
+    return await r.json();
+  } catch(e) { return null; }
+}
+async function apiPost(data){
+  if (!CONFIG.SCRIPT_URL) return null;
+  try {
+    const r = await fetch(CONFIG.SCRIPT_URL, { method:"POST", body: JSON.stringify(data) });
+    return await r.json();
+  } catch(e) { return null; }
+}
+
+/* ===================== 1. الدخول ===================== */
+function renderLogin(){
+  const opts = CONFIG.CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  $app.innerHTML = `
+  <div class="card">
+    <div class="center" style="margin:6px 0 14px">
+      <div class="icon">📘</div>
+      <h1 class="title" style="margin-top:10px">رحلة القواعد</h1>
+      <div class="muted">${esc(CONFIG.GRADE)} · أ. ${esc(CONFIG.TEACHER)}</div>
+    </div>
+    <label for="nm">الاسم الأول والأخير</label>
+    <input id="nm" placeholder="مثال: نورة العتيبي" autocomplete="off">
+    <label for="cl">الشعبة</label>
+    <select id="cl"><option value="">اختاري الشعبة</option>${opts}</select>
+    <div class="err" id="er"></div>
+    <button class="btn main" id="go">ابدئي الرحلة</button>
+    <div class="muted center" style="margin-top:10px">🔒 نتيجتك تصل للمعلمة فقط</div>
+  </div>
+  <div class="foot"><button class="link" id="tch">دخول المعلمة</button></div>`;
+  const nm = document.getElementById("nm"), cl = document.getElementById("cl"), er = document.getElementById("er");
+  nm.oninput = cl.onchange = () => er.textContent = "";
+  document.getElementById("tch").onclick = renderTeacherLogin;
+  document.getElementById("go").onclick = async () => {
+    const name = norm(nm.value);
+    if (name.split(" ").length < 2) { er.textContent = "اكتبي اسمك الأول والأخير."; nm.focus(); return; }
+    if (!cl.value) { er.textContent = "اختاري الشعبة."; cl.focus(); return; }
+    S.name = name; S.cls = cl.value; load();
+    const btn = document.getElementById("go"); btn.textContent = "لحظة…"; btn.disabled = true;
+    const r = await apiGet({ action:"attempts", name:S.name, cls:S.cls });
+    if (r && r.ok && r.units) {
+      for (const u in r.units) {
+        const p = U(u);
+        p.count = Math.max(p.count, r.units[u].count || 0);
+        p.best = Math.max(p.best, r.units[u].best || 0);
+      }
+      save();
+    }
+    renderUnits();
+  };
+}
+
+/* ===================== 2. الوحدات والقواعد ===================== */
+function renderUnits(){
+  const first = S.name.split(" ")[0];
+  let html = `<div class="card">
+    <div class="head"><div><div class="muted">أهلًا ${esc(first)}</div><h1 class="title">الوحدات والقواعد</h1></div><span class="pill">${esc(S.cls)}</span></div>`;
+  for (const u of [3, 4]) {
+    const unit = UNITS[u], p = U(u), done = doneRules(u), a = attempt(u);
+    const pct = Math.round(done.length / unit.rules.length * 100);
+    html += `<div class="unit">
+      <div class="head" style="margin-bottom:6px"><b class="ie" style="font-size:17px">${unit.title}</b>
+        <span class="muted">المحاولة ${a + 1}${p.best ? " · أعلى درجة " + frac(p.best, p.total || 10) : ""}</span></div>
+      <div class="bar"><div style="width:${pct}%"></div></div>
+      <ol class="rl">${unit.rules.map((r, i) => `
+        <li data-u="${u}" data-i="${i}"><span class="num ${done.includes(r.id) ? "done" : ""}">${done.includes(r.id) ? "✓" : i + 1}</span>
+        <span class="nm"><span class="ie">${esc(r.en)}</span><small>${esc(r.ar)}</small></span><span class="muted">‹</span></li>`).join("")}
+      </ol>
+      ${a > 0 && p.review && p.review.length ? `<button class="btn soft" data-rev="${u}">راجعي أخطاء المحاولة السابقة</button>` : ""}
+      <button class="btn main" data-quiz="${u}">اختبار <span class="ie">${unit.title}</span></button>
+    </div>`;
+  }
+  html += `<button class="btn ghost" id="out">تسجيل الخروج</button></div>`;
+  $app.innerHTML = html; goTop();
+  $app.querySelectorAll(".rl li").forEach(li => li.onclick = () => openRule(+li.dataset.u, +li.dataset.i));
+  $app.querySelectorAll("[data-quiz]").forEach(b => b.onclick = () => openQuizIntro(+b.dataset.quiz));
+  $app.querySelectorAll("[data-rev]").forEach(b => b.onclick = () => renderReview(+b.dataset.rev));
+  document.getElementById("out").onclick = () => { S.name = ""; S.cls = ""; renderLogin(); };
+}
+
+/* ===================== 3. الدرس ===================== */
+function openRule(u, i){
+  S.unit = u; S.ri = i;
+  const r = UNITS[u].rules[i], a = attempt(u), ex = r.examples[setNo(u)];
+  $app.innerHTML = `<div class="card">
+    <div class="head"><div><div class="muted"><span class="ie">${UNITS[u].title}</span> · القاعدة ${i + 1} · المحاولة ${a + 1}</div>
+      <h1 class="title en">${esc(r.en)}</h1><div class="muted">${esc(r.ar)}</div></div>
+      <button class="link" id="bk">رجوع</button></div>
+    <div class="h">الشرح</div>
+    <div class="rule"><div class="en">${esc(r.exEn)}</div><div class="ar">${esc(r.exAr)}</div></div>
+    <div class="h">طريقة التطبيق</div>
+    <div class="formula en">${esc(r.formula)}</div>
+    <ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+    <div class="h">أمثلة</div>
+    <div class="box ex en">${ex.map(e => `<div>✓ ${mark(e)}</div>`).join("")}</div>
+    <div class="tip">💡 ${esc(r.tip)}</div>
+    <button class="btn main" id="pr">ابدئي التمرين</button>
+  </div>`;
+  goTop();
+  document.getElementById("bk").onclick = renderUnits;
+  document.getElementById("pr").onclick = () => startPractice(u, i);
+}
+
+/* ===================== 4. التمرين ===================== */
+function startPractice(u, i){
+  const r = UNITS[u].rules[i], n = setNo(u);
+  S.set = r.practice.slice(n * 4, n * 4 + 4).map(q => prepQ(q, r));
+  S.qi = 0; renderPractice();
+}
+function renderPractice(){
+  const u = S.unit, r = UNITS[u].rules[S.ri], q = S.set[S.qi], tot = S.set.length;
+  S.solved = false;
+  $app.innerHTML = `<div class="card">
+    <div class="head"><div><div class="muted">تمرين</div><h2 class="title en" style="font-size:17px">${esc(r.en)}</h2></div><span class="muted">${frac(S.qi + 1, tot)}</span></div>
+    <div class="bar"><div style="width:${Math.round(S.qi / tot * 100)}%"></div></div>
+    <div class="q en">${esc(q.text)}</div>
+    <div id="ops">${q.opts.map((o, k) => `<button class="op" data-k="${k}">${esc(o.t)}</button>`).join("")}</div>
+    <div id="fb"></div>
+    <div class="err" id="er"></div>
+    <button class="btn main" id="nx">${S.qi + 1 < tot ? "التالي" : "إنهاء التمرين"}</button>
+    <button class="btn ghost" id="bk">رجوع للدرس</button>
+  </div>`;
+  goTop();
+  const fb = document.getElementById("fb"), er = document.getElementById("er");
+  $app.querySelectorAll(".op").forEach(b => b.onclick = () => {
+    if (S.solved) return;
+    er.textContent = "";
+    const o = q.opts[+b.dataset.k];
+    if (o.ok) {
+      b.classList.add("ok"); S.solved = true;
+      fb.className = "fb ok"; fb.textContent = "أحسنتِ ✓ " + q.why;
+    } else {
+      b.classList.add("no");
+      fb.className = "fb no"; fb.textContent = "حاولي مرة ثانية. تلميح: " + r.hint;
+    }
+  });
+  document.getElementById("bk").onclick = () => openRule(u, S.ri);
+  document.getElementById("nx").onclick = () => {
+    if (!S.solved) { er.textContent = "اختاري الإجابة الصحيحة أولًا."; return; }
+    if (S.qi + 1 < tot) { S.qi++; renderPractice(); }
+    else practiceDone();
+  };
+}
+function practiceDone(){
+  const u = S.unit, done = doneRules(u), r = UNITS[u].rules[S.ri];
+  if (!done.includes(r.id)) done.push(r.id);
+  save();
+  const next = S.ri + 1 < UNITS[u].rules.length;
+  $app.innerHTML = `<div class="card center">
+    <div class="icon">🌿</div>
+    <h2 class="title" style="margin-top:10px">أنهيتِ تمرين القاعدة</h2>
+    <div class="en ie" style="color:var(--sage-m)">${esc(r.en)}</div>
+    <p class="muted">أتممتِ ${done.length} من ${UNITS[u].rules.length} قواعد في <span class="ie">${UNITS[u].title}</span></p>
+    ${next ? `<button class="btn main" id="nr">القاعدة التالية</button>` : `<button class="btn main" id="qz">ابدئي اختبار الوحدة</button>`}
+    <button class="btn soft" id="un">خريطة الوحدات</button>
+  </div>`;
+  goTop();
+  if (next) document.getElementById("nr").onclick = () => openRule(u, S.ri + 1);
+  else document.getElementById("qz").onclick = () => openQuizIntro(u);
+  document.getElementById("un").onclick = renderUnits;
+}
+
+/* ===================== 5. إعادة المحاولة / بداية الاختبار ===================== */
+function openQuizIntro(u){
+  S.unit = u;
+  const p = U(u), a = attempt(u);
+  const first = S.name.split(" ")[0];
+  $app.innerHTML = `<div class="card">
+    <div class="center"><div class="icon">${a > 0 ? "🔄" : "📝"}</div>
+      <h2 class="title" style="margin-top:10px">${a > 0 ? "مرحبًا بعودتك يا " + esc(first) : "اختبار " + UNITS[u].title}</h2>
+      <div class="muted">${a > 0 ? "هذه محاولتك رقم " + (a + 1) + " في " : "المحاولة الأولى في "}<span class="ie">${UNITS[u].title}</span></div></div>
+    ${a > 0 ? `<div class="box head" style="margin-top:14px"><span>أعلى درجة سابقة</span><b>${frac(p.best, p.total || 10)}</b></div>
+    <div class="box" style="font-size:14px">في هذه المحاولة:<br>• نفس القواعد ونفس الشرح<br>• أمثلة جديدة في الدروس<br>• تمارين وأسئلة اختبار مختلفة<br>• تُحفظ لكِ أعلى درجة</div>` :
+    `<div class="box" style="font-size:14px;margin-top:14px">• 10 أسئلة على قواعد الوحدة الخمس<br>• بدون وقت محدد<br>• تظهر الإجابات بعد إنهاء الاختبار</div>`}
+    <button class="btn main" id="st">ابدئي الاختبار</button>
+    ${a > 0 && p.review && p.review.length ? `<button class="btn soft" id="rv">راجعي أخطاء المحاولة السابقة</button>` : ""}
+    <button class="btn ghost" id="bk">خريطة الوحدات</button>
+  </div>`;
+  goTop();
+  document.getElementById("st").onclick = () => startQuiz(u);
+  document.getElementById("bk").onclick = renderUnits;
+  const rv = document.getElementById("rv"); if (rv) rv.onclick = () => renderReview(u);
+}
+
+/* ===================== 6. اختبار الوحدة ===================== */
+function startQuiz(u){
+  const a = attempt(u);
+  let qs = [];
+  UNITS[u].rules.forEach(r => {
+    const n = r.quiz.length, i1 = (a * 2) % n, i2 = (a * 2 + 1) % n;
+    qs.push(prepQ(r.quiz[i1], r), prepQ(r.quiz[i2], r));
+  });
+  S.quiz = shuffle(qs); S.qAns = new Array(S.quiz.length).fill(null); S.qi = 0;
+  renderQuiz();
+}
+function renderQuiz(){
+  const u = S.unit, q = S.quiz[S.qi], tot = S.quiz.length;
+  $app.innerHTML = `<div class="card">
+    <div class="head"><div><div class="muted">اختبار <span class="ie">${UNITS[u].title}</span> · المحاولة ${attempt(u) + 1}</div>
+      <h2 class="title" style="font-size:17px">السؤال ${S.qi + 1} من ${tot}</h2></div></div>
+    <div class="bar"><div style="width:${Math.round(S.qi / tot * 100)}%"></div></div>
+    <div class="q en">${esc(q.text)}</div>
+    <div>${q.opts.map((o, k) => `<button class="op ${S.qAns[S.qi] === k ? "sel" : ""}" data-k="${k}">${esc(o.t)}</button>`).join("")}</div>
+    <div class="err" id="er"></div>
+    <div class="row">
+      ${S.qi > 0 ? `<button class="btn soft" id="pv">السابق</button>` : ""}
+      <button class="btn main" id="nx">${S.qi + 1 < tot ? "التالي" : "إنهاء الاختبار"}</button>
+    </div>
+    <div class="muted center" style="margin-top:6px">الإجابات تظهر بعد إنهاء الاختبار</div>
+  </div>`;
+  const er = document.getElementById("er");
+  $app.querySelectorAll(".op").forEach(b => b.onclick = () => {
+    S.qAns[S.qi] = +b.dataset.k; er.textContent = "";
+    $app.querySelectorAll(".op").forEach(x => x.classList.toggle("sel", x === b));
+  });
+  const pv = document.getElementById("pv"); if (pv) pv.onclick = () => { S.qi--; renderQuiz(); };
+  document.getElementById("nx").onclick = () => {
+    if (S.qAns[S.qi] === null) { er.textContent = "اختاري إجابة أولًا."; return; }
+    if (S.qi + 1 < tot) { S.qi++; renderQuiz(); } else finishQuiz();
+  };
+}
+async function finishQuiz(){
+  const u = S.unit, p = U(u), tot = S.quiz.length;
+  let score = 0; const review = [], weak = new Set();
+  S.quiz.forEach((q, i) => {
+    const pick = q.opts[S.qAns[i]], right = q.opts.find(o => o.ok);
+    if (pick.ok) score++;
+    else { review.push({ rule:q.rule.en, text:q.text, yours:pick.t, right:right.t, why:q.why }); weak.add(q.rule.en); }
+  });
+  const prevBest = p.best, att = p.count + 1;
+  p.count = att; p.best = Math.max(p.best, score); p.total = tot; p.review = review; p.last = score;
+  save();
+  $app.innerHTML = `<div class="card center"><div class="icon">⏳</div><p class="muted">نحفظ نتيجتك…</p></div>`;
+  await apiPost({ name:S.name, cls:S.cls, unit:u, attempt:att, score, total:tot, weak:[...weak] });
+  renderResult(u, score, tot, prevBest, att, review);
+}
+
+/* ===================== 7. النتيجة ===================== */
+function renderResult(u, score, tot, prevBest, att, review){
+  const pass = score / tot >= CONFIG.PASS_RATE;
+  const diff = score - prevBest;
+  let msg = pass ? "أحسنتِ! أتقنتِ قواعد الوحدة." : "قريبة من الإتقان، راجعي الأسئلة التالية ثم أعيدي المحاولة.";
+  if (att > 1 && diff > 0) msg = "تحسّنتِ بـ " + diff + " " + (diff === 1 ? "درجة" : diff === 2 ? "درجتين" : "درجات") + " عن أفضل محاولة سابقة. " + (pass ? "أحسنتِ!" : "");
+  $app.innerHTML = `<div class="card">
+    <div class="center"><div class="muted">نتيجتك في <span class="ie">${UNITS[u].title}</span> · المحاولة ${att}</div>
+      <div class="score">${frac(score, tot)}</div>
+      <div style="color:${pass ? "var(--sage-m)" : "var(--sand-d)"};font-size:15px">${msg}</div></div>
+    ${review.length ? `<div class="h">مراجعة تساعدك في المحاولة القادمة</div>` + reviewHTML(review) : `<p class="center good">كل إجاباتك صحيحة 🌟</p>`}
+    ${pass ? `<button class="btn main" id="ct">اعرضي الشهادة</button>` : ""}
+    <button class="btn ${pass ? "soft" : "main"}" id="ag">محاولة جديدة بأسئلة مختلفة</button>
+    <button class="btn ghost" id="un">خريطة الوحدات</button>
+  </div>`;
+  goTop();
+  const ct = document.getElementById("ct"); if (ct) ct.onclick = () => renderCert(u);
+  document.getElementById("ag").onclick = () => openQuizIntro(u);
+  document.getElementById("un").onclick = renderUnits;
+}
+function reviewHTML(list){
+  return list.map(x => `<div class="box rev">
+    <div class="muted en">${esc(x.rule)}</div>
+    <div class="en">${esc(x.text)}</div>
+    <div class="a en"><span class="bad">Your answer: ${esc(x.yours)}</span> · <span class="good">Correct: ${esc(x.right)}</span></div>
+    <div class="muted">${esc(x.why)}</div></div>`).join("");
+}
+function renderReview(u){
+  const p = U(u);
+  $app.innerHTML = `<div class="card">
+    <div class="head"><h2 class="title" style="font-size:18px">أخطاء المحاولة السابقة</h2><span class="pill ie">${UNITS[u].title}</span></div>
+    ${reviewHTML(p.review || [])}
+    <button class="btn main" id="st">ابدئي محاولة جديدة</button>
+    <button class="btn ghost" id="bk">خريطة الوحدات</button></div>`;
+  goTop();
+  document.getElementById("st").onclick = () => openQuizIntro(u);
+  document.getElementById("bk").onclick = renderUnits;
+}
+
+/* ===================== 8. الشهادة ===================== */
+function renderCert(u){
+  const p = U(u);
+  const d = new Date().toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day:"numeric", month:"long", year:"numeric" });
+  $app.innerHTML = `<div id="certWrap">
+    <div class="cert">
+      <div style="font-size:30px">🏅</div>
+      <div class="muted">شهادة إتمام</div>
+      <div class="nm">${esc(S.name)}</div>
+      <div>أتمّت قواعد <span class="ie">${UNITS[u].title}</span> بنتيجة ${frac(p.best, p.total)}</div>
+      <div class="muted" style="margin-top:6px">${esc(CONFIG.GRADE)} · الشعبة ${esc(S.cls)}</div>
+      <div class="muted" style="margin-top:14px">المعلمة: ${esc(CONFIG.TEACHER)} · ${d}</div>
+    </div>
+    <button class="btn main" id="pr">طباعة أو حفظ PDF</button>
+    <button class="btn ghost" id="bk">خريطة الوحدات</button>
+  </div>`;
+  goTop();
+  document.getElementById("pr").onclick = () => { document.body.classList.add("printing"); window.print(); setTimeout(() => document.body.classList.remove("printing"), 500); };
+  document.getElementById("bk").onclick = renderUnits;
+}
+
+/* ===================== 9. صفحة المعلمة ===================== */
+function renderTeacherLogin(){
+  $app.innerHTML = `<div class="card">
+    <div class="head"><h2 class="title">دخول المعلمة</h2><button class="link" id="bk">رجوع</button></div>
+    ${CONFIG.SCRIPT_URL ? "" : `<div class="tip">لم يُضف رابط قوقل سكربت بعد، أضيفيه في CONFIG أعلى الملف.</div>`}
+    <label for="pc">الرمز السري</label>
+    <input id="pc" type="password" autocomplete="off">
+    <div class="err" id="er"></div>
+    <button class="btn main" id="go">عرض النتائج</button></div>`;
+  const pc = document.getElementById("pc"), er = document.getElementById("er");
+  pc.oninput = () => er.textContent = "";
+  document.getElementById("bk").onclick = renderLogin;
+  document.getElementById("go").onclick = async () => {
+    if (!pc.value.trim()) { er.textContent = "اكتبي الرمز السري."; return; }
+    er.textContent = "لحظة…";
+    const r = await apiGet({ action:"teacher", code: pc.value.trim() });
+    if (!r) { er.textContent = "تعذّر الاتصال. تأكدي من رابط قوقل سكربت."; return; }
+    if (!r.ok) { er.textContent = "الرمز غير صحيح."; return; }
+    renderTeacher(r.rows || [], "");
+  };
+}
+function renderTeacher(rows, cls){
+  const list = rows.filter(x => !cls || x.cls === cls).sort((a, b) => a.cls.localeCompare(b.cls) || a.name.localeCompare(b.name, "ar"));
+  const students = new Set(list.map(x => x.name + "|" + x.cls));
+  const ok = list.filter(x => x.best / (x.total || 10) >= CONFIG.PASS_RATE).length;
+  const opts = CONFIG.CLASSES.map(c => `<option value="${esc(c)}" ${c === cls ? "selected" : ""}>${esc(c)}</option>`).join("");
+  $app.innerHTML = `<div class="card">
+    <div class="head"><h2 class="title">نتائج الطالبات</h2><button class="link" id="bk">خروج</button></div>
+    <select id="fc"><option value="">كل الشُّعب</option>${opts}</select>
+    <div class="stats">
+      <div class="stat"><span class="muted">طالبات دخلن</span><b>${students.size}</b></div>
+      <div class="stat"><span class="muted">اختبارات متقنة</span><b class="good">${ok}</b></div>
+      <div class="stat"><span class="muted">تحتاج متابعة</span><b class="bad">${list.length - ok}</b></div>
+    </div>
+    <div class="tw"><table>
+      <tr><th>الاسم</th><th>الشعبة</th><th>الوحدة</th><th>المحاولات</th><th>أعلى درجة</th><th>قواعد تحتاج متابعة</th></tr>
+      ${list.map(x => { const pass = x.best / (x.total || 10) >= CONFIG.PASS_RATE; return `<tr>
+        <td>${esc(x.name)}</td><td>${esc(x.cls)}</td><td>${esc(x.unit)}</td><td>${esc(x.attempts)}</td>
+        <td class="${pass ? "good" : "bad"}">${frac(esc(x.best), esc(x.total || 10))}</td>
+        <td class="en" style="font-size:12px">${esc(x.weak || "—")}</td></tr>`; }).join("") || `<tr><td colspan="6" class="center muted">لا توجد نتائج بعد</td></tr>`}
+    </table></div>
+    <p class="muted">«قواعد تحتاج متابعة» من آخر محاولة للطالبة، وتفيد في الخطط العلاجية.</p>
+  </div>`;
+  goTop();
+  document.getElementById("fc").onchange = e => renderTeacher(rows, e.target.value);
+  document.getElementById("bk").onclick = renderLogin;
+}
+
+/* ===================== تشغيل ===================== */
+if (new URLSearchParams(location.search).has("teacher")) renderTeacherLogin(); else renderLogin();
+</script>
+</body>
+</html>

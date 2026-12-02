@@ -689,12 +689,17 @@ function renderUnits(){
       <div class="head" style="margin-bottom:6px"><b class="ie" style="font-size:17px">${unit.title}</b>
         <span class="muted">المحاولة ${a + 1}${p.best ? " · أعلى درجة " + frac(p.best, p.total || 10) : ""}</span></div>
       <div class="bar"><div style="width:${pct}%"></div></div>
+      <div class="h" style="margin:10px 0 0">📚 الخطة العلاجية: شرح وتمرين لكل قاعدة، ثم اختبار الوحدة</div>
       <ol class="rl">${unit.rules.map((r, i) => `
         <li data-u="${u}" data-i="${i}"><span class="num ${done.includes(r.id) ? "done" : ""}">${done.includes(r.id) ? "✓" : i + 1}</span>
         <span class="nm"><span class="ie">${esc(r.en)}</span><small>${esc(r.ar)}</small></span><span class="muted">‹</span></li>`).join("")}
       </ol>
       ${a > 0 && p.review && p.review.length ? `<button class="btn soft" data-rev="${u}">راجعي أخطاء المحاولة السابقة</button>` : ""}
-      <button class="btn main" data-quiz="${u}">اختبار <span class="ie">${unit.title}</span></button>
+      ${nextRule(u) >= 0
+        ? `<button class="btn main" data-start="${u}">${done.length ? "أكملي الخطة: القاعدة " + (nextRule(u) + 1) : "ابدئي الخطة العلاجية"}</button>
+           <button class="btn soft" data-quiz="${u}">اختبار <span class="ie">${unit.title}</span></button>`
+        : `<div class="muted center" style="margin-top:8px">✓ أنهيتِ دروس الوحدة، الآن وقت الاختبار</div>
+           <button class="btn main" data-quiz="${u}">اختبار <span class="ie">${unit.title}</span></button>`}
     </div>`;
   }
   if (!S.online && CONFIG.SCRIPT_URL) html += `<div class="warn">تعذّر الاتصال الآن، تقدّمك محفوظ في جهازك فقط. تأكدي من الإنترنت ثم سجّلي الدخول مرة ثانية.</div>`;
@@ -702,8 +707,15 @@ function renderUnits(){
   $app.innerHTML = html; goTop();
   $app.querySelectorAll(".rl li").forEach(li => li.onclick = () => openRule(+li.dataset.u, +li.dataset.i));
   $app.querySelectorAll("[data-quiz]").forEach(b => b.onclick = () => openQuizIntro(+b.dataset.quiz));
+  $app.querySelectorAll("[data-start]").forEach(b => b.onclick = () => { const u = +b.dataset.start; openRule(u, Math.max(0, nextRule(u))); });
   $app.querySelectorAll("[data-rev]").forEach(b => b.onclick = () => renderReview(+b.dataset.rev));
   $("out").onclick = () => { S.name = ""; S.cls = ""; renderLogin(); };
+}
+
+function nextRule(u){
+  const d = doneRules(u);
+  const i = UNITS[u].rules.findIndex(r => !d.includes(r.id));
+  return i;
 }
 
 /* ===================== 3. الدرس ===================== */
@@ -804,13 +816,16 @@ function openQuizIntro(u){
     ${a > 0 ? `<div class="box head" style="margin-top:14px"><span>أعلى درجة سابقة</span><b>${frac(p.best, p.total || 10)}</b></div>
     <div class="box" style="font-size:14px">في هذه المحاولة:<br>• نفس القواعد ونفس الشرح<br>• أمثلة جديدة في الدروس<br>• تمارين وأسئلة اختبار مختلفة<br>• تُحفظ لكِ أعلى درجة</div>` :
     `<div class="box" style="font-size:14px;margin-top:14px">• 10 أسئلة على قواعد الوحدة الخمس<br>• بدون وقت محدد<br>• تظهر الإجابات بعد إنهاء الاختبار</div>`}
-    <button class="btn main" id="st">ابدئي الاختبار</button>
+    ${nextRule(u) >= 0 ? `<div class="warn">📚 ما أنهيتِ دروس الوحدة بعد (${doneRules(u).length} من 5). ننصحك تبدئين بالشرح والتمارين أولًا.</div>
+    <button class="btn main" id="ls">ابدئي بالدروس</button>
+    <button class="btn soft" id="st">ابدئي الاختبار مباشرة</button>` : `<button class="btn main" id="st">ابدئي الاختبار</button>`}
     ${a > 0 && p.review && p.review.length ? `<button class="btn soft" id="rv">راجعي أخطاء المحاولة السابقة</button>` : ""}
     <button class="btn ghost" id="bk">خريطة الوحدات</button>
   </div>`;
   goTop();
   $("st").onclick = () => startQuiz(u);
   $("bk").onclick = renderUnits;
+  const ls = $("ls"); if (ls) ls.onclick = () => openRule(u, Math.max(0, nextRule(u)));
   const rv = $("rv"); if (rv) rv.onclick = () => renderReview(u);
 }
 
@@ -878,17 +893,31 @@ function renderResult(u, score, tot, prevBest, att, review, saved){
       <div class="score bounce-in">${frac(score, tot)}</div>
       <div style="color:${pass ? "var(--sage-m)" : "var(--sand-d)"};font-size:15px">${msg}</div></div>
     ${!saved && CONFIG.SCRIPT_URL ? `<div class="warn">تعذّر إرسال النتيجة للمعلمة الآن. تأكدي من الإنترنت وأعيدي الاختبار لاحقًا.</div>` : ""}
-    ${review.length ? `<div class="h">مراجعة تساعدك في المحاولة القادمة</div>` + reviewHTML(review) : `<p class="center good">كل إجاباتك صحيحة 🌟</p>`}
+    ${review.length ? planHTML(u, review) + `<div class="h">مراجعة أخطائك</div>` + reviewHTML(review) : `<p class="center good">كل إجاباتك صحيحة 🌟</p>`}
     ${pass ? `<button class="btn main" id="ct">اعرضي الشهادة</button>` : ""}
     <button class="btn ${pass ? "soft" : "main"}" id="ag">محاولة جديدة بأسئلة مختلفة</button>
     <button class="btn ghost" id="un">خريطة الوحدات</button>
   </div>`;
   goTop();
-  if (score === tot) party("درجة كاملة! 🏆");
-  else if (pass) confetti({ x: innerWidth / 2, y: innerHeight * .3, count: 90, spread: 1.3, power: 12, duration: 2400 });
+  setTimeout(() => {
+    if (score === tot) party("درجة كاملة! 🏆");
+    else if (pass) party("أتقنتِ الوحدة! 🎉");
+    else if (att > 1 && diff > 0) { confetti({ x: innerWidth / 2, y: innerHeight * .3, count: 80, spread: 1.2, power: 11, duration: 2200 }); party("تحسّنتِ! 📈"); }
+    else { confetti({ x: innerWidth / 2, y: innerHeight * .3, count: 45, spread: 1.1, power: 9, duration: 1800 }); party("أنهيتِ الاختبار! 💪"); }
+  }, 300);
+  $app.querySelectorAll("[data-plan]").forEach(b => b.onclick = () => openRule(u, +b.dataset.plan));
   const ct = $("ct"); if (ct) ct.onclick = () => renderCert(u);
   $("ag").onclick = () => openQuizIntro(u);
   $("un").onclick = renderUnits;
+}
+function planHTML(u, review){
+  const names = [...new Set(review.map(x => x.rule))];
+  const items = UNITS[u].rules.map((r, i) => ({ r, i })).filter(x => names.includes(x.r.en));
+  return `<div class="box" style="border-color:var(--sand-b);background:var(--sand-l)">
+    <div class="h" style="margin-top:0;color:var(--sand-d)">📚 خطتك العلاجية</div>
+    <div style="font-size:14px;color:var(--sand-d)">راجعي شرح هذه القواعد وحلّي تمارينها، ثم أعيدي الاختبار:</div>
+    ${items.map(x => `<button class="btn soft" data-plan="${x.i}" style="text-align:right"><span class="ie">${esc(x.r.en)}</span> · ${esc(x.r.ar)} ‹</button>`).join("")}
+  </div>`;
 }
 function reviewHTML(list){
   return list.map(x => `<div class="box rev">

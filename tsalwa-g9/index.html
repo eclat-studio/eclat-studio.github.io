@@ -123,6 +123,26 @@ tr.tgt td{background:#FFF8EE}
 .party{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:90vw;text-align:center;top:18%;z-index:55;pointer-events:none;background:var(--white);border:2px solid #E3C79F;color:var(--sage-d);border-radius:20px;padding:10px 22px;font-size:22px;font-weight:700;box-shadow:0 10px 30px rgba(63,95,82,.18)}
 .streak{display:inline-block;background:#FDEFD9;color:#8A5A1E;border-radius:20px;padding:3px 12px;font-size:13px;font-weight:700;margin-top:8px}
 @media (prefers-reduced-motion:reduce){.pop,.shake,.bounce-in,.wiggle,.floatemo{animation:none!important}}
+
+/* خريطة الإتقان وصفحة الطالبة */
+.mgrid{display:grid;grid-template-columns:minmax(110px,1.6fr) repeat(10,minmax(0,1fr));gap:3px;align-items:center;min-width:420px}
+.mgrid .hd{font-size:11px;color:var(--muted);text-align:center;direction:ltr}
+.mgrid .sep{border-right:2px solid var(--line)}
+.cell{height:24px;border-radius:6px}
+.st-ok{background:#A8C3B6}.st-mid{background:#EBD3A8}.st-no{background:#E7B9AE}.st-non{background:#ECE8E1}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#6B6A65;margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-left:5px;vertical-align:-1px}
+.namebtn{background:none;border:0;padding:0;font:inherit;color:var(--sage-d);cursor:pointer;text-align:right;text-decoration:underline;text-decoration-color:var(--sage-b);text-underline-offset:3px}
+.mgrid .namebtn{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}
+.summary{background:#FFFCF7;border:1px solid var(--sand-b);border-radius:14px;padding:12px 14px;color:var(--sand-d);margin:10px 0;font-size:15px}
+.rrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.rrow:last-child{border-bottom:0}
+.rrow .rn{font-size:14px}.rrow .rn small{display:block;color:var(--muted);font-size:12px;direction:rtl;text-align:right}
+.hist{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.hist .hi{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:3px 9px;font-size:12px}
+.rulekey{font-size:12px;color:var(--muted);columns:2;column-gap:16px;margin-top:8px}
+.rulekey div{break-inside:avoid}
+@media (max-width:560px){.rulekey{columns:1}}
 @media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{
   body{background:#fff}
@@ -911,7 +931,7 @@ function renderCert(u){
 }
 
 /* ===================== 9. لوحة المعلمة ===================== */
-const T = { code:"", list:[], tab:"targets", cls:"", confirm:"", edit:"" };
+const T = { code:"", list:[], tab:"targets", cls:"", confirm:"", edit:"", view:"" };
 
 function renderTeacherLogin(){
   $app.className = "";
@@ -963,7 +983,85 @@ function needsHelp(s){
   return [3, 4].some(u => unitStatus(s.units[u])[1] !== "ok");
 }
 
+const ST = {
+  ok:  ["✓ اجتازت", "ok", "st-ok"],
+  mid: ["تدرّبت ولم تُختبر", "sand", "st-mid"],
+  no:  ["✗ أخطأت في الاختبار", "no", "st-no"],
+  non: ["لم تبدأ", "gray", "st-non"]
+};
+function ruleStates(s, u){
+  const x = s.units[u] || {};
+  const practiced = x.practiced || [];
+  const weak = String(x.weak || "").split("،").map(t => t.trim()).filter(Boolean);
+  return UNITS[u].rules.map(r => {
+    const tested = (x.attempts || 0) > 0, wrong = weak.includes(r.en), did = practiced.includes(r.id);
+    const st = tested ? (wrong ? "no" : "ok") : (did ? "mid" : "non");
+    return { r, st };
+  });
+}
+function studentSummary(s){
+  const parts = [3, 4].map(u => {
+    const list = ruleStates(s, u), t = UNITS[u].title;
+    const passed = list.filter(x => x.st === "ok"), notP = list.filter(x => x.st !== "ok");
+    const mids = list.filter(x => x.st === "mid").length;
+    if (list.every(x => x.st === "non")) return `لم تبدأ ${t} بعد`;
+    if (!notP.length) return `اجتازت جميع قواعد ${t} 🌟`;
+    if (!passed.length) return `لم تجتز أي قاعدة من ${t} بعد` + (mids ? ` (تدرّبت على ${mids} ولم تختبر)` : "");
+    return `اجتازت قواعد ${t} إلا: ${notP.map(x => x.r.en).join("، ")}`;
+  });
+  return parts.join("، و");
+}
+function nameBtn(s){ return `<button class="namebtn" data-view="${esc(s.key)}">${esc(s.name)}</button>`; }
+
+function renderStudent(){
+  const s = T.list.find(x => x.key === T.view);
+  if (!s) { T.view = ""; return renderTeacher(); }
+  $app.className = "wide";
+  const units = [3, 4].map(u => {
+    const x = s.units[u] || {}, list = ruleStates(s, u);
+    const nOk = list.filter(y => y.st === "ok").length;
+    const hist = (x.history || []).map((h, i, arr) => {
+      const up = i > 0 && h.s > arr[i - 1].s ? " 📈" : "";
+      return `<div class="hi">المحاولة ${h.a}: ${frac(h.s, h.t)}${up}<br><small class="muted ie">${esc(h.d)}</small></div>`;
+    }).join("");
+    return `<div class="unit">
+      <div class="head" style="margin-bottom:4px"><b class="ie" style="font-size:17px">${UNITS[u].title}</b>
+        <span class="muted">اجتازت ${frac(nOk, 5)}${x.attempts ? " · أعلى درجة " + frac(x.best, x.total || 10) + " · " + x.attempts + " محاولة" : " · لم تختبر"}</span></div>
+      <div class="bar" style="margin-bottom:6px"><div style="width:${nOk * 20}%"></div></div>
+      ${list.map((y, i) => `<div class="rrow"><div class="rn"><span class="ie">${u}.${i + 1} · ${esc(y.r.en)}</span><small>${esc(y.r.ar)}</small></div><span class="chip ${ST[y.st][1]}">${ST[y.st][0]}</span></div>`).join("")}
+      ${hist ? `<div class="h">سجل المحاولات</div><div class="hist">${hist}</div>` : ""}
+    </div>`;
+  }).join("");
+  $app.innerHTML = `<div class="card">
+    <div class="head"><button class="link" id="bk">‹ رجوع للوحة</button>${s.target ? '<span class="badge">🎯 مطلوب تحسين مستواها</span>' : ""}</div>
+    <h1 class="title">${esc(s.name)}</h1>
+    <div class="muted">الشعبة ${esc(s.cls)} · ${s.registered ? "آخر دخول <span class=\"ie\">" + esc(s.last) + "</span> · " + s.visits + " زيارة" : "لم تدخل بعد"}</div>
+    <div class="summary">📝 ${esc(studentSummary(s))}.</div>
+    ${units}
+    <div class="legend"><span><i class="st-ok"></i>اجتازت: تمرّنت وجاوبت سؤالي القاعدة صح في آخر اختبار</span><span><i class="st-mid"></i>تدرّبت ولم تُختبر</span><span><i class="st-no"></i>أخطأت في آخر اختبار</span><span><i class="st-non"></i>لم تبدأ</span></div>
+  </div>`;
+  goTop();
+  $("bk").onclick = () => { T.view = ""; renderTeacher(); };
+}
+
+function masteryHTML(list){
+  if (!list.length) return `<div class="box center muted">لا توجد طالبات${T.cls ? " في هذه الشعبة" : ""} بعد.</div>`;
+  const heads = [3, 4].map(u => UNITS[u].rules.map((r, i) => `<div class="hd ${u === 4 && i === 0 ? "sep" : ""}" title="${esc(r.en)}">${u}.${i + 1}</div>`).join("")).join("");
+  const rows = list.map(s => `<div style="display:flex;align-items:center;gap:3px;min-width:0">${s.target ? '<span class="mark" style="flex:none">🎯</span>' : ""}${nameBtn(s)}</div>` +
+    [3, 4].map(u => ruleStates(s, u).map((y, i) => `<div class="cell ${ST[y.st][2]} ${u === 4 && i === 0 ? "sep" : ""}" title="${esc(s.name)} · ${esc(y.r.en)}: ${ST[y.st][0]}"></div>`).join("")).join("")).join("");
+  const weakCount = {};
+  list.forEach(s => [3, 4].forEach(u => ruleStates(s, u).forEach(y => { if (y.st === "no") weakCount[y.r.en] = (weakCount[y.r.en] || 0) + 1; })));
+  const worst = Object.entries(weakCount).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const key = [3, 4].map(u => UNITS[u].rules.map((r, i) => `<div><span class="ie">${u}.${i + 1}</span> ${esc(r.en)}</div>`).join("")).join("");
+  return `<p class="muted" style="margin:0 0 8px">كل مربع قاعدة، واضغطي اسم الطالبة لتفتح صفحتها. الأعمدة 3.1 إلى 3.5 لـ <span class="ie">Unit 3</span>، و 4.1 إلى 4.5 لـ <span class="ie">Unit 4</span>.</p>
+    <div class="tw"><div class="mgrid"><div></div>${heads}${rows}</div></div>
+    <div class="legend"><span><i class="st-ok"></i>اجتازت</span><span><i class="st-mid"></i>تدرّبت ولم تُختبر</span><span><i class="st-no"></i>أخطأت في الاختبار</span><span><i class="st-non"></i>لم تبدأ</span></div>
+    ${worst.length ? `<div class="summary">⚠️ أكثر القواعد خطأً في ${T.cls ? "الشعبة " + esc(T.cls) : "كل الشُّعب"}: ${worst.map(([n, c]) => `<span class="ie">${esc(n)}</span> (${c})`).join("، ")}</div>` : ""}
+    <details style="margin-top:8px"><summary class="muted" style="cursor:pointer">أسماء القواعد</summary><div class="rulekey">${key}</div></details>`;
+}
+
 function renderTeacher(){
+  if (T.view) return renderStudent();
   $app.className = "wide";
   const inCls = s => !T.cls || s.cls === T.cls;
   const targets = T.list.filter(s => s.target && inCls(s)).sort((a, b) => a.cls.localeCompare(b.cls) || a.name.localeCompare(b.name, "ar"));
@@ -977,12 +1075,14 @@ function renderTeacher(){
     body = `<p class="muted" style="margin:0 0 6px">🎯 الطالبات اللاتي أضفتِهن أنتِ، وهن المطلوب تحسين مستواهن.</p>` +
       (targets.length ? targets.map(targetCard).join("") :
       `<div class="box center muted">لا توجد طالبات مستهدفات${T.cls ? " في هذه الشعبة" : ""}. أضيفيهن من تبويب «إضافة وتعديل».</div>`);
+  } else if (T.tab === "map") {
+    body = masteryHTML(all.concat(targets.filter(s => !all.includes(s))));
   } else if (T.tab === "all") {
     body = `<p class="muted" style="margin:0 0 6px">كل من دخلت من رابط الطالبات. الطالبات المستهدفات عليهن علامة <span class="mark">🎯</span></p>
     <div class="tw"><table>
       <tr><th>الاسم</th><th>الشعبة</th><th>Unit 3</th><th>Unit 4</th><th>آخر دخول</th></tr>
       ${all.map(s => `<tr class="${s.target ? "tgt" : ""}">
-        <td>${s.target ? '<span class="mark" title="مطلوب تحسين مستواها">🎯</span> ' : ""}${esc(s.name)}</td>
+        <td>${s.target ? '<span class="mark" title="مطلوب تحسين مستواها">🎯</span> ' : ""}${nameBtn(s)}</td>
         <td>${esc(s.cls)}</td><td>${unitCell(s.units[3])}</td><td>${unitCell(s.units[4])}</td>
         <td class="muted"><span class="ie">${esc(s.last || "—")}</span></td></tr>`).join("") || `<tr><td colspan="5" class="center muted">لم تدخل أي طالبة بعد</td></tr>`}
     </table></div>`;
@@ -1015,6 +1115,7 @@ function renderTeacher(){
     </div>
     <div class="tabs">
       <button class="tab ${T.tab === "targets" ? "on" : ""}" data-t="targets">🎯 المطلوب تحسين مستواهن</button>
+      <button class="tab ${T.tab === "map" ? "on" : ""}" data-t="map">🗺️ خريطة الإتقان</button>
       <button class="tab ${T.tab === "all" ? "on" : ""}" data-t="all">كل الطالبات</button>
       <button class="tab ${T.tab === "add" ? "on" : ""}" data-t="add">＋ إضافة وتعديل</button>
     </div>
@@ -1024,8 +1125,9 @@ function renderTeacher(){
   $("fc").onchange = e => { T.cls = e.target.value; renderTeacher(); };
   $app.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { T.tab = b.dataset.t; T.confirm = ""; T.edit = ""; renderTeacher(); });
   $("rf").onclick = async () => { $("rf").textContent = "لحظة…"; await reloadTeacher(); };
-  $("lo").onclick = () => { T.code = ""; T.list = []; renderLogin(); };
+  $("lo").onclick = () => { T.code = ""; T.list = []; T.view = ""; renderLogin(); };
   $app.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { T.confirm = b.dataset.rm; T.edit = ""; renderTeacher(); });
+  $app.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { T.view = b.dataset.view; renderStudent(); });
   $app.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { T.edit = b.dataset.ed; T.confirm = ""; renderTeacher(); });
   $app.querySelectorAll("[data-ecancel]").forEach(b => b.onclick = () => { T.edit = ""; renderTeacher(); });
   $app.querySelectorAll("[data-esave]").forEach(b => b.onclick = async () => {
@@ -1111,11 +1213,11 @@ function targetCard(s){
     : `<div style="text-align:left;margin-top:8px"><button class="link" data-ed="${esc(s.key)}">تعديل الاسم أو الشعبة</button> · <button class="link danger" data-rm="${esc(s.key)}">إزالة من القائمة</button></div>`;
   return `<div class="scard target">
     <div class="head" style="margin:0">
-      <div><b style="font-size:17px">${esc(s.name)}</b>
+      <div><b style="font-size:17px">${nameBtn(s)}</b>
         <div class="muted">الشعبة ${esc(s.cls)} · ${s.registered ? "آخر دخول <span class=\"ie\">" + esc(s.last) + "</span> · " + s.visits + " زيارة" : "لم تدخل بعد"}</div></div>
       <span class="badge">🎯 مطلوب تحسين مستواها</span>
     </div>
-    ${s.registered || Object.keys(s.units).length ? units : `<div class="urow"><span class="chip gray">لم تدخل بعد</span> <span class="muted">أرسلي لها الرابط واطلبي منها كتابة اسمها كما هو هنا.</span></div>`}
+    ${s.registered || Object.keys(s.units).length ? `<div class="summary" style="font-size:14px;margin:8px 0 0">📝 ${esc(studentSummary(s))}.</div>` + units + `<div style="margin-top:8px"><button class="btn soft" data-view="${esc(s.key)}" style="margin:0">عرض تفاصيل القواعد</button></div>` : `<div class="urow"><span class="chip gray">لم تدخل بعد</span> <span class="muted">أرسلي لها الرابط واطلبي منها كتابة اسمها كما هو هنا.</span></div>`}
     ${confirm}
   </div>`;
 }

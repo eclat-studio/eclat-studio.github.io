@@ -107,6 +107,22 @@ th{color:var(--muted);font-weight:500}
 tr.tgt td{background:#FFF8EE}
 .row{display:flex;gap:8px}.row>*{flex:1}
 .foot{text-align:center;margin-top:16px}
+
+/* تفاعلات */
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes floatUp{0%{transform:translate(-50%,0) scale(.6);opacity:0}20%{transform:translate(-50%,-10px) scale(1.2);opacity:1}100%{transform:translate(-50%,-90px) scale(1);opacity:0}}
+@keyframes bounceIn{0%{transform:scale(.3) rotate(-8deg);opacity:0}55%{transform:scale(1.06) rotate(2deg);opacity:1}75%{transform:scale(.97)}100%{transform:scale(1) rotate(0)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.pop{animation:pop .45s ease-out}
+.shake{animation:shake .45s ease-in-out}
+.bounce-in{animation:bounceIn .8s cubic-bezier(.2,.8,.3,1.2)}
+.wiggle{display:inline-block;animation:wiggle .6s ease-in-out 2}
+.floatemo{position:fixed;font-size:42px;pointer-events:none;z-index:60;animation:floatUp 1.3s ease-out forwards}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+.party{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:90vw;text-align:center;top:18%;z-index:55;pointer-events:none;background:var(--white);border:2px solid #E3C79F;color:var(--sage-d);border-radius:20px;padding:10px 22px;font-size:22px;font-weight:700;box-shadow:0 10px 30px rgba(63,95,82,.18)}
+.streak{display:inline-block;background:#FDEFD9;color:#8A5A1E;border-radius:20px;padding:3px 12px;font-size:13px;font-weight:700;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.pop,.shake,.bounce-in,.wiggle,.floatemo{animation:none!important}}
 @media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{
   body{background:#fff}
@@ -512,6 +528,87 @@ async function checkServer(){
   return "";
 }
 
+
+/* ===================== التفاعلات (بدون صوت) ===================== */
+const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PRAISE = ["أحسنتِ! 🌟", "رائعة! 👏", "ممتازة! 💚", "إجابة صحيحة، استمري ✨", "مبدعة! 🌷", "برافو عليكِ! 🎈", "صح! أنتِ تتقدّمين 💪"];
+const RETRY = ["حاولي مرة ثانية 🙂", "قريبة! فكّري مرة ثانية 💭", "لا بأس، الخطأ يعلّمنا 🌱", "ركّزي في التلميح وجرّبي 💡"];
+const SAD = ["🥺", "😕", "😔", "🤔"];
+const HAPPY = ["🌟", "🎉", "💚", "✨", "👏", "🌷"];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const COLORS = ["#7A9E8E", "#A8C3B6", "#E8C9A0", "#D9A96F", "#C9958A", "#F3E6D6", "#5E7A6E", "#F6D27A"];
+
+function floatEmoji(el, emo){
+  if (REDUCED) return;
+  const r = el.getBoundingClientRect();
+  const d = document.createElement("div");
+  d.className = "floatemo"; d.textContent = emo;
+  d.style.left = (r.left + r.width / 2) + "px"; d.style.top = (r.top - 10) + "px";
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 1400);
+}
+
+function confetti(opts){
+  if (REDUCED) return;
+  const o = Object.assign({ x: innerWidth / 2, y: innerHeight / 2, count: 40, spread: 1, power: 9, duration: 1800, rain: false }, opts || {});
+  const cv = document.createElement("canvas");
+  cv.className = "fx"; cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+  cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
+  document.body.appendChild(cv);
+  const ctx = cv.getContext("2d"); ctx.scale(devicePixelRatio, devicePixelRatio);
+  const parts = [];
+  const add = () => {
+    for (let i = 0; i < o.count; i++) {
+      const a = o.rain ? Math.PI / 2 : (-Math.PI / 2) + (Math.random() - .5) * Math.PI * o.spread;
+      const sp = o.rain ? 2 + Math.random() * 3 : o.power * (.5 + Math.random());
+      parts.push({
+        x: o.rain ? Math.random() * innerWidth : o.x, y: o.rain ? -20 - Math.random() * 200 : o.y,
+        vx: Math.cos(a) * sp + (o.rain ? (Math.random() - .5) * 2 : 0), vy: Math.sin(a) * sp,
+        w: 6 + Math.random() * 6, h: 4 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .3,
+        c: pick(COLORS), round: Math.random() < .3
+      });
+    }
+  };
+  add();
+  const start = performance.now();
+  let lastBurst = start;
+  const step = t => {
+    if (o.rain && t - start < o.duration - 1200 && t - lastBurst > 350) { add(); lastBurst = t; }
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    const fade = Math.max(0, 1 - Math.max(0, t - start - o.duration + 600) / 600);
+    ctx.globalAlpha = fade;
+    parts.forEach(p => {
+      p.vy += .22; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2.4, 0, Math.PI * 2); ctx.fill(); }
+      else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (t - start < o.duration) requestAnimationFrame(step); else cv.remove();
+  };
+  requestAnimationFrame(step);
+}
+
+function burstFrom(el, count){
+  const r = el.getBoundingClientRect();
+  confetti({ x: r.left + r.width / 2, y: r.top + r.height / 2, count: count || 28, spread: .9, power: 7, duration: 1400 });
+}
+
+function party(text){
+  if (!REDUCED) {
+    confetti({ x: innerWidth * .15, y: innerHeight * .9, count: 70, spread: .5, power: 16, duration: 3200 });
+    confetti({ x: innerWidth * .85, y: innerHeight * .9, count: 70, spread: .5, power: 16, duration: 3200 });
+    setTimeout(() => confetti({ rain: true, count: 25, duration: 4200 }), 400);
+  }
+  if (text) {
+    const b = document.createElement("div");
+    b.className = "party bounce-in"; b.textContent = text;
+    document.body.appendChild(b);
+    setTimeout(() => { b.style.transition = "opacity .5s"; b.style.opacity = "0"; }, 2600);
+    setTimeout(() => b.remove(), 3200);
+  }
+}
+
 /* ===================== 1. دخول الطالبة ===================== */
 function renderLogin(){
   $app.className = "";
@@ -616,11 +713,11 @@ function openRule(u, i){
 function startPractice(u, i){
   const r = UNITS[u].rules[i], n = setNo(u);
   S.set = r.practice.slice(n * 4, n * 4 + 4).map(q => prepQ(q, r));
-  S.qi = 0; renderPractice();
+  S.qi = 0; S.firstTry = 0; S.missed = false; renderPractice();
 }
 function renderPractice(){
   const u = S.unit, r = UNITS[u].rules[S.ri], q = S.set[S.qi], tot = S.set.length;
-  S.solved = false;
+  S.solved = false; S.missed = false;
   $app.innerHTML = `<div class="card">
     <div class="head"><div><div class="muted">تمرين</div><h2 class="title en" style="font-size:17px">${esc(r.en)}</h2></div><span class="muted">${frac(S.qi + 1, tot)}</span></div>
     <div class="bar"><div style="width:${Math.round(S.qi / tot * 100)}%"></div></div>
@@ -638,10 +735,15 @@ function renderPractice(){
     er.textContent = "";
     if (q.opts[+b.dataset.k].ok) {
       b.classList.add("ok"); S.solved = true;
-      fb.className = "fb ok"; fb.textContent = "أحسنتِ ✓ " + q.why;
+      if (!S.missed) S.firstTry++;
+      fb.className = "fb ok pop"; fb.textContent = pick(PRAISE) + " " + q.why;
+      burstFrom(b, 30); floatEmoji(b, pick(HAPPY));
     } else {
-      b.classList.add("no");
-      fb.className = "fb no"; fb.textContent = "حاولي مرة ثانية. تلميح: " + r.hint;
+      S.missed = true;
+      b.classList.remove("shake"); void b.offsetWidth; b.classList.add("no", "shake");
+      fb.className = "fb no"; void fb.offsetWidth; fb.className = "fb no pop";
+      fb.innerHTML = `<span class="wiggle">${pick(SAD)}</span> ${esc(pick(RETRY))}<br><span style="font-size:13px">تلميح: ${esc(r.hint)}</span>`;
+      floatEmoji(b, pick(SAD));
     }
   });
   $("bk").onclick = () => openRule(u, S.ri);
@@ -657,14 +759,16 @@ function practiceDone(){
   api({ action:"progress", name:S.name, cls:S.cls, unit:u, rule:r.id, attempt:attempt(u) });
   const next = S.ri + 1 < UNITS[u].rules.length;
   $app.innerHTML = `<div class="card center">
-    <div class="icon">🌿</div>
+    <div class="icon bounce-in">🌿</div>
     <h2 class="title" style="margin-top:10px">أنهيتِ تمرين القاعدة</h2>
+    ${S.firstTry === S.set.length ? `<div class="streak pop">🔥 كل الإجابات صحيحة من أول محاولة!</div>` : `<div class="streak pop">⭐ ${S.firstTry} من ${S.set.length} من أول محاولة</div>`}
     <div class="en ie" style="color:var(--sage-m)">${esc(r.en)}</div>
     <p class="muted">أتممتِ ${done.length} من ${UNITS[u].rules.length} قواعد في <span class="ie">${UNITS[u].title}</span></p>
     ${next ? `<button class="btn main" id="nr">القاعدة التالية</button>` : `<button class="btn main" id="qz">ابدئي اختبار الوحدة</button>`}
     <button class="btn soft" id="un">خريطة الوحدات</button>
   </div>`;
   goTop();
+  confetti({ x: innerWidth / 2, y: innerHeight * .35, count: S.firstTry === S.set.length ? 80 : 45, spread: 1.2, power: 10, duration: 2000 });
   if (next) $("nr").onclick = () => openRule(u, S.ri + 1); else $("qz").onclick = () => openQuizIntro(u);
   $("un").onclick = renderUnits;
 }
@@ -718,7 +822,8 @@ function renderQuiz(){
   const er = $("er");
   $app.querySelectorAll(".op").forEach(b => b.onclick = () => {
     S.qAns[S.qi] = +b.dataset.k; er.textContent = "";
-    $app.querySelectorAll(".op").forEach(x => x.classList.toggle("sel", x === b));
+    $app.querySelectorAll(".op").forEach(x => { x.classList.toggle("sel", x === b); x.classList.remove("pop"); });
+    void b.offsetWidth; b.classList.add("pop");
   });
   const pv = $("pv"); if (pv) pv.onclick = () => { S.qi--; renderQuiz(); };
   $("nx").onclick = () => {
@@ -745,11 +850,12 @@ async function finishQuiz(){
 /* ===================== 7. النتيجة ===================== */
 function renderResult(u, score, tot, prevBest, att, review, saved){
   const pass = score / tot >= CONFIG.PASS_RATE, diff = score - prevBest;
-  let msg = pass ? "أحسنتِ! أتقنتِ قواعد الوحدة." : "قريبة من الإتقان، راجعي الأسئلة التالية ثم أعيدي المحاولة.";
+  let msg = score === tot ? "درجة كاملة! أنتِ نجمة القواعد 🌟" : pass ? "أحسنتِ! أتقنتِ قواعد الوحدة 🎉" : score / tot >= .5 ? "قريبة جدًا! راجعي الأسئلة التالية وجرّبي مرة ثانية، تقدرين 💪" : "لا تستسلمي، راجعي الدروس وأعيدي المحاولة، كل محاولة تقرّبك 🌱";
   if (att > 1 && diff > 0) msg = "تحسّنتِ بـ " + diff + " " + (diff === 1 ? "درجة" : diff === 2 ? "درجتين" : "درجات") + " عن أفضل محاولة سابقة. " + (pass ? "أحسنتِ!" : "");
   $app.innerHTML = `<div class="card">
     <div class="center"><div class="muted">نتيجتك في <span class="ie">${UNITS[u].title}</span> · المحاولة ${att}</div>
-      <div class="score">${frac(score, tot)}</div>
+      <div style="font-size:46px;margin-top:6px" class="bounce-in">${score === tot ? "🏆" : pass ? "🎉" : score / tot >= .5 ? "💪" : "🌱"}</div>
+      <div class="score bounce-in">${frac(score, tot)}</div>
       <div style="color:${pass ? "var(--sage-m)" : "var(--sand-d)"};font-size:15px">${msg}</div></div>
     ${!saved && CONFIG.SCRIPT_URL ? `<div class="warn">تعذّر إرسال النتيجة للمعلمة الآن. تأكدي من الإنترنت وأعيدي الاختبار لاحقًا.</div>` : ""}
     ${review.length ? `<div class="h">مراجعة تساعدك في المحاولة القادمة</div>` + reviewHTML(review) : `<p class="center good">كل إجاباتك صحيحة 🌟</p>`}
@@ -758,6 +864,8 @@ function renderResult(u, score, tot, prevBest, att, review, saved){
     <button class="btn ghost" id="un">خريطة الوحدات</button>
   </div>`;
   goTop();
+  if (score === tot) party("درجة كاملة! 🏆");
+  else if (pass) confetti({ x: innerWidth / 2, y: innerHeight * .3, count: 90, spread: 1.3, power: 12, duration: 2400 });
   const ct = $("ct"); if (ct) ct.onclick = () => renderCert(u);
   $("ag").onclick = () => openQuizIntro(u);
   $("un").onclick = renderUnits;
@@ -785,8 +893,8 @@ function renderCert(u){
   const p = U(u);
   const d = new Date().toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day:"numeric", month:"long", year:"numeric" });
   $app.innerHTML = `<div id="certWrap">
-    <div class="cert">
-      <div style="font-size:30px">🏅</div>
+    <div class="cert bounce-in">
+      <div style="font-size:40px" class="wiggle">🏅</div>
       <div class="muted">شهادة إتمام</div>
       <div class="nm">${esc(S.name)}</div>
       <div>أتمّت قواعد <span class="ie">${UNITS[u].title}</span> بنتيجة ${frac(p.best, p.total)}</div>
@@ -797,12 +905,13 @@ function renderCert(u){
     <button class="btn ghost" id="bk">خريطة الوحدات</button>
   </div>`;
   goTop();
+  setTimeout(() => party("🎉 مبروك يا " + S.name.split(" ")[0] + "! 🎉"), 250);
   $("pr").onclick = () => { document.body.classList.add("printing"); window.print(); setTimeout(() => document.body.classList.remove("printing"), 500); };
   $("bk").onclick = renderUnits;
 }
 
 /* ===================== 9. لوحة المعلمة ===================== */
-const T = { code:"", list:[], tab:"targets", cls:"", confirm:"" };
+const T = { code:"", list:[], tab:"targets", cls:"", confirm:"", edit:"" };
 
 function renderTeacherLogin(){
   $app.className = "";
@@ -867,7 +976,7 @@ function renderTeacher(){
   if (T.tab === "targets") {
     body = `<p class="muted" style="margin:0 0 6px">🎯 الطالبات اللاتي أضفتِهن أنتِ، وهن المطلوب تحسين مستواهن.</p>` +
       (targets.length ? targets.map(targetCard).join("") :
-      `<div class="box center muted">لا توجد طالبات مستهدفات${T.cls ? " في هذه الشعبة" : ""}. أضيفيهن من تبويب «إضافة طالبات».</div>`);
+      `<div class="box center muted">لا توجد طالبات مستهدفات${T.cls ? " في هذه الشعبة" : ""}. أضيفيهن من تبويب «إضافة وتعديل».</div>`);
   } else if (T.tab === "all") {
     body = `<p class="muted" style="margin:0 0 6px">كل من دخلت من رابط الطالبات. الطالبات المستهدفات عليهن علامة <span class="mark">🎯</span></p>
     <div class="tw"><table>
@@ -887,6 +996,10 @@ function renderTeacher(){
       <div class="err" id="aer"></div><div class="okmsg" id="aok"></div>
       <button class="btn main" id="add">إضافة للقائمة</button>
       <div class="muted" style="margin-top:8px">اطلبي من كل طالبة أن تكتب اسمها الأول والأخير بنفس طريقة كتابتك هنا وتختار نفس الشعبة، حتى يظهر تقدّمها تحت اسمها. الهمزات والتاء المربوطة لا تؤثر.</div>
+    </div>
+    <div class="box">
+      <div class="h" style="margin-top:0">قائمة المستهدفات (${targets.length})</div>
+      ${targets.length ? targets.map(manageRow).join("") : `<div class="muted">لا توجد أسماء${T.cls ? " في هذه الشعبة" : ""} بعد.</div>`}
     </div>`;
   }
 
@@ -903,16 +1016,31 @@ function renderTeacher(){
     <div class="tabs">
       <button class="tab ${T.tab === "targets" ? "on" : ""}" data-t="targets">🎯 المطلوب تحسين مستواهن</button>
       <button class="tab ${T.tab === "all" ? "on" : ""}" data-t="all">كل الطالبات</button>
-      <button class="tab ${T.tab === "add" ? "on" : ""}" data-t="add">＋ إضافة طالبات</button>
+      <button class="tab ${T.tab === "add" ? "on" : ""}" data-t="add">＋ إضافة وتعديل</button>
     </div>
     ${body}
   </div>`;
 
   $("fc").onchange = e => { T.cls = e.target.value; renderTeacher(); };
-  $app.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { T.tab = b.dataset.t; T.confirm = ""; renderTeacher(); });
+  $app.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { T.tab = b.dataset.t; T.confirm = ""; T.edit = ""; renderTeacher(); });
   $("rf").onclick = async () => { $("rf").textContent = "لحظة…"; await reloadTeacher(); };
   $("lo").onclick = () => { T.code = ""; T.list = []; renderLogin(); };
-  $app.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { T.confirm = b.dataset.rm; renderTeacher(); });
+  $app.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { T.confirm = b.dataset.rm; T.edit = ""; renderTeacher(); });
+  $app.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { T.edit = b.dataset.ed; T.confirm = ""; renderTeacher(); });
+  $app.querySelectorAll("[data-ecancel]").forEach(b => b.onclick = () => { T.edit = ""; renderTeacher(); });
+  $app.querySelectorAll("[data-esave]").forEach(b => b.onclick = async () => {
+    const k = b.dataset.esave, er = document.getElementById("ee_" + k);
+    const name = clean(document.getElementById("en_" + k).value), cls = document.getElementById("ec_" + k).value;
+    if (name.split(" ").length < 2) { er.textContent = "اكتبي الاسم الأول والأخير."; return; }
+    b.disabled = true; b.textContent = "لحظة…";
+    const r = await api({ action:"editTarget", code:T.code, key:k, name, cls });
+    if (!r || !r.ok) {
+      b.disabled = false; b.textContent = "حفظ التعديل";
+      er.textContent = r && r.error === "exists" ? "هذا الاسم موجود في القائمة بنفس الشعبة." : "تعذّر الحفظ، حاولي مرة ثانية.";
+      return;
+    }
+    T.edit = ""; await reloadTeacher();
+  });
   $app.querySelectorAll("[data-no]").forEach(b => b.onclick = () => { T.confirm = ""; renderTeacher(); });
   $app.querySelectorAll("[data-yes]").forEach(b => b.onclick = async () => {
     b.textContent = "لحظة…"; b.disabled = true;
@@ -938,7 +1066,7 @@ function renderTeacher(){
     add.disabled = false; add.textContent = "إضافة للقائمة";
     if (failed) aer.textContent = "تعذّرت إضافة " + failed + " أسماء، حاولي مرة ثانية.";
     aok.textContent = "أُضيفت " + added + (skipped ? " · موجودة مسبقًا " + skipped : "");
-    if (added) { $("an").value = ""; const r = await api({ action:"teacher", code:T.code }); if (r && r.ok) T.list = r.students || []; }
+    if (added) { const msg = aok.textContent; await reloadTeacher(); const o = $("aok"); if (o) o.textContent = msg; }
   };
 }
 
@@ -946,6 +1074,23 @@ function unitCell(x){
   const [label, cls] = unitStatus(x);
   if (!x) return `<span class="chip gray">لم تبدأ</span>`;
   return `<span class="chip ${cls}">${label}</span><div class="muted">القواعد ${frac(x.rulesDone || 0, 5)}${x.attempts ? " · أعلى " + frac(x.best, x.total || 10) + " · " + x.attempts + " محاولة" : ""}</div>`;
+}
+
+function editForm(s){
+  const opts = CONFIG.CLASSES.map(c => `<option value="${esc(c)}" ${c === s.cls ? "selected" : ""}>${esc(c)}</option>`).join("");
+  return `<div class="warn" style="background:var(--white);border-color:var(--sage-b);color:var(--ink)">
+    <div class="row"><div style="flex:2"><label>الاسم الأول والأخير</label><input id="en_${esc(s.key)}" value="${esc(s.name)}"></div>
+    <div><label>الشعبة</label><select id="ec_${esc(s.key)}">${opts}</select></div></div>
+    <div class="err" id="ee_${esc(s.key)}"></div>
+    <div class="row"><button class="btn soft" data-ecancel="1">إلغاء</button><button class="btn main" data-esave="${esc(s.key)}">حفظ التعديل</button></div></div>`;
+}
+function manageRow(s){
+  if (T.confirm === s.key) return `<div class="warn">حذف ${esc(s.name)} من قائمة المستهدفات؟ نتائجها تبقى محفوظة.
+    <div class="row" style="margin-top:6px"><button class="btn soft" data-no="1">إلغاء</button><button class="btn main" data-yes="${esc(s.key)}">نعم، حذف</button></div></div>`;
+  if (T.edit === s.key) return editForm(s);
+  return `<div class="head" style="margin:0;padding:8px 0;border-bottom:1px dashed var(--line)">
+    <div><b>${esc(s.name)}</b> <span class="muted">· ${esc(s.cls)}${s.registered ? " · دخلت ✓" : " · لم تدخل بعد"}</span></div>
+    <div style="white-space:nowrap"><button class="link" data-ed="${esc(s.key)}">تعديل</button> · <button class="link danger" data-rm="${esc(s.key)}">حذف</button></div></div>`;
 }
 
 function targetCard(s){
@@ -962,7 +1107,8 @@ function targetCard(s){
   const confirm = T.confirm === s.key
     ? `<div class="warn">إزالة ${esc(s.name)} من قائمة المستهدفات؟ نتائجها تبقى محفوظة.
          <div class="row" style="margin-top:6px"><button class="btn soft" data-no="1">إلغاء</button><button class="btn main" data-yes="${esc(s.key)}">نعم، إزالة</button></div></div>`
-    : `<div style="text-align:left;margin-top:8px"><button class="link danger" data-rm="${esc(s.key)}">إزالة من القائمة</button></div>`;
+    : T.edit === s.key ? editForm(s)
+    : `<div style="text-align:left;margin-top:8px"><button class="link" data-ed="${esc(s.key)}">تعديل الاسم أو الشعبة</button> · <button class="link danger" data-rm="${esc(s.key)}">إزالة من القائمة</button></div>`;
   return `<div class="scard target">
     <div class="head" style="margin:0">
       <div><b style="font-size:17px">${esc(s.name)}</b>

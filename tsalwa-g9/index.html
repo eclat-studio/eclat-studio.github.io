@@ -93,7 +93,7 @@ th{color:var(--muted);font-weight:500}
 <script>
 /* ===================== الإعدادات: عدّليها هنا ===================== */
 const CONFIG = {
-  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzvNsR2ReY1eI0omST_HK7nim3E7KBCEFw42ELLDmN1bDiY4VOXqxfQ8wzeZWsswy72cA/exec",
+  SCRIPT_URL: "",                       // رابط تطبيق قوقل سكربت بعد النشر (Web app URL)
   TEACHER: "سلوى الذويبي",
   GRADE: "الصف الثالث المتوسط",
   CLASSES: ["3/1","3/2","3/3"],       // أسماء الشُّعب
@@ -455,20 +455,26 @@ function prepQ(q, rule){
   return { text:q[0], opts, why: q[3] || rule.hint, rule };
 }
 
-async function apiGet(params){
-  if (!CONFIG.SCRIPT_URL) return null;
-  try {
-    const url = CONFIG.SCRIPT_URL + "?" + new URLSearchParams(params).toString();
-    const r = await fetch(url);
-    return await r.json();
-  } catch(e) { return null; }
+function apiGet(params){
+  if (!CONFIG.SCRIPT_URL) return Promise.resolve(null);
+  return new Promise(resolve => {
+    const cb = "gj_cb_" + Date.now() + "_" + Math.floor(Math.random() * 1e5);
+    const tag = document.createElement("script");
+    let finished = false;
+    const done = v => {
+      if (finished) return; finished = true;
+      clearTimeout(timer); try { delete window[cb]; } catch(e) { window[cb] = undefined; }
+      tag.remove(); resolve(v);
+    };
+    const timer = setTimeout(() => done(null), 20000);
+    window[cb] = d => done(d);
+    tag.onerror = () => done(null);
+    tag.src = CONFIG.SCRIPT_URL + "?" + new URLSearchParams(Object.assign({}, params, { callback: cb })).toString();
+    document.body.appendChild(tag);
+  });
 }
-async function apiPost(data){
-  if (!CONFIG.SCRIPT_URL) return null;
-  try {
-    const r = await fetch(CONFIG.SCRIPT_URL, { method:"POST", body: JSON.stringify(data) });
-    return await r.json();
-  } catch(e) { return null; }
+function apiPost(data){
+  return apiGet(Object.assign({ action:"save" }, data, { weak: (data.weak || []).join("|") }));
 }
 
 /* ===================== 1. الدخول ===================== */

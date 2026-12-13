@@ -402,12 +402,12 @@ const CONFIG = {
 /* ========================================================= */
 
 const STORY = [
-  {img:"p1.jpg", k:"الغروب",  t:"حين تغيب الشمس… يبدأ عمله"},
-  {img:"p2.jpg", k:"السهر",   t:"الناس نيام… وعينه ساهرة"},
-  {img:"p3.jpg", k:"الشوق",   t:"يحمل صورتهم في يده… ووطنه في قلبه"},
-  {img:"p4.jpg", k:"الفجر",   t:"مع الفجر… يتلو كتاب الله حارسًا"},
-  {img:"p5.jpg", k:"الأمان",  t:"وفي الطائف… طفلةٌ تصحو بأمان"},
-  {img:"p6.jpg", k:"الوفاء",  t:"فكتبت له: شكرًا… لأنك هناك"}
+  {img:"IMG_0641.png", k:"الغروب",  t:"حين تغيب الشمس… يبدأ عمله"},
+  {img:"IMG_0642.png", k:"السهر",   t:"الناس نيام… وعينه ساهرة"},
+  {img:"IMG_0643.png", k:"الشوق",   t:"يحمل صورتهم في يده… ووطنه في قلبه"},
+  {img:"IMG_0644.png", k:"الفجر",   t:"مع الفجر… يتلو كتاب الله حارسًا"},
+  {img:"IMG_0649.png", k:"الأمان",  t:"وفي الطائف… طفلةٌ تصحو بأمان"},
+  {img:"IMG_0650.png", k:"الوفاء",  t:"فكتبت له: شكرًا… لأنك هناك"}
 ];
 
 const PROMISES = [
@@ -427,7 +427,7 @@ const POINTS = [
 ];
 
 /* ---------- build content ---------- */
-document.querySelector('#hero .bg').style.backgroundImage=`url(${CONFIG.imgBase}p1.jpg)`;
+document.querySelector('#hero .bg').style.backgroundImage=`url(${CONFIG.imgBase}IMG_0641.png)`;
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}}));
 document.getElementById('cName').textContent = CONFIG.studentName;
 document.getElementById('cGrade').textContent = CONFIG.grade;

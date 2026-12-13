@@ -2,29 +2,185 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>تكريم المتميزات · اللغة الإنجليزية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة التميّز | English Excellence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;height:100%;background:#f7f8fc;overflow:hidden}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
-#ld{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-family:Tahoma,sans-serif;color:#8c7550;font-size:18px;transition:opacity .5s}
-#ld.hide{opacity:0;pointer-events:none}
+  :root{--gold:#c2a874;--gold2:#e6d6ad;--gold3:#8c7550;--ink:#2f3650;--muted:#8a90a3;--line:#ebe3d2}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Tajawal',Tahoma,sans-serif;color:#3a4256;
+    background:radial-gradient(ellipse 90% 55% at 50% -8%,#fff 0,rgba(255,255,255,0) 70%),radial-gradient(circle at 12% 88%,rgba(213,224,241,.7),transparent 45%),radial-gradient(circle at 92% 30%,rgba(230,214,173,.25),transparent 40%),linear-gradient(180deg,#f7f8fc,#eef2f9 60%,#f9f6ef) fixed}
+  #home{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 18px;text-align:center}
+  .crest{position:relative;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle,#fff 55%,rgba(255,255,255,0) 72%);box-shadow:0 0 60px 18px rgba(255,255,255,.9)}
+  .crest .w{position:absolute;top:50%;width:38px;height:38px;transform:translateY(-55%);filter:drop-shadow(0 4px 10px rgba(140,117,80,.25))}
+  .crest .w.l{right:-30px;transform:translateY(-55%) scaleX(-1)}.crest .w.r{left:-30px}
+  .school{color:var(--gold3);font-weight:500;letter-spacing:1px;font-size:.95rem;margin-top:8px}
+  .crest text{font-variant-numeric:lining-nums}
+  .en{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--gold);font-size:1.3rem;direction:ltr}
+  h1{font-family:'Amiri',serif;font-size:1.6rem;line-height:1.6;color:var(--ink);margin:10px 0 4px}
+  .teacher{color:var(--muted);font-size:.95rem}.teacher b{color:#3a4256}
+  .cards{width:100%;max-width:520px;margin-top:26px;display:grid;gap:14px}
+  .card{display:flex;align-items:center;gap:16px;padding:20px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.9);
+    box-shadow:0 14px 36px rgba(120,135,170,.16),inset 0 0 0 5px rgba(255,255,255,.8);text-align:right;cursor:pointer;font:inherit;color:var(--ink);width:100%;transition:transform .15s,box-shadow .15s}
+  .card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 18px 40px rgba(120,135,170,.24),0 0 0 4px rgba(230,214,173,.5);outline:none}
+  .card .ic{width:60px;height:60px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--gold3);
+    background:radial-gradient(circle,#fff,#f3ecdc);border:1px solid var(--gold2);box-shadow:0 0 16px rgba(230,214,173,.6)}
+  .card b{display:block;font-family:'Amiri',serif;font-size:1.35rem}
+  .card small{display:block;color:var(--muted);font-size:.88rem;line-height:1.6}
+  .card .ce{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);font-size:1.05rem;direction:ltr;text-align:right}
+  .card .go{margin-inline-start:auto;color:var(--gold);font-size:1.4rem}
+  footer{margin-top:22px;color:var(--muted);font-size:.9rem;line-height:1.8}footer b{color:#3a4256}
+  .welcome{margin-top:6px;color:#5a6178;font-size:1.02rem;line-height:1.9}
+  .pick{margin-top:22px;color:var(--gold3);font-weight:700;letter-spacing:.5px}
+  .cards{margin-top:10px}
+  .tbar{margin-top:22px}
+  .tbtn{border:1px solid var(--line);background:rgba(255,255,255,.85);border-radius:999px;padding:9px 20px;font:inherit;font-weight:500;color:#5a6178;cursor:pointer}
+  .tbtn:hover{border-color:var(--gold2);color:var(--gold3)}
+  .tmode .pick{color:#4b5677}
+  .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(47,54,80,.25);backdrop-filter:blur(3px);padding:20px;z-index:10}
+  .modal.on{display:flex}
+  .modal .box{background:#fff;border-radius:24px;padding:24px;width:100%;max-width:340px;text-align:center;box-shadow:0 20px 60px rgba(47,54,80,.25)}
+  .modal .box b{font-family:'Amiri',serif;font-size:1.35rem;color:var(--ink)}
+  .modal input{width:100%;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:14px;font:inherit;text-align:center}
+  .mrow{display:flex;gap:8px;margin-top:14px}.mbtn{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
+  .mbtn.main{border:0;background:linear-gradient(180deg,#efe3c6,#c9b07c);color:#3d3320}
+  #view{position:fixed;inset:0;display:none;flex-direction:column;background:#f7f8fc}
+  #view.on{display:flex}
+  .bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
+  .bar button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-weight:500;color:#3a4256;cursor:pointer}
+  .bar span{font-family:'Amiri',serif;font-weight:700;color:var(--ink)}
+  #frame{flex:1;width:100%;border:0;display:block}
+  .wait{position:fixed;inset:46px 0 0;display:flex;align-items:center;justify-content:center;color:var(--gold3);pointer-events:none}
+  .help{position:fixed;bottom:12px;left:12px;display:none}
+  .help a{background:#fff;color:var(--gold3);border:1px solid var(--gold2);border-radius:20px;padding:6px 14px;font-size:13px;text-decoration:none;box-shadow:0 4px 14px rgba(140,117,80,.15)}
 </style>
 </head>
 <body>
-<div id="ld">🤍 جاري فتح حفل التكريم…</div>
-<iframe id="app" title="تكريم المتميزات" allow="autoplay; fullscreen" allowfullscreen></iframe>
-<script>
-/* رابط تطبيق Google Apps Script (غيّريه هنا لو تغيّر الرابط) */
-var APP_URL = 'https://script.google.com/macros/s/AKfycbxOk1P_V9GJ6Djey--q0Zkd2rDXc9nwO2noqhCpn1GVyPdsDKdYFGjhaMfNt_g4OGxO/exec';
+<main id="home">
+  <div class="crest" id="crest"></div>
+  <div class="en">English Excellence Platform</div>
+  <h1 id="pName"></h1>
+  <p class="welcome" id="welcome">مرحبًا بكِ 🤍<br>هنا نحتفي بتميّزك ونفتح لكِ أبواب الإبداع</p>
+  <p class="pick" id="pick">اختاري وجهتك</p>
+  <div class="cards" id="cards"></div>
+  <div class="tbar" id="tbar"></div>
+  <footer><div>المعلمة <b id="fT"></b></div><div id="fS"></div></footer>
+</main>
+<div class="modal" id="modal"><div class="box">
+  <b>دخول المعلمة</b>
+  <input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+  <div class="mrow"><button class="mbtn main" id="pwGo">دخول</button><button class="mbtn" id="pwX">إلغاء</button></div>
+</div></div>
 
-/* رابط فصل مباشر: أضيفي ?c=1 أو ?c=2 أو ?c=3 في آخر رابط GitHub */
-var q = new URLSearchParams(location.search), extra = [];
-if (q.get('c')) extra.push('c=' + encodeURIComponent(q.get('c')));
-if (q.has('admin')) extra.push('admin');
-var f = document.getElementById('app');
-f.src = APP_URL + (extra.length ? '?' + extra.join('&') : '');
-f.onload = function () { document.getElementById('ld').classList.add('hide'); };
+<section id="view">
+  <div class="bar"><button id="back">‹ الرئيسية</button><span id="vt"></span></div>
+  <iframe id="frame" title="المنصة" allow="clipboard-write; fullscreen"></iframe>
+  <div class="wait" id="wait">جارٍ التحميل…</div>
+  <div class="help" id="help"><a id="direct" target="_top" rel="noopener">الصفحة ما ظهرت؟ افتحيها من هنا</a></div>
+</section>
+
+<script>
+  /* ===== رابطا قوقل سكربت (ينتهيان بـ /exec) ===== */
+  const HONOR_URL = "https://script.google.com/macros/s/AKfycbxOk1P_V9GJ6Djey--q0Zkd2rDXc9nwO2noqhCpn1GVyPdsDKdYFGjhaMfNt_g4OGxO/exec";
+  const ENRICH_URL = "https://script.google.com/macros/s/AKfycbwJx_krSvKCNCU4WoegLfpWvFAKDNMExSP9Te90Bn9s-ZUomvCmNG0yvk9NNFz4TwmYqw/exec";
+  /* ===== البيانات اللي تظهر في الصفحة ===== */
+  const PLATFORM = "منصة التميّز";
+  const SCHOOL = "المتوسطة الثانية عشرة";
+  const TEACHER = "سلوى الذويبي";
+
+  const TITLES = { honor: "حفل تكريم المتميزات", enrich: "الأنشطة الإثرائية", honorT: "إدارة التكريم", enrichT: "نتائج الأنشطة الإثرائية" };
+  const CARDS = {
+    student: [
+      ["honor", "🏅", "حفل تكريم المتميزات", "Honour Ceremony", "لوحة الشرف للحاصلات على الدرجة الكاملة"],
+      ["enrich", "✦", "الأنشطة الإثرائية", "English Enrichment", "تحديات تفاعلية في المفردات والقراءة والقواعد والكتابة"]],
+    teacher: [
+      ["honorT", "🏅", "إدارة التكريم", "Honour Admin", "إضافة المكرّمات وتعديلهن، والنشر والمعاينة"],
+      ["enrichT", "✦", "نتائج الأنشطة الإثرائية", "Enrichment Results", "أسماء الطالبات ودرجاتهن، والكتابات، واعتماد الشهادات"]]
+  };
+  let TCODE = "";
+  try { TCODE = sessionStorage.getItem("tcode") || ""; } catch (e) {}
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  let tm;
+
+  // الشعار
+  (function () {
+    let leaves = "";
+    for (let sd = -1; sd <= 1; sd += 2) for (let i = 0; i < 8; i++) {
+      const r = sd * (22 + i * 19);
+      leaves += `<g transform="rotate(${r})"><ellipse cx="${sd * -6}" cy="40" rx="3.4" ry="9" transform="rotate(${sd * -55} ${sd * -6} 40)"/><ellipse cx="${sd * 5}" cy="38" rx="3" ry="8" transform="rotate(${sd * 40} ${sd * 5} 38)"/></g>`;
+    }
+    const wing = `<svg viewBox="0 0 64 64"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e7c4"/><stop offset=".55" stop-color="#c9ad74"/><stop offset="1" stop-color="#9a8152"/></linearGradient></defs><path fill="url(#wg)" stroke="#fff" stroke-width="1.2" d="M6 14c10-6 30-6 50 6-6 2-12 2-18 1 6 3 11 6 14 11-8 0-15-2-21-5 4 4 7 8 8 13-9-2-16-7-21-13C10 22 7 18 6 14z"/></svg>`;
+    $("crest").innerHTML = `<span class="w l">${wing}</span><svg viewBox="-60 -60 120 120" width="100%" height="100%"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eadfc6"/><stop offset=".55" stop-color="#c2a874"/><stop offset="1" stop-color="#9a8152"/></linearGradient></defs><g fill="url(#lg)">${leaves}</g><text x="0" y="9" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="22" fill="url(#lg)">100</text></svg><span class="w r">${wing}</span>`;
+  })();
+
+  function open(which, params, push) {
+    const base = which.indexOf("honor") === 0 ? HONOR_URL : ENRICH_URL;
+    if (which === "honorT") params = "admin=1";
+    if (which === "enrichT") params = "teacher=1" + (TCODE ? "&k=" + encodeURIComponent(TCODE) : "");
+    const url = base + (params ? "?" + params : "");
+    $("vt").textContent = TITLES[which];
+    $("direct").href = url;
+    $("help").style.display = "none";
+    $("wait").style.display = "flex";
+    newFrame(url);
+    $("view").classList.add("on");
+    document.title = TITLES[which];
+    if (push) history.pushState({ v: which }, "", "?" + ({ honor: "h", enrich: "e", honorT: "admin", enrichT: "teacher" }[which]));
+    clearTimeout(tm);
+    tm = setTimeout(() => { $("help").style.display = "block"; }, 10000);
+  }
+  function home(push) {
+    $("view").classList.remove("on");
+    newFrame("");
+    clearTimeout(tm);
+    document.title = PLATFORM;
+    if (push) history.pushState({}, "", location.pathname);
+  }
+  // إطار جديد في كل مرة حتى ما يتلخبط زر الرجوع في المتصفح
+  function newFrame(url) {
+    const old = $("frame"), f = document.createElement("iframe");
+    f.id = "frame"; f.title = "المنصة"; f.setAttribute("allow", "clipboard-write; fullscreen");
+    if (url) { f.src = url; f.addEventListener("load", () => { $("wait").style.display = "none"; clearTimeout(tm); }); }
+    old.replaceWith(f);
+  }
+  function renderHome() {
+    const t = !!TCODE;
+    document.body.classList.toggle("tmode", t);
+    $("pName").textContent = PLATFORM;
+    $("fT").textContent = TEACHER; $("fS").textContent = SCHOOL;
+    $("welcome").innerHTML = t ? "مرحبًا أستاذة " + TEACHER.split(" ")[0] + " 🤍<br>لوحة التحكم الخاصة بكِ" : "مرحبًا بكِ 🤍<br>هنا نحتفي بتميّزك ونفتح لكِ أبواب الإبداع";
+    $("pick").textContent = t ? "اختاري ما تريدين إدارته" : "اختاري وجهتك";
+    $("cards").innerHTML = CARDS[t ? "teacher" : "student"].map(c => `<button class="card" data-go="${c[0]}"><span class="ic">${c[1]}</span><span><b>${c[2]}</b><span class="ce">${c[3]}</span><small>${c[4]}</small></span><span class="go">‹</span></button>`).join("");
+    $("tbar").innerHTML = t ? '<button class="tbtn" id="tOut">تسجيل خروج المعلمة</button>' : '<button class="tbtn" id="tIn">🔒 دخول المعلمة</button>';
+    document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => open(b.dataset.go, "", true));
+    if (t) $("tOut").onclick = () => { TCODE = ""; try { sessionStorage.removeItem("tcode"); } catch (e) {} renderHome(); };
+    else $("tIn").onclick = () => { $("modal").classList.add("on"); $("pw").value = ""; $("pw").focus(); };
+  }
+  function enterT() {
+    const v = $("pw").value.trim(); if (!v) return;
+    TCODE = v; try { sessionStorage.setItem("tcode", v); } catch (e) {}
+    $("modal").classList.remove("on"); renderHome();
+  }
+  $("pwGo").onclick = enterT; $("pw").onkeydown = e => { if (e.key === "Enter") enterT(); };
+  $("pwX").onclick = () => $("modal").classList.remove("on");
+  $("back").onclick = () => home(true);
+  window.addEventListener("popstate", () => route());
+
+  // روابط مباشرة: ?c=2 أو ?admin للتكريم، ?e أو ?teacher للأنشطة
+  function route() {
+    const p = new URLSearchParams(location.search);
+    if (p.has("c")) return open("honor", "c=" + encodeURIComponent(p.get("c")));
+    if (p.has("admin")) return open("honorT", "");
+    if (p.has("h")) return open("honor", "");
+    if (p.has("teacher")) return open("enrichT", "");
+    if (p.has("e")) return open("enrich", "");
+    home(false);
+  }
+  renderHome();
+  route();
 </script>
 </body>
 </html>

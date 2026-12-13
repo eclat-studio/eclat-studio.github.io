@@ -221,7 +221,37 @@ body{background:#fbf6ec}
 .roll .role{color:#a07a22}
 .roll .end{color:#6a7a70}
 
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.roll .line,.hero-title span,.hero-sub,.hero-meta,.btn{opacity:1!important;transform:none!important}}
+
+/* ===== إصلاحات ===== */
+.badge{display:inline-block;margin-bottom:18px;padding:8px 20px;border-radius:30px;background:rgba(255,255,255,.75);border:1px solid var(--gold);color:var(--green);font-weight:700;font-size:1rem;opacity:0;animation:up .9s .1s forwards}
+.hero-title{background:none!important;-webkit-text-fill-color:currentColor;color:var(--green)!important;text-shadow:0 2px 0 rgba(255,255,255,.6),0 8px 30px rgba(201,162,74,.35)!important}
+.hero-title span{color:var(--green)}
+.cap p{font-size:clamp(1.25rem,3.2vw,1.75rem)!important;line-height:2!important}
+.cap .src{margin-top:10px;color:#8a6a1e;font-size:.95rem;font-weight:700}
+.cap .src::before{content:"— "}
+/* نافذة رسالة الخريطة */
+.pt .hit{fill:transparent}
+#modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,30,24,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#modal.show{display:flex}
+.mbox{position:relative;width:100%;max-width:440px;background:#fffdf7;border-radius:24px;padding:42px 26px 26px;text-align:center;border:2px solid var(--gold);box-shadow:0 30px 70px -20px rgba(0,0,0,.45);animation:pop .45s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:scale(.7) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.mbox .mic{position:absolute;top:-30px;right:50%;transform:translateX(50%);width:60px;height:60px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:1.7rem;border:3px solid #fffdf7}
+.mbox h3{color:#8a6a1e;font-size:1.25rem;margin-bottom:8px}
+.mbox .mmsg{font-family:'Amiri',serif;font-size:1.5rem;line-height:1.8;color:var(--green);margin-bottom:16px}
+.mbox .mdua{background:#f3ecdb;border-radius:16px;padding:14px 16px;font-family:'Amiri',serif;font-size:1.25rem;line-height:1.8;color:#3a3020}
+.mbox .mdua::before{content:"🤲 دعاء";display:block;font-family:'Tajawal';font-size:.85rem;font-weight:700;color:#8a6a1e;margin-bottom:4px}
+.mclose{margin-top:18px;padding:12px 30px;border-radius:30px;border:0;background:var(--green);color:#fff;font-family:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
+.mx{position:absolute;top:12px;left:14px;width:34px;height:34px;border-radius:50%;border:0;background:#efe6d2;color:var(--green);font-size:1.2rem;cursor:pointer}
+
+
+/* ===== الأصوات ===== */
+#sndBtn{position:fixed;bottom:18px;right:18px;z-index:90;display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:30px;border:1px solid var(--gold);background:rgba(255,253,247,.95);color:var(--green);font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer;box-shadow:0 10px 25px -12px rgba(11,77,50,.5)}
+#sndBtn.on{background:var(--green);color:#fff}
+.listen{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 20px;border-radius:30px;border:1px solid var(--gold);background:#fff;color:var(--green);font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer;transition:.25s}
+.listen:hover,.listen.playing{background:var(--gold);color:#fff}
+.mbox .listen{margin-top:10px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.roll .line,.hero-title span,.hero-sub,.hero-meta,.btn,.badge{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -233,7 +263,7 @@ body{background:#fbf6ec}
 <section id="hero" data-title="البداية">
   <div class="bg"></div><div class="shade"></div>
   <div class="content">
-    <div class="flagline" aria-hidden="true"></div>
+    <div class="badge">🇸🇦 مبادرة وطنية</div>
     <h1 class="hero-title" id="heroTitle">يا مال العز</h1>
     <p class="hero-sub">إلى من سهروا لننام… هذه رسالتنا</p>
     <p class="hero-meta">وثيقة وفاء لجنود الوطن البواسل 🇸🇦</p>
@@ -265,7 +295,7 @@ body{background:#fbf6ec}
   <div class="wrap center">
     <div class="chapter-tag rv">الفصل الثاني</div>
     <h2 class="rv d1">خريطة العز</h2>
-    <p class="lead rv d2">في كل جهة من وطني بطلٌ ساهر… اضغطي على النقاط المضيئة لتصل رسالتنا إليهم</p>
+    <p class="lead rv d2">في كل جهة من وطني بطلٌ ساهر… اضغطي على النقاط المضيئة لتقرئي رسالة ودعاء لكل جهة</p>
     <div class="map-box rv d3">
       <svg id="ksa" viewBox="0 0 700 560" role="img" aria-label="خريطة المملكة العربية السعودية التفاعلية">
         <defs>
@@ -286,12 +316,12 @@ body{background:#fbf6ec}
 </section>
 
 <!-- ============ الفصل الثالث: القصة ============ -->
-<section id="story" data-title="ليلة في حياة جندي">
+<section id="story" data-title="ليلة على الحدود">
   <div class="wrap">
     <div class="center">
       <div class="chapter-tag rv">الفصل الثالث</div>
-      <h2 class="rv d1">ليلة في حياة جندي</h2>
-      <p class="lead rv d2">قصة مصوّرة من الغروب… حتى صباحٍ آمن</p>
+      <h2 class="rv d1">ليلة على الحدود</h2>
+      <p class="lead rv d2">قصة مصوّرة لليلةٍ من حياة جندي… حتى صباحٍ آمن</p>
     </div>
     <div id="panels"></div>
     <div class="story-end rv">
@@ -312,6 +342,7 @@ body{background:#fbf6ec}
     <h3>إلى بطل وطني،</h3>
     <div id="typed"></div>
     <div class="sign" id="sign"></div>
+    <div style="text-align:center"><button class="listen" id="lsLetter">🔈 استمعي للرسالة</button></div>
   </div>
 </section>
 
@@ -355,6 +386,7 @@ body{background:#fbf6ec}
     <p class="rv">اللهم ارحم شهداءنا، واجعل مثواهم الفردوس الأعلى</p>
     <p class="rv">اللهم احفظ بلادنا، وأدم علينا نعمة الأمن والأمان</p>
   </div>
+  <button class="listen" id="lsDuas" style="position:relative;z-index:2">🔈 استمعي للأدعية</button>
   <button class="btn amen" id="amen">🤲 آمين</button>
   <div class="amen-count" id="amenCount">كل «آمين» تضيء نجمة في سماء الوطن</div>
 </section>
@@ -372,6 +404,20 @@ body{background:#fbf6ec}
   </div>
   <a href="#hero" class="btn top-btn">↑ العودة للبداية</a>
 </section>
+
+<button id="sndBtn" aria-label="تشغيل الأصوات">🔇 الأصوات</button>
+
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="mbox">
+    <div class="mic" id="mIc">📍</div>
+    <button class="mx" id="mX" aria-label="إغلاق">✕</button>
+    <h3 id="mTitle"></h3>
+    <p class="mmsg" id="mMsg"></p>
+    <div class="mdua" id="mDua"></div>
+    <button class="listen" id="lsModal">🔈 استمعي للدعاء</button>
+    <button class="mclose" id="mOk">آمين 🤍</button>
+  </div>
+</div>
 
 <script>
 /* =========================================================
@@ -402,12 +448,12 @@ const CONFIG = {
 /* ========================================================= */
 
 const STORY = [
-  {img:"IMG_0641.png", k:"الغروب",  t:"حين تغيب الشمس… يبدأ عمله"},
-  {img:"IMG_0642.png", k:"السهر",   t:"الناس نيام… وعينه ساهرة"},
-  {img:"IMG_0643.png", k:"الشوق",   t:"يحمل صورتهم في يده… ووطنه في قلبه"},
-  {img:"IMG_0644.png", k:"الفجر",   t:"مع الفجر… يتلو كتاب الله حارسًا"},
-  {img:"IMG_0649.png", k:"الأمان",  t:"وفي الطائف… طفلةٌ تصحو بأمان"},
-  {img:"IMG_0650.png", k:"الوفاء",  t:"فكتبت له: شكرًا… لأنك هناك"}
+  {img:"IMG_0641.png", k:"الغروب", t:"غابت الشمس خلف الجبال، فاستلم نوبته من رفيقه، وقال له مبتسمًا: «نم مطمئنًا… الليلة عليّ»"},
+  {img:"IMG_0642.png", k:"السهر",  t:"هدأ كل شيء إلا قلبه… عيناه على الأفق، وفي صدره وطنٌ كامل نائم، يحرسه دون أن يراه أحد"},
+  {img:"IMG_0643.png", k:"الشوق",  t:"في منتصف الليل، أخرج من جيبه صورةً قديمة لأهله… مرّت أشهر لم يرهم فيها، فابتسم لها طويلًا، ثم أعادها إلى مكانها قرب قلبه"},
+  {img:"IMG_0644.png", audio:"https://everyayah.com/data/Alafasy_128kbps/017078.mp3", k:"الفجر", t:"ومع أول خيطٍ من الضوء، صلّى الفجر على ترابٍ يحبّه، وفتح مصحفه، وقرأ بصوتٍ خافت… كأن الجبال كلها تُصغي معه"},
+  {img:"IMG_0649.png", k:"الأمان", t:"وفي اللحظة نفسها، في الطائف، فتحت لارا عينيها على صباحٍ هادئ… ولم تكن تعرف أن أحدًا سهر الليل كله لأجل هذه الابتسامة"},
+  {img:"IMG_0650.png", k:"الوفاء", t:"لكنها عرفت اليوم… فأمسكت قلمها، وكتبت له أول سطر: «شكرًا لأنك هناك»"}
 ];
 
 const PROMISES = [
@@ -418,12 +464,12 @@ const PROMISES = [
 ];
 
 const POINTS = [
-  {name:"الشمال",        lon:41.0, lat:30.6, msg:"في برد الشمال وليله الطويل… قلوبنا تدفئكم"},
-  {name:"الجنوب",        lon:43.6, lat:17.9, msg:"في جبال الجنوب العالية… أنتم أعلى منها همّة"},
-  {name:"الشرق",         lon:49.9, lat:26.0, msg:"على شاطئ الخليج العربي… أنتم سدٌّ منيع لا ينكسر"},
-  {name:"البحر الأحمر",  lon:37.6, lat:25.4, msg:"على ساحل البحر الأحمر… عيونكم تحرس الموج والوطن"},
-  {name:"الربع الخالي",  lon:49.5, lat:20.3, msg:"في رمال الربع الخالي… خطاكم تكتب الأمان"},
-  {name:"الطائف — مدرستي", lon:40.42, lat:21.27, home:true, msg:"ومن هنا، من مدرستي في الطائف… أرسل لكم حبي ودعائي 💚"}
+  {name:"الشمال", lon:41.0, lat:30.6, msg:"إلى حُرّاس الشمال… في ليالي البرد الطويلة، قلوبنا معكم تدفئكم", dua:"اللهم احفظهم من بين أيديهم ومن خلفهم، وأنزل عليهم السكينة والطمأنينة"},
+  {name:"الجنوب", lon:43.6, lat:17.9, msg:"إلى أبطال الجنوب… وقفتم على قمم الجبال، فكنتم أعلى منها همّة", dua:"اللهم ثبّت أقدامهم، وانصرهم نصرًا عزيزًا، وردّهم إلى أهلهم سالمين غانمين"},
+  {name:"الشرق", lon:49.9, lat:26.0, msg:"إلى حُرّاس الخليج العربي… أنتم السدّ الذي يحمي شاطئنا وأحلامنا", dua:"اللهم اجعلهم في حفظك وكنفك، واكتب لهم الأجر والعافية"},
+  {name:"البحر الأحمر", lon:37.6, lat:25.4, msg:"إلى حُرّاس البحر الأحمر… عيونكم تحرس الموج، وقلوبنا تحرسكم بالدعاء", dua:"اللهم كن لهم حافظًا ومعينًا، واكلأهم بعينك التي لا تنام"},
+  {name:"الربع الخالي", lon:49.5, lat:20.3, msg:"إلى أبطال الرمال… في الربع الخالي تملأ خطاكم المكان أمانًا", dua:"اللهم ارزقهم الصبر والقوة، واجعل تعبهم في ميزان حسناتهم"},
+  {name:"الطائف — مدرستي", lon:40.42, lat:21.27, home:true, msg:"من مدرستي في الطائف… أرسل لكم حبي وفخري، فأنتم سبب صباحي الآمن", dua:"اللهم احفظ جنودنا، واحفظ بلادنا، وأدم علينا نعمة الأمن والأمان"}
 ];
 
 /* ---------- build content ---------- */
@@ -447,7 +493,7 @@ STORY.forEach((s,i)=>{
   panels.insertAdjacentHTML('beforeend',`
   <div class="panel rv">
     <div class="frame"><img src="${CONFIG.imgBase+s.img}" alt="${s.t}" loading="lazy"><div class="num">${i+1}</div></div>
-    <div class="cap"><div class="k">اللوحة ${i+1} · ${s.k}</div><p>${s.t}</p></div>
+    <div class="cap"><div class="k">اللوحة ${i+1} · ${s.k}</div><p>${s.t}</p>${s.src?`<div class="src">${s.src}</div>`:''}${s.audio?`<button class="listen" data-audio="${s.audio}">▶ استمعي للآية</button>`:''}</div>
   </div>`);
 });
 
@@ -505,11 +551,81 @@ document.getElementById('amen').onclick=()=>{
   document.getElementById('amenCount').textContent=`أضأتِ ${amens} ${amens===1?'نجمة':amens===2?'نجمتين':amens<=10?'نجمات':'نجمة'} في سماء الوطن ✨`;
 };
 
+
+/* ---------- الأصوات ---------- */
+let AC=null, master=null, ambOn=false, ambNodes=null;
+function ctx(){ if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=1; master.connect(AC.destination);} if(AC.state==='suspended')AC.resume(); return AC; }
+function chime(notes=[880,1320],vol=.12){
+  try{const c=ctx();const t=c.currentTime;
+  notes.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(vol,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+1.6);
+    o.connect(g);g.connect(master);o.start(t+i*.09);o.stop(t+i*.09+1.7);});}catch(e){}
+}
+function startAmbient(){
+  const c=ctx(); if(ambNodes) return;
+  const out=c.createGain(); out.gain.value=0; out.connect(master);
+  // ريح صحراوية هادئة
+  const len=c.sampleRate*4, buf=c.createBuffer(1,len,c.sampleRate), d=buf.getChannelData(0);
+  let last=0; for(let i=0;i<len;i++){const w=Math.random()*2-1; last=(last+.02*w)/1.02; d[i]=last*3.5;}
+  const noise=c.createBufferSource(); noise.buffer=buf; noise.loop=true;
+  const bp=c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=500; bp.Q.value=.8;
+  const lfo=c.createOscillator(), lfoG=c.createGain(); lfo.frequency.value=.08; lfoG.gain.value=250; lfo.connect(lfoG); lfoG.connect(bp.frequency);
+  const wg=c.createGain(); wg.gain.value=.5; noise.connect(bp); bp.connect(wg); wg.connect(out);
+  // نغمة دافئة خفيفة
+  const pad=[146.83,220,293.66].map((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.value=.05/(i+1);o.connect(g);g.connect(out);o.start();return o;});
+  noise.start(); lfo.start();
+  out.gain.linearRampToValueAtTime(.35,c.currentTime+3);
+  ambNodes={out,stop(){out.gain.linearRampToValueAtTime(0,c.currentTime+1.2);setTimeout(()=>{try{noise.stop();lfo.stop();pad.forEach(o=>o.stop());}catch(e){} },1400);}};
+}
+function stopAmbient(){ if(ambNodes){ambNodes.stop();ambNodes=null;} }
+function duck(on){ if(ambNodes&&AC){ambNodes.out.gain.cancelScheduledValues(AC.currentTime);ambNodes.out.gain.linearRampToValueAtTime(on?.06:.35,AC.currentTime+.6);} }
+const sndBtn=document.getElementById('sndBtn');
+function setAmb(on){ambOn=on; if(on){startAmbient();sndBtn.textContent='🔊 الأصوات';sndBtn.classList.add('on');}else{stopAmbient();sndBtn.textContent='🔇 الأصوات';sndBtn.classList.remove('on');}}
+sndBtn.onclick=()=>setAmb(!ambOn);
+document.querySelector('#hero .btn').addEventListener('click',()=>{ if(!ambOn) setAmb(true); });
+
+// القراءة الإلكترونية للنصوص (صوت الجهاز)
+let curBtn=null, curAudio=null;
+function resetBtn(){ if(curBtn){curBtn.classList.remove('playing');curBtn.textContent=curBtn.dataset.label;} curBtn=null; duck(false); }
+function stopAll(){ try{speechSynthesis.cancel();}catch(e){} if(curAudio){curAudio.pause();curAudio=null;} resetBtn(); }
+function arVoice(){ const v=speechSynthesis.getVoices(); return v.find(x=>/^ar[-_]SA/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang)); }
+function speak(text,btn){
+  if(curBtn===btn){stopAll();return;} stopAll();
+  if(!('speechSynthesis' in window)){btn.textContent='الصوت غير مدعوم في هذا الجهاز';return;}
+  const u=new SpeechSynthesisUtterance(text.replace(/[«»﴿﴾—]/g,' ')); u.lang='ar-SA'; u.rate=.85; const v=arVoice(); if(v)u.voice=v;
+  btn.dataset.label=btn.dataset.label||btn.textContent; btn.textContent='⏸ إيقاف'; btn.classList.add('playing'); curBtn=btn; duck(true);
+  u.onend=u.onerror=()=>{ if(curBtn===btn) resetBtn(); };
+  speechSynthesis.speak(u);
+}
+if('speechSynthesis' in window) speechSynthesis.onvoiceschanged=()=>{};
+document.getElementById('lsLetter').onclick=e=>speak(CONFIG.studentAnswer,e.currentTarget);
+document.getElementById('lsDuas').onclick=e=>speak([...document.querySelectorAll('.duas p')].map(p=>p.textContent).join('. '),e.currentTarget);
+document.getElementById('lsModal').onclick=e=>speak(document.getElementById('mDua').textContent,e.currentTarget);
+document.querySelectorAll('[data-audio]').forEach(b=>b.onclick=()=>{
+  if(curBtn===b){stopAll();return;} stopAll();
+  b.dataset.label=b.dataset.label||b.textContent; b.textContent='⏸ إيقاف'; b.classList.add('playing'); curBtn=b; duck(true);
+  curAudio=new Audio(b.dataset.audio); curAudio.onended=()=>{curAudio=null;resetBtn();};
+  curAudio.onerror=()=>{curAudio=null;resetBtn();b.textContent='تعذّر تشغيل التلاوة';};
+  curAudio.play().catch(()=>{curAudio=null;resetBtn();});
+});
+// أصوات تفاعلية خفيفة
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>chime([660,990],.08)));
+document.getElementById('amen').addEventListener('click',()=>chime([784,1175,1568],.1));
+
 /* ---------- interactive map ---------- */
 const card=document.getElementById('mapCard');
+const modal=document.getElementById('modal');
+function closeModal(){modal.classList.remove('show'); if(curBtn&&curBtn.id==='lsModal')stopAll();}
+['mX','mOk'].forEach(id=>document.getElementById(id).onclick=closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 function showPoint(p,el){
+  document.getElementById('mIc').textContent=p.home?'💗':'🇸🇦';
+  document.getElementById('mTitle').textContent=p.name;
+  document.getElementById('mMsg').textContent=p.msg;
+  document.getElementById('mDua').textContent=p.dua;
+  modal.classList.add('show'); chime([988,1480],.1);
   card.innerHTML=`<h3>${p.home?'💗':'📍'} ${p.name}</h3><p>${p.msg}</p>`;
-  card.classList.remove('flash');void card.offsetWidth;card.classList.add('flash');
   document.querySelectorAll('.pt').forEach(x=>x.classList.remove('active'));
   if(el)el.classList.add('active');
 }
@@ -540,8 +656,8 @@ function loadScript(src){return new Promise((r,j)=>{const s=document.createEleme
     POINTS.forEach((p,i)=>{
       const [x,y]=proj([p.lon,p.lat]);
       const g=document.createElementNS(NS,'g');g.setAttribute('class','pt'+(p.home?' home':''));g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',p.name);
-      g.innerHTML=`<circle class="ring" cx="${x}" cy="${y}" r="9" style="animation-delay:${i*.3}s"/><circle class="core" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y-18}" text-anchor="middle">${p.name}</text>`;
-      g.onclick=()=>showPoint(p,g);
+      g.innerHTML=`<circle class="ring" cx="${x}" cy="${y}" r="9" style="animation-delay:${i*.3}s"/><circle class="core" cx="${x}" cy="${y}" r="9"/><circle class="hit" cx="${x}" cy="${y}" r="30"/><text x="${x}" y="${y-18}" text-anchor="middle">${p.name}</text>`;
+      g.addEventListener('click',()=>showPoint(p,g));
       g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPoint(p,g);}};
       ptl.appendChild(g);
     });
